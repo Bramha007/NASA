@@ -1,0 +1,27 @@
+# Python / virtual environments
+.venv/
+env/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+
+# Secrets & local configuration
+.env
+.env.*
+!.env.example
+
+# Operational email data & pipeline outputs (never commit!)
+data/
+Störmeldungen/
+*.msg
+*.eml
+*.redacted.txt
+*.extraction.json
+*last_prompt.txt
+
+# Editor / IDE
+.cursor/
+.vscode/

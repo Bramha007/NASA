@@ -1,0 +1,13 @@
+{
+  "Servers": {
+    "1": {
+      "Name": "NASA Disruptions (Local)",
+      "Group": "Servers",
+      "Host": "db",
+      "Port": 5432,
+      "MaintenanceDB": "nasa_disruptions",
+      "Username": "nasa",
+      "SSLMode": "prefer"
+    }
+  }
+}
