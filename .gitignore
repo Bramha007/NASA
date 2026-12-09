@@ -25,3 +25,8 @@ Störmeldungen/
 # Editor / IDE
 .cursor/
 .vscode/
+docs/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/

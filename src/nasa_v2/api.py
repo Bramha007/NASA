@@ -10,12 +10,22 @@ import tempfile
 from pathlib import Path
 
 from fastapi import FastAPI, File, HTTPException, Query, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 
 from nasa_v2.config import get_v2_settings
 from nasa_v2.pipeline import process_msg_file
 from nasa_v2.storage import V2Database
 
 app = FastAPI(title="NASA Disruptions Pipeline v2")
+
+# Local Vite dev server. Production origins are not opened here.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "OPTIONS"],
+    allow_headers=["*"],
+)
 
 
 @app.get("/api/health")
