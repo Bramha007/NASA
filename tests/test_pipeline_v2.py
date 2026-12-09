@@ -127,3 +127,36 @@ def test_llm_client_merges_multiple_tabular_chunks() -> None:
 
 def test_sanitize_filename_removes_illegal_windows_chars() -> None:
     assert sanitize_filename("Aktualisierung: ODEG * RE1 / Test?") == "Aktualisierung__ODEG___RE1___Test_"
+
+
+def test_apply_attachment_ids_copies_uuid_into_output_json() -> None:
+    from uuid import UUID
+
+    from nasa_v2.schemas import (
+        EmailAttachmentRef,
+        EmailHeaderMeta,
+        ExtractionMeta,
+        FullExtractionEnvelope,
+    )
+    from nasa_v2.storage import _apply_attachment_ids
+
+    att_id = UUID("11111111-1111-1111-1111-111111111111")
+    envelope = FullExtractionEnvelope(
+        schema_version="3.0-de",
+        email=EmailHeaderMeta(
+            email_id="a" * 64,
+            subject="test",
+            attachments=[
+                EmailAttachmentRef(filename="plan.pdf", parser_used="pymupdf4llm"),
+                EmailAttachmentRef(filename="notes.txt", parser_used="plain_text"),
+            ],
+        ),
+        extraction=ExtractionMeta(routing_method="llm:body_with_docs", prompt_version="v3.1-de-v2"),
+        llm=_sample_extraction("26936"),
+    )
+
+    assert _apply_attachment_ids(envelope, [("plan.pdf", att_id)])
+    assert envelope.email.attachments[0].attachment_id == att_id
+    assert envelope.email.attachments[1].attachment_id is None
+    assert envelope.model_dump(mode="json")["email"]["attachments"][0]["attachment_id"] == str(att_id)
+    assert _apply_attachment_ids(envelope, [("plan.pdf", att_id)]) is False

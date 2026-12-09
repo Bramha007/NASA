@@ -168,9 +168,29 @@ class V2Database:
                 f"SELECT raw_output_json FROM {s}.email_extractions WHERE run_id = %s AND email_id = %s",
                 (run_id, email_id),
             ).fetchone()
-            if row and row[0]:
-                return FullExtractionEnvelope.model_validate(row[0])
-            return None
+            if not row or not row[0]:
+                return None
+            envelope = FullExtractionEnvelope.model_validate(row[0])
+            kept_ids = cur.execute(
+                f"""
+                SELECT filename, attachment_id
+                FROM {s}.email_attachments
+                WHERE email_id = %s AND is_ignored = false AND filename IS NOT NULL
+                ORDER BY created_at, attachment_id
+                """,
+                (email_id,),
+            ).fetchall()
+            if _apply_attachment_ids(envelope, kept_ids):
+                cur.execute(
+                    f"""
+                    UPDATE {s}.email_extractions
+                    SET raw_output_json = %s
+                    WHERE run_id = %s AND email_id = %s
+                    """,
+                    (Jsonb(envelope.model_dump(mode="json")), run_id, email_id),
+                )
+                conn.commit()
+            return envelope
 
     def lookup_cached_markdown(self, sha256_hash: str) -> str | None:
         s = self.schema
@@ -223,14 +243,22 @@ class V2Database:
 
             # 2. Insert attachments if not yet stored for this email
             existing_atts = cur.execute(
-                f"SELECT filename, attachment_id FROM {s}.email_attachments WHERE email_id = %s",
+                f"""
+                SELECT filename, attachment_id, is_ignored
+                FROM {s}.email_attachments
+                WHERE email_id = %s
+                ORDER BY created_at, attachment_id
+                """,
                 (email.email_id,),
             ).fetchall()
             att_id_by_name: dict[str, list[UUID]] = {}
+            kept_ids: list[tuple[str, UUID]] = []
             if existing_atts:
-                for fname, att_id in existing_atts:
+                for fname, att_id, is_ignored in existing_atts:
                     if fname:
                         att_id_by_name.setdefault(fname, []).append(att_id)
+                        if not is_ignored:
+                            kept_ids.append((fname, att_id))
             else:
                 for item in parsed_attachments:
                     att = item.attachment
@@ -261,6 +289,9 @@ class V2Database:
                     ).fetchone()
                     if row and not att.is_ignored:
                         att_id_by_name.setdefault(att.filename, []).append(row[0])
+                        kept_ids.append((att.filename, row[0]))
+
+            _apply_attachment_ids(envelope, kept_ids)
 
             # 3. Insert extraction row (idempotent on (run_id, email_id))
             ext_row = cur.execute(
@@ -425,6 +456,34 @@ def summarise_runs(runs: list[dict], runs_file: Path) -> None:
     if rates:
         print(f"throughput avg {statistics.mean(rates):.1f} out-tok/s")
     print(f"metrics appended to: {runs_file}")
+
+
+def _apply_attachment_ids(
+    envelope: FullExtractionEnvelope,
+    kept_ids: Sequence[tuple[str, UUID]],
+) -> bool:
+    """Copy database attachment UUIDs onto ``envelope.email.attachments``.
+
+    Ids are matched by filename, in list order when several files share a name.
+    Returns True when at least one ``attachment_id`` was filled or replaced.
+    """
+    queues: dict[str, list[UUID]] = {}
+    for filename, att_id in kept_ids:
+        queues.setdefault(filename, []).append(att_id)
+
+    stamped = []
+    changed = False
+    for ref in envelope.email.attachments:
+        queue = queues.get(ref.filename)
+        att_id = queue.pop(0) if queue else None
+        if att_id is not None and ref.attachment_id != att_id:
+            changed = True
+            stamped.append(ref.model_copy(update={"attachment_id": att_id}))
+        else:
+            stamped.append(ref)
+    if changed:
+        envelope.email.attachments = stamped
+    return changed
 
 
 def _resolve_sources(
