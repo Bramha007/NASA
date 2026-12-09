@@ -1,4 +1,4 @@
-import { TrainFront } from "lucide-react"
+import nasaLogo from "../assets/nasa-logo.png"
 
 interface HeaderProps {
   online: boolean | null
@@ -17,10 +17,13 @@ export function Header({ online }: HeaderProps) {
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 lg:px-6">
-        <div className="flex min-w-0 items-center gap-3">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-800 text-white">
-            <TrainFront className="h-6 w-6" aria-hidden="true" />
-          </div>
+        <div className="flex min-w-0 items-center gap-4">
+          <img
+            src={nasaLogo}
+            alt="NASA Sachsen-Anhalt logo"
+            className="h-11 w-auto shrink-0 object-contain"
+          />
+          <div className="hidden h-8 w-px shrink-0 bg-slate-200 sm:block" aria-hidden="true" />
           <div className="min-w-0">
             <h1 className="truncate text-lg font-semibold tracking-tight text-slate-900">
               NASA Disruption Extractor
