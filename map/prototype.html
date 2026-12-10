@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PROTOTYPE – NASA disruption map (dummy data)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  :root {
+    --ink: #1f2328; --quiet: #59636e; --faint: #8c959f; --line: #d8dee4; --bg: #f6f8fa;
+    --no-service: #cf222e; --reduced: #e8590c; --delays: #c69026; --ended: #8c959f; --accent: #0969da;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; font: 13px/1.45 system-ui, "Segoe UI", Arial, sans-serif; color: var(--ink); }
+  #banner {
+    position: absolute; top: 0; left: 0; right: 0; height: 34px; z-index: 5; display: flex; align-items: center; gap: 10px;
+    padding: 0 14px; background: #fff8c5; border-bottom: 1px solid #d4a72c; font-size: 12.5px;
+  }
+  #banner b { letter-spacing: .04em; }
+  #map { position: absolute; top: 34px; left: 360px; right: 0; bottom: 0; }
+
+  /* left panel ------------------------------------------------------------ */
+  #side { position: absolute; top: 34px; left: 0; bottom: 0; width: 360px; overflow-y: auto; background: #fff; border-right: 1px solid var(--line); }
+  .block { padding: 12px 16px; border-bottom: 1px solid var(--line); }
+  h1 { font-size: 16px; margin: 0; }
+  h2 { font-size: 11px; text-transform: uppercase; letter-spacing: .05em; color: var(--quiet); margin: 0 0 8px; font-weight: 600; }
+  .sub { color: var(--quiet); font-size: 12px; }
+  #clock { font-size: 15px; font-weight: 600; margin: 4px 0 6px; }
+  #slider { width: 100%; }
+  .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  button { font: inherit; font-size: 12px; padding: 3px 9px; border: 1px solid var(--line); background: #fff; border-radius: 6px; cursor: pointer; }
+  button:hover { background: var(--bg); }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; cursor: pointer; user-select: none; }
+  .chip input { margin: 0; }
+  .chip .n { color: var(--faint); }
+  .line-chip { display: inline-block; padding: 0 6px; border-radius: 4px; background: #eaeef2; font-size: 11.5px; font-weight: 600; margin-right: 3px; }
+  .card { padding: 10px 16px; border-bottom: 1px solid var(--line); cursor: pointer; display: grid; grid-template-columns: 14px 1fr; gap: 0 10px; }
+  .card:hover { background: var(--bg); }
+  .card.sel { background: #ddf4ff; }
+  .card .dot { width: 12px; height: 12px; border-radius: 50%; margin-top: 3px; }
+  .card .t { font-weight: 600; }
+  .card .m { color: var(--quiet); font-size: 12px; }
+  .badge { display: inline-block; font-size: 10.5px; font-weight: 600; padding: 0 6px; border-radius: 4px; margin-left: 4px; vertical-align: 1px; }
+  .b-active { background: #ffebe9; color: #a40e26; }
+  .b-upcoming { background: #ddf4ff; color: #0550ae; }
+  .b-ended { background: #eaeef2; color: #57606a; }
+  .b-planned { background: #fbefff; color: #8250df; }
+  .b-outside { background: #fff1e5; color: #953800; }
+  .empty { padding: 14px 16px; color: var(--faint); }
+  .legend div { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 1px 0; }
+  .sw { width: 22px; height: 5px; border-radius: 3px; display: inline-block; }
+  .sw.dash { background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px) !important; height: 4px; }
+  label.tog { display: flex; align-items: center; gap: 8px; padding: 2px 0; cursor: pointer; }
+
+  /* detail panel ---------------------------------------------------------- */
+  #detail { position: absolute; top: 46px; right: 12px; bottom: 12px; width: 410px; background: #fff; border-radius: 10px;
+            box-shadow: 0 4px 18px rgba(0,0,0,.2); overflow-y: auto; display: none; z-index: 3; }
+  #detail .head { padding: 14px 16px 10px; border-top: 6px solid var(--ended); border-radius: 10px 10px 0 0; position: sticky; top: 0; background: #fff; z-index: 1; border-bottom: 1px solid var(--line); }
+  #detail .close { position: absolute; top: 10px; right: 10px; border: none; font-size: 18px; line-height: 1; padding: 2px 6px; }
+  #detail h3 { margin: 0 24px 2px 0; font-size: 16px; }
+  #detail .orig { color: var(--quiet); font-style: italic; font-size: 12px; }
+  #detail section { padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  dl { display: grid; grid-template-columns: 104px 1fr; gap: 3px 10px; margin: 0; }
+  dt { color: var(--quiet); }
+  #detail section.key { background: #f7f9fb; }
+  #detail section.key dl { grid-template-columns: 112px 1fr; gap: 4px 10px; }
+  #detail section.key dd { font-weight: 500; }
+  .ns { color: var(--faint); font-weight: 400; font-style: italic; }
+  .dist { display: block; color: var(--quiet); font-size: 11.5px; font-weight: 400; }
+  dd { margin: 0; }
+  table.trains { width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.trains th { text-align: left; color: var(--quiet); font-weight: 500; border-bottom: 1px solid var(--line); padding: 2px 4px 3px 0; }
+  table.trains td { padding: 3px 4px 3px 0; border-bottom: 1px solid #f0f2f4; vertical-align: top; }
+  .how { color: var(--faint); font-size: 11.5px; margin-top: 4px; }
+  ol.timeline { list-style: none; margin: 0; padding: 0; }
+  ol.timeline li { position: relative; padding: 0 0 12px 20px; }
+  ol.timeline li::before { content: ""; position: absolute; left: 4px; top: 5px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  ol.timeline li::after { content: ""; position: absolute; left: 7.5px; top: 15px; bottom: 0; width: 1px; background: var(--line); }
+  ol.timeline li:last-child::after { display: none; }
+  ol.timeline li.future { opacity: .45; }
+  ol.timeline li.future::before { background: var(--faint); }
+  ol.timeline .when { font-weight: 600; }
+  ol.timeline .acts { margin-top: 3px; display: flex; gap: 6px; }
+
+  /* modal ------------------------------------------------------------------ */
+  #modal { position: fixed; inset: 0; background: rgba(0,0,0,.35); display: none; align-items: center; justify-content: center; z-index: 10; }
+  #modal .box { background: #fff; width: min(760px, 92vw); max-height: 86vh; border-radius: 10px; display: flex; flex-direction: column; }
+  #modal .top { padding: 12px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+  #modal .top .grow { flex: 1; font-weight: 600; }
+  #modal .tab.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #modal pre { margin: 0; padding: 14px 16px; overflow: auto; font: 12px/1.5 ui-monospace, Consolas, monospace; white-space: pre-wrap; }
+  #modal .note { padding: 8px 16px; font-size: 12px; color: #953800; background: #fff1e5; }
+  .maplibregl-popup-content { font-size: 12px; padding: 8px 10px; }
+  select { font: inherit; font-size: 12px; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+  .mode { font-size: 11px; font-weight: 700; letter-spacing: .05em; padding: 1px 7px; border-radius: 4px; background: #dafbe1; color: #116329; }
+  .mode.past { background: #fff8c5; color: #7d4e00; }
+  #clock { font-size: 15px; font-weight: 600; }
+  /* new-email notifications */
+  #toasts { position: absolute; top: 46px; left: calc(360px + (100% - 360px) / 2); transform: translateX(-50%); z-index: 4; width: 380px; }
+  .toast { background: #fff; border-left: 5px solid var(--accent); border-radius: 6px; box-shadow: 0 3px 12px rgba(0,0,0,.22);
+           padding: 8px 12px; margin-bottom: 6px; cursor: pointer; animation: slidein .25s ease-out; }
+  .toast .k { font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--quiet); }
+  @keyframes slidein { from { transform: translateY(-8px); opacity: 0; } to { transform: none; opacity: 1; } }
+  .pulse { width: 0; height: 0; pointer-events: none; }
+  .pulse i { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--c);
+             animation: ring 1.2s ease-out 4; opacity: 0; }
+  @keyframes ring { from { transform: scale(.5); opacity: 1; } to { transform: scale(3); opacity: 0; } }
+</style>
+</head>
+<body>
+<div id="banner"><b>PROTOTYPE</b> · in implementation · <span>Dummy data: every event, time, train and email on this page is invented to show the design. Real events will come from the Phase 1 + 2 pipeline.</span></div>
+
+<div id="side">
+  <div class="block">
+    <h1>Disruptions in Saxony-Anhalt</h1>
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <div><span id="mode" class="mode">● LIVE</span> <span id="clock">–</span></div>
+      <button id="sound" title="Browsers only play sound after a click">🔇 Sound off</button>
+    </div>
+    <div class="row" style="margin-top:8px">
+      <button id="demo">▶ Start live demo</button>
+      <select id="speed"><option value="60">60× speed</option><option value="300">300× speed</option></select>
+    </div>
+    <div class="sub" style="margin-top:6px">Demo: replays Thu 8 Oct 2026 from 13:30, as if the emails arrived now. In real use the clock is the real time and new emails come from the pipeline.</div>
+    <h2 style="margin-top:12px">Look back</h2>
+    <input type="range" id="slider" min="0" max="1" step="1">
+    <div class="row" style="margin-top:4px">
+      <button data-step="-60">−1 h</button><button data-step="-10">−10 min</button>
+      <button data-step="10">+10 min</button><button id="golive">Back to live</button>
+    </div>
+  </div>
+  <div class="block">
+    <h2>Show</h2>
+    <div class="row" id="filters">
+      <label class="chip"><input type="checkbox" value="active" checked>Active <span class="n" id="n-active"></span></label>
+      <label class="chip"><input type="checkbox" value="upcoming" checked>Planned, upcoming <span class="n" id="n-upcoming"></span></label>
+      <label class="chip"><input type="checkbox" value="ended">Ended <span class="n" id="n-ended"></span></label>
+      <span class="sub">in the last</span>
+      <select id="ended-win"><option value="24">24 hours</option><option value="168">7 days</option></select>
+    </div>
+  </div>
+  <div id="list"></div>
+  <div class="block legend">
+    <h2>Legend</h2>
+    <div><span class="sw" style="background:var(--no-service)"></span>No service (line closed, trains cancelled)</div>
+    <div><span class="sw" style="background:var(--reduced)"></span>Reduced service (trains end early, diverted)</div>
+    <div><span class="sw" style="background:var(--delays)"></span>Trains run, but late or slower</div>
+    <div><span class="sw dash" style="color:#57606a"></span>Planned works (dashed)</div>
+    <div><span class="sw" style="background:var(--ended)"></span>Ended</div>
+    <div class="sub" style="margin-top:6px">A line marks the affected stretch, a circle the place where it happened. Without a stated place, the circle sits in the middle of the stretch.</div>
+  </div>
+  <div class="block">
+    <h2>Extra layers</h2>
+    <label class="tog"><input type="checkbox" id="tog-stations" checked>Stations</label>
+    <label class="tog"><input type="checkbox" id="tog-places">Places named in real alerts, Oct 2026 <span class="sub">(analysis)</span></label>
+  </div>
+</div>
+
+<div id="map"></div>
+<div id="toasts"></div>
+<div id="detail"></div>
+<div id="modal"><div class="box">
+  <div class="top"><span class="grow" id="m-title"></span>
+    <button class="tab" data-tab="email">Email (anonymised)</button><button class="tab" data-tab="json">JSON v2.3</button>
+    <button id="m-close">Close</button></div>
+  <div class="note">Dummy email written for the prototype. Real emails will be shown anonymised: names, phone numbers and addresses masked.</div>
+  <pre id="m-body"></pre>
+</div></div>
+
+<script>
+const BASEMAP = 'https://tiles.openfreemap.org/styles/positron';
+const FALLBACK_STYLE = { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#f2f1ee' } }] };
+const COLOR = { no_service: '#cf222e', reduced: '#e8590c', delays: '#c69026', ended: '#8c959f' };
+const EFFECT = { closed: 'Line closed', cancelled: 'No trains', partially_cancelled: 'Trains end early / start late', delayed: 'Delays',
+  diverted: 'Diverted', single_track: 'Single-track operation', speed_restriction: 'Speed restriction', stop_skipped: 'Stop skipped',
+  extra_stop: 'Extra stop', other: 'Other' };
+const TRAIN_EFFECT = { cancelled: 'Cancelled', partially_cancelled: 'Part of run cancelled', delayed: 'Late', stop_skipped: 'Stop skipped',
+  diverted: 'Diverted', extra_stop: 'Extra stop', other: 'Other' };
+const STAGE = { initial: 'First report', update: 'Update', final: 'Final report', single: 'Notice', unknown: 'Report' };
+const NASA_NETWORKS = ['MDSB', 'DISA', 'NES', 'STS', 'Elbe-Altmark', 'Elektronetz Nord', 'Elster-Geiseltal', 'HSB'];
+
+// Demo clock: replays Thursday 8 Oct 2026. The look-back slider covers 06:00 to 02:00 next day in 5-minute steps,
+// but can never go past the live clock: you can look back, not ahead.
+const T0 = Date.parse('2026-10-08T06:00:00+02:00'), STEP = 5 * 60000, STEPS = 20 * 12, T_END = T0 + STEPS * STEP;
+const GRACE_H = 1;      // an expected end that passed without news: keep showing it 1 h, then assume it ended
+const NO_NEWS_H = 4;    // no end time given at all: assume it ended 4 h after the last email
+const LIVE_START = Date.parse('2026-10-08T13:30:00+02:00');
+
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const ts = (date, time) => date ? Date.parse(`${date}T${time || '00:00'}:00+02:00`) : null;
+const hhmm = t => new Date(t).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' });
+const day = t => new Date(t).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/Berlin' });
+const when = t => `${day(t)}, ${hhmm(t)}`;
+const short = t => day(t) === day(now) ? hhmm(t) : when(t);   // time only when it is the selected day
+const place = s => s ? `${esc(s.name)} <span class="sub">${esc(s.code || '')}</span>` : '<span class="sub">not stated</span>';
+
+let EVENTS = [], selected = null, map;
+let liveNow = LIVE_START;      // the live clock (in real use: the real time)
+let now = LIVE_START;          // the time the map shows: equal to liveNow when live, earlier when looking back
+let running = null, audio = null, soundOn = false;
+
+// What NASA knew about an event at time t: the reports received so far, the latest of them, and the state.
+function stateAt(ev, t) {
+  const known = ev.reports.filter(r => Date.parse(r.received_at) <= t);
+  if (!known.length) return null;
+  const latest = known[known.length - 1];
+  const d = latest.json.disruptions[0];
+  // the event starts at the earliest start any report gave (two notices about one incident can name different trains)
+  const start = Math.min(...known.map(r => ts(r.json.disruptions[0].start_date, r.json.disruptions[0].start_time) ?? Infinity));
+  const end = ts(d.end_date, d.end_time);
+  let state = 'active', assumed = null;
+  if (start && start > t) state = 'upcoming';
+  else if (latest.report_stage === 'final' || (end && end <= t && (d.end_kind === 'actual' || d.planned))) state = 'ended';
+  // No final email came. Two assumptions close the event, both shown as "assumed" (the hours still need agreeing with NASA):
+  else if (end && end + GRACE_H * 3600e3 <= t) { state = 'ended'; assumed = `expected end passed ${GRACE_H} h ago`; }
+  else if (!end && t - Date.parse(latest.received_at) >= NO_NEWS_H * 3600e3) { state = 'ended'; assumed = `no news for ${NO_NEWS_H} h`; }
+  // when it ended: the stated end, the time of the last email + the no-news window, or the time of the final report
+  const endedAt = state !== 'ended' ? null
+    : end && end <= t ? end
+    : assumed ? Date.parse(latest.received_at) + NO_NEWS_H * 3600e3
+    : Date.parse(latest.received_at);
+  const effects = (d.affected_sections || []).map(s => s.effect);
+  let cls;
+  if (effects.length) cls = effects.some(e => ['closed', 'cancelled'].includes(e)) ? 'no_service'
+                         : effects.some(e => ['partially_cancelled', 'diverted'].includes(e)) ? 'reduced' : 'delays';
+  else cls = (d.trains || []).some(tr => ['cancelled', 'partially_cancelled'].includes(tr.effect)) ? 'reduced' : 'delays';
+  return { known, latest, d, start, end, endedAt, state, assumed, cls, color: state === 'ended' ? COLOR.ended : COLOR[cls] };
+}
+
+function title(ev, s) {
+  const sec = (s.d.affected_sections || [])[0];
+  const where = sec ? `${sec.from?.name ?? '?'} – ${sec.to?.name ?? '?'}` : (s.d.location?.name ?? '');
+  return { cause: s.d.cause?.short ?? 'Disruption', where };
+}
+
+// ---------------------------------------------------------------------------
+function render() {
+  const live = now === liveNow, mode = document.getElementById('mode');
+  mode.textContent = live ? '● LIVE' : 'LOOKING BACK';
+  mode.className = 'mode' + (live ? '' : ' past');
+  document.getElementById('clock').textContent = when(now);
+  document.getElementById('slider').value = Math.round((now - T0) / STEP);
+  const show = new Set([...document.querySelectorAll('#filters input:checked')].map(i => i.value));
+  const win = +document.getElementById('ended-win').value * 3600e3;
+  // ended events only count while they ended within the chosen window (last 24 hours / 7 days)
+  const rows = EVENTS.map(ev => ({ ev, s: stateAt(ev, now) }))
+    .filter(x => x.s && !(x.s.state === 'ended' && now - x.s.endedAt > win));
+  for (const k of ['active', 'upcoming', 'ended']) document.getElementById('n-' + k).textContent = rows.filter(x => x.s.state === k).length;
+  const visible = rows.filter(x => show.has(x.s.state))
+    .sort((a, b) => ['active', 'upcoming', 'ended'].indexOf(a.s.state) - ['active', 'upcoming', 'ended'].indexOf(b.s.state) || b.s.start - a.s.start);
+
+  // list
+  document.getElementById('list').innerHTML = visible.length ? visible.map(({ ev, s }) => {
+    const t = title(ev, s), lat = s.latest;
+    return `<div class="card ${selected === ev.event_id ? 'sel' : ''}" data-id="${ev.event_id}">
+      <span class="dot" style="background:${s.color}"></span>
+      <div><div class="t">${esc(t.cause)}<span class="badge b-${s.state}">${s.state === 'upcoming' ? 'upcoming' : s.state}</span>${s.d.planned ? '<span class="badge b-planned">planned</span>' : ''}${s.d.in_saxony_anhalt ? '' : '<span class="badge b-outside">outside SA</span>'}</div>
+      <div>${esc(t.where)}</div>
+      <div class="m">${(s.d.lines || []).map(l => `<span class="line-chip">${esc(l)}</span>`).join('')}${esc(lat.json.operator || '')}</div>
+      <div class="m">${s.state === 'upcoming' ? 'starts ' + when(s.start) : 'since ' + short(s.start)}${s.end ? ' · ' + (s.d.end_kind === 'actual' ? 'ended ' : 'expected end ') + short(s.end) : ''} · ${s.known.length} report${s.known.length > 1 ? 's' : ''}, last ${hhmm(Date.parse(lat.received_at))}</div></div>
+    </div>`; }).join('') : '<div class="empty">No disruptions to show at this time.</div>';
+  document.querySelectorAll('.card').forEach(c => c.onclick = () => select(c.dataset.id, true));
+
+  // map data
+  const lines = [], pts = [];
+  for (const { ev, s } of visible) {
+    const props = { id: ev.event_id, color: s.color, planned: !!s.d.planned, sel: selected === ev.event_id, ended: s.state === 'ended' };
+    if (ev.geometry.stretch) lines.push({ type: 'Feature', properties: props, geometry: { type: 'LineString', coordinates: ev.geometry.stretch } });
+    if (ev.geometry.point) pts.push({ type: 'Feature', properties: props, geometry: { type: 'Point', coordinates: ev.geometry.point } });
+  }
+  map.getSource('ev-lines')?.setData({ type: 'FeatureCollection', features: lines });
+  map.getSource('ev-points')?.setData({ type: 'FeatureCollection', features: pts });
+  if (selected) showDetail(EVENTS.find(e => e.event_id === selected));
+}
+
+function select(id, fly) {
+  if (id !== selected) document.getElementById('detail').scrollTop = 0;   // a new event opens at its key facts
+  selected = id;
+  const ev = EVENTS.find(e => e.event_id === id);
+  if (fly && ev) {
+    const c = ev.geometry.stretch || [ev.geometry.point];
+    const b = c.reduce((bb, p) => bb.extend(p), new maplibregl.LngLatBounds(c[0], c[0]));
+    map.fitBounds(b, { padding: { top: 80, bottom: 80, left: 80, right: 460 }, maxZoom: 12, duration: 700 });
+  }
+  render();
+}
+
+function showDetail(ev) {
+  const el = document.getElementById('detail');
+  const s = ev && stateAt(ev, now);
+  if (!s) { el.style.display = 'none'; return; }
+  const d = s.d, j = s.latest.json, t = title(ev, s);
+  const net = j.network ? `${esc(j.network)} ${NASA_NETWORKS.some(n => j.network.startsWith(n)) ? '<span class="badge b-upcoming">NASA contract</span>' : ''}` : '<span class="sub">not stated</span>';
+  const secs = (d.affected_sections || []).map(x => `<div>${place(x.from)} → ${place(x.to)}<br><span class="sub">${esc(EFFECT[x.effect] || x.effect || '')}${x.line ? ' · ' + esc(x.line) : ''}</span></div>`).join('');
+  const trains = (d.trains || []).map(tr => `<tr><td>${esc(tr.train_number)}</td><td>${esc(tr.line || '')}</td><td>${esc(TRAIN_EFFECT[tr.effect] || tr.effect)}${tr.delay_minutes ? ` +${tr.delay_minutes}′` : ''}</td>
+      <td>${tr.from ? esc(tr.from.name) + ' → ' + esc(tr.to?.name ?? '') : '<span class="sub">–</span>'}</td></tr>`).join('');
+  const repl = (d.replacement_services || []).map(r => `<div>${esc(r.type)}${r.line ? ' ' + esc(r.line) : ''}: ${place(r.from)} → ${place(r.to)}${r.start_time ? ', from ' + esc(r.start_time) : ''} <span class="sub">(${esc(r.status || '')})</span></div>`).join('');
+  const history = ev.reports.map((r, i) => {
+    const future = Date.parse(r.received_at) > now;
+    return `<li class="${future ? 'future' : ''}"><div class="when">${when(Date.parse(r.received_at))} · ${esc(STAGE[r.report_stage] || r.report_stage)}${future ? ' <span class="sub">(not yet received at the selected time)</span>' : ''}</div>
+      <div>${esc(r.summary)}</div>
+      ${future ? '' : `<div class="acts"><button data-r="${i}" data-tab="email">Read email</button><button data-r="${i}" data-tab="json">JSON</button></div>`}</li>`; }).join('');
+  // Key facts: NASA's must-have fields, in NASA's order
+  const NS = '<span class="ns">not stated</span>';
+  const sec0 = (d.affected_sections || [])[0];
+  const cityStations = d.location ? [d.location] : sec0 ? [sec0.from, sec0.to] : [];
+  const cities = [...new Set(cityStations.filter(x => x && x.city).map(x => x.city))];
+  const districts = [...new Set(cityStations.filter(x => x && x.district).map(x => x.district))];
+  // the event's start is the earliest start any linked email gave, so date, time and duration are all taken from it
+  const mins = isFinite(s.start) && s.end ? Math.round((s.end - s.start) / 60000) : null;
+  const dur = mins > 0 ? ' · ' + (mins >= 60 ? `${Math.floor(mins / 60)} h ` : '') + `${mins % 60} min` : '';
+  const span = isFinite(s.start)
+    ? `${hhmm(s.start)} – ${s.end ? (day(s.end) === day(s.start) ? hhmm(s.end) : when(s.end)) + ` <span class="sub">(${esc(d.end_kind)})</span>` : '<span class="sub">open, no end given</span>'}${dur}`
+    : NS;
+  const nums = (d.trains || []).map(tr => tr.train_number).filter(Boolean);
+  const numsTxt = nums.length ? esc(nums.slice(0, 8).join(', ')) + (nums.length > 8 ? ` <span class="sub">+ ${nums.length - 8} more</span>` : '') : NS;
+  const count = d.trains_affected_count ?? (nums.length || null);
+  const startDate = isFinite(s.start) ? new Date(s.start).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Berlin' }) : null;
+  const keyFacts = `<section class="key"><h2>Key facts</h2><dl>
+      <dt>Date</dt><dd>${startDate ? esc(startDate) : NS}</dd>
+      <dt>Time</dt><dd>${isFinite(s.start) ? hhmm(s.start) : NS}</dd>
+      <dt>From</dt><dd>${sec0?.from ? place(sec0.from) : NS}</dd>
+      <dt>To</dt><dd>${sec0?.to ? place(sec0.to) : NS}</dd>
+      <dt>City</dt><dd>${cities.length ? esc(cities.join(' / ')) + (districts.length ? `<span class="dist">${esc(districts.join(' · '))}</span>` : '') : NS}</dd>
+      <dt>Line(s)</dt><dd>${(d.lines || []).map(l => `<span class="line-chip">${esc(l)}</span>`).join('') || NS}</dd>
+      <dt>Cause</dt><dd>${d.cause?.short ? esc(d.cause.short) : NS}</dd>
+      <dt>Disruption time</dt><dd>${span}</dd>
+      <dt>Trains affected</dt><dd>${count ?? NS}</dd>
+      <dt>Which trains</dt><dd>${numsTxt}</dd>
+    </dl></section>`;
+  el.innerHTML = `
+    <div class="head" style="border-top-color:${s.color}"><button class="close" title="Close">×</button>
+      <h3>${esc(t.cause)}</h3>
+      <div class="orig">${esc(d.cause?.text || '')}</div>
+      <div style="margin-top:6px"><span class="badge b-${s.state}" style="margin-left:0">${s.state}${s.assumed ? ' (assumed: ' + esc(s.assumed) + ')' : ''}</span>${d.planned ? '<span class="badge b-planned">planned works</span>' : ''}${d.in_saxony_anhalt ? '' : '<span class="badge b-outside">outside Saxony-Anhalt</span>'}
+        <span class="sub">· latest: ${esc(STAGE[s.latest.report_stage])}, ${hhmm(Date.parse(s.latest.received_at))}</span></div>
+    </div>
+    ${keyFacts}
+    <section><h2>Where</h2><dl>
+      <dt>Place</dt><dd>${place(d.location)}${d.track_km ? ` · km ${esc(d.track_km)}` : ''}</dd>
+      ${secs ? `<dt>Affected</dt><dd>${secs}</dd>` : ''}
+      ${d.time_pattern ? `<dt>Pattern</dt><dd>${esc(d.time_pattern)}</dd>` : ''}
+    </dl><div class="how">Drawn by code on DB track data: ${esc(ev.geometry.stretch_how || ev.geometry.point_how || '')}${ev.geometry.stretch && ev.geometry.point_how ? '; circle: ' + esc(ev.geometry.point_how) : ''}</div></section>
+    <section><h2>Service</h2><dl>
+      <dt>Operator</dt><dd>${esc(j.operator || '')}</dd>
+      <dt>Network</dt><dd>${net}</dd>
+      ${repl ? `<dt>Replacement</dt><dd>${repl}</dd>` : ''}
+      ${d.impact_summary ? `<dt>Impact</dt><dd>${esc(d.impact_summary)}</dd>` : ''}
+    </dl></section>
+    ${trains ? `<section><h2>Trains affected: ${d.trains_affected_count ?? d.trains.length}</h2>
+      <table class="trains"><tr><th>Train</th><th>Line</th><th>Effect</th><th>Not served / where</th></tr>${trains}</table></section>` : ''}
+    ${(d.notes || []).length ? `<section><h2>Notes</h2>${d.notes.map(n => `<div>${esc(n)}</div>`).join('')}</section>` : ''}
+    ${ev.reports.length > 1
+      ? `<section><h2>Source: ${ev.reports.length} emails linked to this event</h2><ol class="timeline">${history}</ol></section>`
+      : `<section><h2>Source</h2><ol class="timeline">${history}</ol>
+         <div class="sub">No history emails linked. This event comes from a single email.</div></section>`}
+    <section class="sub">Event ${esc(ev.event_id)} · source of the details: ${esc(d.source)} · v2.3 JSON of the latest report</section>`;
+  el.style.display = 'block';
+  el.querySelector('.close').onclick = () => { selected = null; el.style.display = 'none'; render(); };
+  el.querySelectorAll('.acts button').forEach(b => b.onclick = () => openModal(ev.reports[+b.dataset.r], b.dataset.tab));
+}
+
+function openModal(r, tab) {
+  const m = document.getElementById('modal');
+  m.style.display = 'flex';
+  document.getElementById('m-title').textContent = `${STAGE[r.report_stage] || 'Report'} · ${when(Date.parse(r.received_at))}`;
+  const set = t => {
+    document.getElementById('m-body').textContent = t === 'email' ? r.email_text : JSON.stringify(r.json, null, 2);
+    m.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  };
+  m.querySelectorAll('.tab').forEach(b => b.onclick = () => set(b.dataset.tab));
+  set(tab);
+}
+document.getElementById('m-close').onclick = () => document.getElementById('modal').style.display = 'none';
+document.getElementById('modal').onclick = e => { if (e.target.id === 'modal') e.target.style.display = 'none'; };
+
+// ---------------------------------------------------------------------------
+// ---------------------------------------------------------------------------
+// Live mode: the clock runs, and every email that arrives makes a sound, a notice and a ring on the map.
+// In the demo the clock replays 8 Oct at 60x or 300x speed; in real use it is the real time and the
+// page asks the database for new events every few seconds.
+function tick() {
+  const prev = liveNow, wasLive = now === liveNow;
+  liveNow = Math.min(T_END, liveNow + +document.getElementById('speed').value * 250);
+  if (wasLive) now = liveNow;
+  for (const ev of EVENTS) ev.reports.forEach((r, i) => {
+    const t = Date.parse(r.received_at);
+    if (t > prev && t <= liveNow) notify(ev, r, i);
+  });
+  if (liveNow >= T_END) document.getElementById('demo').click();
+  render();
+}
+
+function notify(ev, r, i) {
+  const s = stateAt(ev, liveNow), t = title(ev, s);
+  const kind = i === 0 ? 'new' : (r.report_stage === 'final' ? 'final' : 'update');
+  const label = { new: 'New disruption', update: 'Update', final: 'Disruption ended' }[kind];
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.style.borderLeftColor = kind === 'final' ? COLOR.ended : COLOR[s.cls];
+  el.innerHTML = `<div class="k">${label} · ${hhmm(Date.parse(r.received_at))}</div><b>${esc(t.cause)}</b> · ${esc(t.where)}
+    <div class="sub">${(s.d.lines || []).join(', ')}${s.d.lines?.length ? ' · ' : ''}${esc(s.latest.json.operator || '')}</div>`;
+  el.onclick = () => { el.remove(); select(ev.event_id, true); };
+  document.getElementById('toasts').prepend(el);
+  setTimeout(() => el.remove(), 8000);
+  chime(kind);
+  if (ev.geometry.point && now === liveNow) {        // a ring that pulses at the place, only when watching live
+    const m = document.createElement('div');
+    m.className = 'pulse';
+    m.style.setProperty('--c', kind === 'final' ? COLOR.ended : COLOR[s.cls]);
+    m.innerHTML = '<i></i>';
+    const marker = new maplibregl.Marker({ element: m }).setLngLat(ev.geometry.point).addTo(map);
+    setTimeout(() => marker.remove(), 5000);
+  }
+}
+
+// a short tone made in the browser (no sound file needed): rising for new, single for updates, falling for ended
+function chime(kind) {
+  if (!soundOn || !audio) return;
+  const notes = { new: [784, 1175], update: [880], final: [784, 523] }[kind];
+  notes.forEach((f, k) => {
+    const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + k * 0.16;
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+    o.connect(g).connect(audio.destination);
+    o.start(t); o.stop(t + 0.4);
+  });
+}
+
+async function getStyle() {
+  try { const r = await fetch(BASEMAP); if (!r.ok) throw 0; return await r.json(); } catch { return FALLBACK_STYLE; }
+}
+const getJson = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+
+(async () => {
+  const [style, tracks, points, dummy, places] = await Promise.all([
+    getStyle(), getJson('data/tracks.geojson'), getJson('data/operating_points.geojson'),
+    getJson('prototype/dummy_events.json'), getJson('../data/analysis/event_places.geojson')]);
+  EVENTS = dummy.events;
+  map = new maplibregl.Map({ container: 'map', style, center: [11.7, 52.0], zoom: 7.3, attributionControl: false });
+  map.addControl(new maplibregl.NavigationControl(), 'top-left');
+  map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-left');
+  map.addControl(new maplibregl.AttributionControl({ compact: false, customAttribution: 'Rail data © DB InfraGO AG' }), 'bottom-left');
+
+  map.on('load', () => {
+    const fontLayer = style.layers.find(l => l.layout && Array.isArray(l.layout['text-font']));
+    const font = fontLayer ? fontLayer.layout['text-font'] : null;
+    map.addSource('tracks', { type: 'geojson', data: tracks });
+    map.addSource('points', { type: 'geojson', data: points });
+    map.addLayer({ id: 'tracks', type: 'line', source: 'tracks', filter: ['==', ['get', 'show_by_default'], true],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': '#9aa1a9', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 0.8, 10, 1.8, 14, 3] } });
+    const STATION = ['all', ['==', ['get', 'category'], 'station'], ['==', ['get', 'status'], 'in Betrieb']];
+    map.addLayer({ id: 'stations', type: 'circle', source: 'points', filter: STATION, minzoom: 8,
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 8, 1.8, 12, 4.5], 'circle-color': '#fff', 'circle-stroke-color': '#6e7781', 'circle-stroke-width': 1.2 } });
+    if (font) map.addLayer({ id: 'stations-label', type: 'symbol', source: 'points', filter: STATION, minzoom: 10,
+      layout: { 'text-field': ['get', 'name'], 'text-font': font, 'text-size': 11, 'text-offset': [0, 0.9], 'text-anchor': 'top', 'text-optional': true },
+      paint: { 'text-color': '#57606a', 'text-halo-color': '#fff', 'text-halo-width': 1.4 } });
+
+    if (places) {
+      map.addSource('places', { type: 'geojson', data: places });
+      map.addLayer({ id: 'places', type: 'circle', source: 'places', layout: { visibility: 'none' },
+        paint: { 'circle-radius': ['interpolate', ['linear'], ['sqrt', ['get', 'emails']], 1, 3, 10, 16],
+                 'circle-color': ['case', ['==', ['get', 'state'], 'Sachsen-Anhalt'], '#0969da', '#8250df'],
+                 'circle-opacity': .35, 'circle-stroke-color': ['case', ['==', ['get', 'state'], 'Sachsen-Anhalt'], '#0969da', '#8250df'], 'circle-stroke-width': 1 } });
+      map.on('click', 'places', e => { const p = e.features[0].properties;
+        new maplibregl.Popup().setLngLat(e.lngLat).setHTML(`<b>${esc(p.name)}</b><br>${esc(p.state)}<br>${p.emails} alert email${p.emails > 1 ? 's' : ''}, 5 Oct – 3 Nov 2026`).addTo(map); });
+    } else document.getElementById('tog-places').parentElement.innerHTML += ' <span class="sub">(run scripts/email_locations_by_state.py first)</span>';
+
+    map.addSource('ev-lines', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    map.addSource('ev-points', { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
+    const w = ['interpolate', ['linear'], ['zoom'], 6, 3, 10, 6, 14, 9];
+    map.addLayer({ id: 'ev-casing', type: 'line', source: 'ev-lines', layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['case', ['==', ['get', 'sel'], true], '#1f2328', '#ffffff'], 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 6, 10, 10, 14, 13] } });
+    map.addLayer({ id: 'ev-line', type: 'line', source: 'ev-lines', filter: ['!=', ['get', 'planned'], true], layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': ['get', 'color'], 'line-width': w } });
+    map.addLayer({ id: 'ev-line-planned', type: 'line', source: 'ev-lines', filter: ['==', ['get', 'planned'], true],
+      paint: { 'line-color': ['get', 'color'], 'line-width': w, 'line-dasharray': [1.2, 0.8] } });
+    map.addLayer({ id: 'ev-point', type: 'circle', source: 'ev-points',
+      paint: { 'circle-radius': ['case', ['==', ['get', 'sel'], true], 11, 8], 'circle-color': ['get', 'color'],
+               'circle-stroke-color': ['case', ['==', ['get', 'sel'], true], '#1f2328', '#ffffff'], 'circle-stroke-width': 2.5 } });
+    if (font) map.addLayer({ id: 'ev-point-mark', type: 'symbol', source: 'ev-points',
+      layout: { 'text-field': ['case', ['==', ['get', 'planned'], true], 'P', '!'], 'text-font': font, 'text-size': 11, 'text-allow-overlap': true, 'text-ignore-placement': true },
+      paint: { 'text-color': '#ffffff' } });
+
+    for (const l of ['ev-line', 'ev-line-planned', 'ev-point']) {
+      map.on('click', l, e => select(e.features[0].properties.id, false));
+      map.on('mouseenter', l, () => map.getCanvas().style.cursor = 'pointer');
+      map.on('mouseleave', l, () => map.getCanvas().style.cursor = '');
+    }
+    const b = new maplibregl.LngLatBounds();
+    tracks.features.forEach(f => f.geometry.coordinates.forEach(part => part.forEach(c => b.extend(c))));
+    map.fitBounds(b, { padding: 30, duration: 0 });
+
+    const slider = document.getElementById('slider');
+    slider.max = STEPS;
+    const lookBack = t => { now = Math.max(T0, Math.min(t, liveNow)); render(); };   // never past the live clock
+    slider.oninput = () => lookBack(T0 + slider.value * STEP);
+    document.querySelectorAll('[data-step]').forEach(btn => btn.onclick = () => lookBack(now + btn.dataset.step * 60000));
+    document.getElementById('golive').onclick = () => lookBack(liveNow);
+    document.getElementById('demo').onclick = e => {
+      if (running) { clearInterval(running); running = null; e.target.textContent = '▶ Resume live demo'; return; }
+      e.target.textContent = '❚❚ Pause demo';
+      running = setInterval(tick, 250);
+    };
+    document.getElementById('sound').onclick = e => {
+      soundOn = !soundOn;
+      if (soundOn && !audio) audio = new (window.AudioContext || window.webkitAudioContext)();
+      e.target.textContent = soundOn ? '🔔 Sound on' : '🔇 Sound off';
+      if (soundOn) chime('update');
+    };
+    document.getElementById('ended-win').onchange = render;
+    document.querySelectorAll('#filters input').forEach(i => i.onchange = render);
+    document.getElementById('tog-stations').onchange = e => ['stations', 'stations-label'].forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', e.target.checked ? 'visible' : 'none'));
+    document.getElementById('tog-places').onchange = e => map.getLayer('places') && map.setLayoutProperty('places', 'visibility', e.target.checked ? 'visible' : 'none');
+    render();
+  });
+})();
+</script>
+</body>
+</html>

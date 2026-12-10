@@ -1,0 +1,6656 @@
+{
+ "note": "DUMMY DATA for the Phase 3 prototype. Events, times, trains and email texts are invented.",
+ "data_date": "2026-10-08",
+ "events": [
+  {
+   "event_id": "EV-0001",
+   "kind": "unplanned",
+   "geometry": {
+    "point": [
+     11.694706,
+     52.146567
+    ],
+    "point_how": "route 6110, track km 135.4",
+    "stretch": [
+     [
+      11.716682,
+      52.153194
+     ],
+     [
+      11.716639,
+      52.153163
+     ],
+     [
+      11.716397,
+      52.152994
+     ],
+     [
+      11.716099,
+      52.152796
+     ],
+     [
+      11.715785,
+      52.152593
+     ],
+     [
+      11.715427,
+      52.152369
+     ],
+     [
+      11.715063,
+      52.152149
+     ],
+     [
+      11.714799,
+      52.151994
+     ],
+     [
+      11.714475,
+      52.151812
+     ],
+     [
+      11.714234,
+      52.151683
+     ],
+     [
+      11.713981,
+      52.151555
+     ],
+     [
+      11.713712,
+      52.151424
+     ],
+     [
+      11.713573,
+      52.151359
+     ],
+     [
+      11.713291,
+      52.151233
+     ],
+     [
+      11.713005,
+      52.151112
+     ],
+     [
+      11.712713,
+      52.150995
+     ],
+     [
+      11.712565,
+      52.150938
+     ],
+     [
+      11.712279,
+      52.150833
+     ],
+     [
+      11.712025,
+      52.150743
+     ],
+     [
+      11.711768,
+      52.150657
+     ],
+     [
+      11.711381,
+      52.15053
+     ],
+     [
+      11.710289,
+      52.150176
+     ],
+     [
+      11.709982,
+      52.150079
+     ],
+     [
+      11.709784,
+      52.150018
+     ],
+     [
+      11.709485,
+      52.149928
+     ],
+     [
+      11.709082,
+      52.149814
+     ],
+     [
+      11.708676,
+      52.149704
+     ],
+     [
+      11.708291,
+      52.149606
+     ],
+     [
+      11.708061,
+      52.149549
+     ],
+     [
+      11.707692,
+      52.149462
+     ],
+     [
+      11.706777,
+      52.149249
+     ],
+     [
+      11.700043,
+      52.147678
+     ],
+     [
+      11.699605,
+      52.147578
+     ],
+     [
+      11.698945,
+      52.147432
+     ],
+     [
+      11.698392,
+      52.147316
+     ],
+     [
+      11.697725,
+      52.147183
+     ],
+     [
+      11.696676,
+      52.146982
+     ],
+     [
+      11.696231,
+      52.146894
+     ],
+     [
+      11.695677,
+      52.146779
+     ],
+     [
+      11.695016,
+      52.146636
+     ],
+     [
+      11.694577,
+      52.146538
+     ],
+     [
+      11.693594,
+      52.14631
+     ],
+     [
+      11.691593,
+      52.145839
+     ],
+     [
+      11.689301,
+      52.145304
+     ],
+     [
+      11.688863,
+      52.145204
+     ],
+     [
+      11.688423,
+      52.145106
+     ],
+     [
+      11.688092,
+      52.145035
+     ],
+     [
+      11.687759,
+      52.144967
+     ],
+     [
+      11.687424,
+      52.144903
+     ],
+     [
+      11.687099,
+      52.144846
+     ],
+     [
+      11.686803,
+      52.144797
+     ],
+     [
+      11.686405,
+      52.144738
+     ],
+     [
+      11.686106,
+      52.144698
+     ],
+     [
+      11.685704,
+      52.14465
+     ],
+     [
+      11.685301,
+      52.144608
+     ],
+     [
+      11.684997,
+      52.14458
+     ],
+     [
+      11.684693,
+      52.144557
+     ],
+     [
+      11.684286,
+      52.144531
+     ],
+     [
+      11.683879,
+      52.144511
+     ],
+     [
+      11.683572,
+      52.1445
+     ],
+     [
+      11.683266,
+      52.144493
+     ],
+     [
+      11.682857,
+      52.144489
+     ],
+     [
+      11.682448,
+      52.144492
+     ],
+     [
+      11.682142,
+      52.144498
+     ],
+     [
+      11.681836,
+      52.144508
+     ],
+     [
+      11.681428,
+      52.144528
+     ],
+     [
+      11.681022,
+      52.144556
+     ],
+     [
+      11.680718,
+      52.144581
+     ],
+     [
+      11.680415,
+      52.14461
+     ],
+     [
+      11.680113,
+      52.144644
+     ],
+     [
+      11.679812,
+      52.144682
+     ],
+     [
+      11.679414,
+      52.144738
+     ],
+     [
+      11.679117,
+      52.144785
+     ],
+     [
+      11.678794,
+      52.144842
+     ],
+     [
+      11.678459,
+      52.144905
+     ],
+     [
+      11.678126,
+      52.144974
+     ],
+     [
+      11.677797,
+      52.145048
+     ],
+     [
+      11.677579,
+      52.145101
+     ],
+     [
+      11.677264,
+      52.145181
+     ],
+     [
+      11.676944,
+      52.145268
+     ],
+     [
+      11.676626,
+      52.145359
+     ],
+     [
+      11.676491,
+      52.1454
+     ]
+    ],
+    "stretch_how": "route 6110 between LMHR and LBZ"
+   },
+   "reports": [
+    {
+     "email_id": "d1-0001",
+     "received_at": "2026-10-08T13:52:00+02:00",
+     "report_stage": "initial",
+     "summary": "Strong impact felt on the track between Magdeburg-Herrenkrug and Biederitz; line closed for inspection.",
+     "email_text": "RSO Meldung an Aufgabenträger MDSB 2 Region Südost\nErstmeldung an Aufgabenträger\nDatum/Uhrzeit: 08.10.2026 / 13:40 Uhr\nOrt: Magdeburg-Herrenkrug\nHergang/Ursache: 16421 meldet zwischen LMHR und LBZ einen starken Schlag km 135,4\nBetroffene Züge: RB40, RE13\nVsl. Dauer der Einschränkung: offen\nAuswirkungen und Maßnahmen: Sperrung LMHR - LBZ, Notfallmanager unterwegs\nTA 16423 LM - LBU / TA 16422 LBU - LM\nMit freundlichen Grüßen\n[NAME]\nZentrale Leitstelle Leipzig\nTel. [PHONE]",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d1-0001",
+       "received_at": "2026-10-08T13:52:00+02:00",
+       "subject": "NASA-Meldung der Zentralen Leitstelle Leipzig zu Behinderungen im Regionalverkehr der DB Regio Südost",
+       "has_attachments": false,
+       "subject_category": "A1 DB Leitstelle Leipzig"
+      },
+      "email_type": "disruption_report",
+      "summary": "Strong impact felt on the track between Magdeburg-Herrenkrug and Biederitz; line closed for inspection.",
+      "operator": "DB Regio Südost",
+      "network": "MDSB II",
+      "report_stage": "initial",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "13:40",
+        "end_kind": "unknown",
+        "location": {
+         "code": "LMHR",
+         "name": "Magdeburg-Herrenkrug",
+         "lat": 52.1454,
+         "lon": 11.6765,
+         "state": "Sachsen-Anhalt",
+         "district": "Kreisfreie Stadt Magdeburg",
+         "city": "Magdeburg"
+        },
+        "track_km": "135,4",
+        "in_saxony_anhalt": true,
+        "lines": [
+         "RB40",
+         "RE13"
+        ],
+        "affected_sections": [
+         {
+          "from": {
+           "code": "LMHR",
+           "name": "Magdeburg-Herrenkrug",
+           "lat": 52.1454,
+           "lon": 11.6765,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LBZ",
+           "name": "Biederitz",
+           "lat": 52.1532,
+           "lon": 11.7167,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Biederitz"
+          },
+          "effect": "closed"
+         }
+        ],
+        "cause": {
+         "text": "16421 meldet zwischen LMHR und LBZ einen starken Schlag km 135,4",
+         "short": "Strong impact felt on track"
+        },
+        "trains": [
+         {
+          "train_number": "16423",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LBU",
+           "name": "Burg (b Magdeburg)",
+           "lat": 52.2745,
+           "lon": 11.8407,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Burg"
+          }
+         },
+         {
+          "train_number": "16422",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LBU",
+           "name": "Burg (b Magdeburg)",
+           "lat": 52.2745,
+           "lon": 11.8407,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Burg"
+          },
+          "to": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          }
+         }
+        ],
+        "trains_affected_count": 2
+       }
+      ]
+     }
+    },
+    {
+     "email_id": "d1-0002",
+     "received_at": "2026-10-08T14:41:00+02:00",
+     "report_stage": "update",
+     "summary": "Line Magdeburg-Herrenkrug - Biederitz still closed; six trains partially cancelled, replacement bus ordered.",
+     "email_text": "RSO Meldung an Aufgabenträger MDSB 2 Region Südost\nZwischenmeldung an Aufgabenträger\nDatum/Uhrzeit: 08.10.2026 / 13:40 Uhr\nOrt: Magdeburg-Herrenkrug\nHergang/Ursache: 16421 meldet zwischen LMHR und LBZ einen starken Schlag km 135,4\nBetroffene Züge: RB40, RE13\nVsl. Dauer der Einschränkung: bis ca. 16:05 Uhr\nAuswirkungen und Maßnahmen: Sperrung LMHR - LBZ besteht weiter, Begehung durch Notfallmanager\nTA 16423 LM - LBU / TA 16422 LBU - LM / TA 16425 LM - LBU / TA 16424 LBU - LM\nTA 16122 LGO - LM / TA 16123 LM - LGO\nBNV LGO - LMN ab 16:00 Uhr bestellt\nMit freundlichen Grüßen\n[NAME]\nZentrale Leitstelle Leipzig\nTel. [PHONE]",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d1-0002",
+       "received_at": "2026-10-08T14:41:00+02:00",
+       "subject": "NASA-Meldung der Zentralen Leitstelle Leipzig zu Behinderungen im Regionalverkehr der DB Regio Südost",
+       "has_attachments": false,
+       "subject_category": "A1 DB Leitstelle Leipzig"
+      },
+      "email_type": "disruption_report",
+      "summary": "Line Magdeburg-Herrenkrug - Biederitz still closed; six trains partially cancelled, replacement bus ordered.",
+      "operator": "DB Regio Südost",
+      "network": "MDSB II",
+      "report_stage": "update",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "13:40",
+        "end_date": "2026-10-08",
+        "end_time": "16:05",
+        "end_kind": "expected",
+        "duration_minutes": 145,
+        "location": {
+         "code": "LMHR",
+         "name": "Magdeburg-Herrenkrug",
+         "lat": 52.1454,
+         "lon": 11.6765,
+         "state": "Sachsen-Anhalt",
+         "district": "Kreisfreie Stadt Magdeburg",
+         "city": "Magdeburg"
+        },
+        "track_km": "135,4",
+        "in_saxony_anhalt": true,
+        "lines": [
+         "RB40",
+         "RE13"
+        ],
+        "affected_sections": [
+         {
+          "from": {
+           "code": "LMHR",
+           "name": "Magdeburg-Herrenkrug",
+           "lat": 52.1454,
+           "lon": 11.6765,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LBZ",
+           "name": "Biederitz",
+           "lat": 52.1532,
+           "lon": 11.7167,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Biederitz"
+          },
+          "effect": "closed"
+         }
+        ],
+        "cause": {
+         "text": "16421 meldet zwischen LMHR und LBZ einen starken Schlag km 135,4",
+         "short": "Strong impact felt on track"
+        },
+        "trains": [
+         {
+          "train_number": "16423",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LBU",
+           "name": "Burg (b Magdeburg)",
+           "lat": 52.2745,
+           "lon": 11.8407,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Burg"
+          }
+         },
+         {
+          "train_number": "16422",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LBU",
+           "name": "Burg (b Magdeburg)",
+           "lat": 52.2745,
+           "lon": 11.8407,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Burg"
+          },
+          "to": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          }
+         },
+         {
+          "train_number": "16425",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LBU",
+           "name": "Burg (b Magdeburg)",
+           "lat": 52.2745,
+           "lon": 11.8407,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Burg"
+          }
+         },
+         {
+          "train_number": "16424",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LBU",
+           "name": "Burg (b Magdeburg)",
+           "lat": 52.2745,
+           "lon": 11.8407,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Burg"
+          },
+          "to": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          }
+         },
+         {
+          "train_number": "16122",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LGO",
+           "name": "Gommern",
+           "lat": 52.074,
+           "lon": 11.8387,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Gommern"
+          },
+          "to": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          }
+         },
+         {
+          "train_number": "16123",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LGO",
+           "name": "Gommern",
+           "lat": 52.074,
+           "lon": 11.8387,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Gommern"
+          }
+         }
+        ],
+        "trains_affected_count": 6,
+        "replacement_services": [
+         {
+          "type": "bus",
+          "type_original": "BNV",
+          "from": {
+           "code": "LGO",
+           "name": "Gommern",
+           "lat": 52.074,
+           "lon": 11.8387,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Gommern"
+          },
+          "to": {
+           "code": "LMN",
+           "name": "Magdeburg-Neustadt",
+           "lat": 52.1486,
+           "lon": 11.6409,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "start_time": "16:00",
+          "status": "ordered"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "email_id": "d1-0003",
+     "received_at": "2026-10-08T16:12:00+02:00",
+     "report_stage": "final",
+     "summary": "Track Magdeburg-Herrenkrug - Biederitz inspected, no damage found; line reopened at 16:05.",
+     "email_text": "RSO Meldung an Aufgabenträger MDSB 2 Region Südost\nEndmeldung an Aufgabenträger\nDatum/Uhrzeit: 08.10.2026 / 13:40 Uhr\nOrt: Magdeburg-Herrenkrug\nHergang/Ursache: 16421 meldet zwischen LMHR und LBZ einen starken Schlag km 135,4\nBetroffene Züge: RB40, RE13\nVsl. Dauer der Einschränkung: beendet 16:05 Uhr\nAuswirkungen und Maßnahmen: Begehung ohne Befund, Strecke ab 16:05 Uhr wieder frei\nTA 16423 LM - LBU / TA 16422 LBU - LM / TA 16425 LM - LBU / TA 16424 LBU - LM\nTA 16122 LGO - LM / TA 16123 LM - LGO\nMit freundlichen Grüßen\n[NAME]\nZentrale Leitstelle Leipzig\nTel. [PHONE]",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d1-0003",
+       "received_at": "2026-10-08T16:12:00+02:00",
+       "subject": "NASA-Meldung der Zentralen Leitstelle Leipzig zu Behinderungen im Regionalverkehr der DB Regio Südost",
+       "has_attachments": false,
+       "subject_category": "A1 DB Leitstelle Leipzig"
+      },
+      "email_type": "disruption_report",
+      "summary": "Track Magdeburg-Herrenkrug - Biederitz inspected, no damage found; line reopened at 16:05.",
+      "operator": "DB Regio Südost",
+      "network": "MDSB II",
+      "report_stage": "final",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "13:40",
+        "end_date": "2026-10-08",
+        "end_time": "16:05",
+        "end_kind": "actual",
+        "duration_minutes": 145,
+        "location": {
+         "code": "LMHR",
+         "name": "Magdeburg-Herrenkrug",
+         "lat": 52.1454,
+         "lon": 11.6765,
+         "state": "Sachsen-Anhalt",
+         "district": "Kreisfreie Stadt Magdeburg",
+         "city": "Magdeburg"
+        },
+        "track_km": "135,4",
+        "in_saxony_anhalt": true,
+        "lines": [
+         "RB40",
+         "RE13"
+        ],
+        "affected_sections": [
+         {
+          "from": {
+           "code": "LMHR",
+           "name": "Magdeburg-Herrenkrug",
+           "lat": 52.1454,
+           "lon": 11.6765,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LBZ",
+           "name": "Biederitz",
+           "lat": 52.1532,
+           "lon": 11.7167,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Biederitz"
+          },
+          "effect": "closed"
+         }
+        ],
+        "cause": {
+         "text": "16421 meldet zwischen LMHR und LBZ einen starken Schlag km 135,4",
+         "short": "Strong impact felt on track"
+        },
+        "impact_summary": "Track inspected by the emergency manager, no visible damage",
+        "trains": [
+         {
+          "train_number": "16423",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LBU",
+           "name": "Burg (b Magdeburg)",
+           "lat": 52.2745,
+           "lon": 11.8407,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Burg"
+          }
+         },
+         {
+          "train_number": "16422",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LBU",
+           "name": "Burg (b Magdeburg)",
+           "lat": 52.2745,
+           "lon": 11.8407,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Burg"
+          },
+          "to": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          }
+         },
+         {
+          "train_number": "16425",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LBU",
+           "name": "Burg (b Magdeburg)",
+           "lat": 52.2745,
+           "lon": 11.8407,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Burg"
+          }
+         },
+         {
+          "train_number": "16424",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LBU",
+           "name": "Burg (b Magdeburg)",
+           "lat": 52.2745,
+           "lon": 11.8407,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Burg"
+          },
+          "to": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          }
+         },
+         {
+          "train_number": "16122",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LGO",
+           "name": "Gommern",
+           "lat": 52.074,
+           "lon": 11.8387,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Gommern"
+          },
+          "to": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          }
+         },
+         {
+          "train_number": "16123",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LGO",
+           "name": "Gommern",
+           "lat": 52.074,
+           "lon": 11.8387,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Gommern"
+          }
+         }
+        ],
+        "trains_affected_count": 6,
+        "replacement_services": [
+         {
+          "type": "bus",
+          "type_original": "BNV",
+          "from": {
+           "code": "LGO",
+           "name": "Gommern",
+           "lat": 52.074,
+           "lon": 11.8387,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Gommern"
+          },
+          "to": {
+           "code": "LMN",
+           "name": "Magdeburg-Neustadt",
+           "lat": 52.1486,
+           "lon": 11.6409,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "start_time": "16:00",
+          "status": "ordered"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "event_id": "EV-0002",
+   "kind": "unplanned",
+   "geometry": {
+    "stretch": [
+     [
+      11.987751,
+      51.478032
+     ],
+     [
+      11.98762,
+      51.478177
+     ],
+     [
+      11.987227,
+      51.4786
+     ],
+     [
+      11.987084,
+      51.478763
+     ],
+     [
+      11.987016,
+      51.478845
+     ],
+     [
+      11.98695,
+      51.478929
+     ],
+     [
+      11.986897,
+      51.479
+     ],
+     [
+      11.986834,
+      51.479092
+     ],
+     [
+      11.986794,
+      51.479155
+     ],
+     [
+      11.986738,
+      51.479249
+     ],
+     [
+      11.986704,
+      51.479312
+     ],
+     [
+      11.986656,
+      51.479408
+     ],
+     [
+      11.986626,
+      51.479473
+     ],
+     [
+      11.986586,
+      51.47957
+     ],
+     [
+      11.986562,
+      51.479635
+     ],
+     [
+      11.986529,
+      51.479734
+     ],
+     [
+      11.98651,
+      51.479799
+     ],
+     [
+      11.986491,
+      51.479877
+     ],
+     [
+      11.986471,
+      51.479968
+     ],
+     [
+      11.986455,
+      51.480059
+     ],
+     [
+      11.986441,
+      51.48015
+     ],
+     [
+      11.986418,
+      51.480333
+     ],
+     [
+      11.986404,
+      51.480449
+     ],
+     [
+      11.986037,
+      51.483523
+     ],
+     [
+      11.985989,
+      51.483929
+     ],
+     [
+      11.985968,
+      51.484108
+     ],
+     [
+      11.98595,
+      51.484288
+     ],
+     [
+      11.985936,
+      51.484467
+     ],
+     [
+      11.985932,
+      51.484557
+     ],
+     [
+      11.985929,
+      51.484647
+     ],
+     [
+      11.985929,
+      51.484737
+     ],
+     [
+      11.985931,
+      51.484827
+     ],
+     [
+      11.985935,
+      51.484917
+     ],
+     [
+      11.985946,
+      51.485039
+     ],
+     [
+      11.985962,
+      51.485156
+     ],
+     [
+      11.985975,
+      51.485234
+     ],
+     [
+      11.985991,
+      51.485311
+     ],
+     [
+      11.986009,
+      51.485389
+     ],
+     [
+      11.986029,
+      51.485466
+     ],
+     [
+      11.986051,
+      51.485543
+     ],
+     [
+      11.986076,
+      51.485619
+     ],
+     [
+      11.986103,
+      51.485695
+     ],
+     [
+      11.986147,
+      51.485809
+     ],
+     [
+      11.98618,
+      51.485885
+     ],
+     [
+      11.986233,
+      51.485997
+     ],
+     [
+      11.986271,
+      51.486071
+     ],
+     [
+      11.986332,
+      51.486182
+     ],
+     [
+      11.986375,
+      51.486255
+     ],
+     [
+      11.986444,
+      51.486364
+     ],
+     [
+      11.986493,
+      51.486436
+     ],
+     [
+      11.98657,
+      51.486543
+     ],
+     [
+      11.986623,
+      51.486614
+     ],
+     [
+      11.986708,
+      51.486718
+     ],
+     [
+      11.986767,
+      51.486787
+     ],
+     [
+      11.986864,
+      51.486894
+     ],
+     [
+      11.986938,
+      51.486971
+     ],
+     [
+      11.987092,
+      51.487123
+     ],
+     [
+      11.987172,
+      51.487198
+     ],
+     [
+      11.987336,
+      51.487345
+     ],
+     [
+      11.987591,
+      51.487563
+     ],
+     [
+      11.989386,
+      51.489054
+     ],
+     [
+      11.989735,
+      51.48934
+     ],
+     [
+      11.989868,
+      51.489446
+     ],
+     [
+      11.98998,
+      51.489531
+     ],
+     [
+      11.990208,
+      51.489701
+     ],
+     [
+      11.990383,
+      51.489825
+     ],
+     [
+      11.990502,
+      51.489907
+     ],
+     [
+      11.990745,
+      51.490068
+     ],
+     [
+      11.990994,
+      51.490226
+     ],
+     [
+      11.991249,
+      51.490379
+     ],
+     [
+      11.99151,
+      51.490529
+     ],
+     [
+      11.991739,
+      51.490654
+     ],
+     [
+      11.992069,
+      51.490828
+     ],
+     [
+      11.99266,
+      51.491135
+     ],
+     [
+      11.993973,
+      51.491817
+     ],
+     [
+      11.994247,
+      51.491962
+     ],
+     [
+      11.994361,
+      51.492023
+     ],
+     [
+      11.995123,
+      51.492435
+     ],
+     [
+      11.995364,
+      51.492561
+     ],
+     [
+      11.995561,
+      51.49266
+     ],
+     [
+      11.995828,
+      51.492789
+     ],
+     [
+      11.9961,
+      51.492913
+     ],
+     [
+      11.996378,
+      51.493033
+     ],
+     [
+      11.99666,
+      51.493148
+     ],
+     [
+      11.996947,
+      51.493258
+     ],
+     [
+      11.997165,
+      51.493338
+     ],
+     [
+      11.99738,
+      51.493414
+     ],
+     [
+      11.997617,
+      51.493495
+     ],
+     [
+      11.997801,
+      51.493558
+     ],
+     [
+      11.998081,
+      51.493657
+     ],
+     [
+      11.998219,
+      51.493709
+     ],
+     [
+      11.998355,
+      51.493763
+     ],
+     [
+      11.998488,
+      51.49382
+     ],
+     [
+      11.998634,
+      51.493886
+     ],
+     [
+      11.998751,
+      51.493944
+     ],
+     [
+      11.998902,
+      51.494024
+     ],
+     [
+      11.99901,
+      51.494087
+     ],
+     [
+      11.99915,
+      51.494175
+     ],
+     [
+      11.999251,
+      51.494243
+     ],
+     [
+      11.999348,
+      51.494313
+     ],
+     [
+      11.999441,
+      51.494385
+     ],
+     [
+      11.99953,
+      51.49446
+     ],
+     [
+      11.999615,
+      51.494536
+     ],
+     [
+      11.999696,
+      51.494613
+     ],
+     [
+      11.999748,
+      51.494666
+     ],
+     [
+      11.999822,
+      51.494746
+     ],
+     [
+      11.999891,
+      51.494828
+     ],
+     [
+      11.999956,
+      51.494912
+     ],
+     [
+      11.999997,
+      51.494968
+     ],
+     [
+      12.000057,
+      51.495058
+     ],
+     [
+      12.000118,
+      51.495157
+     ],
+     [
+      12.000175,
+      51.495258
+     ],
+     [
+      12.00021,
+      51.495325
+     ],
+     [
+      12.000258,
+      51.495428
+     ],
+     [
+      12.000287,
+      51.495496
+     ],
+     [
+      12.000327,
+      51.4956
+     ],
+     [
+      12.000352,
+      51.495669
+     ],
+     [
+      12.000383,
+      51.495774
+     ],
+     [
+      12.00041,
+      51.495879
+     ],
+     [
+      12.000432,
+      51.495984
+     ],
+     [
+      12.000444,
+      51.496055
+     ],
+     [
+      12.000458,
+      51.496161
+     ],
+     [
+      12.000464,
+      51.496232
+     ],
+     [
+      12.000469,
+      51.496338
+     ],
+     [
+      12.00047,
+      51.496409
+     ],
+     [
+      12.000466,
+      51.496516
+     ],
+     [
+      12.000461,
+      51.496587
+     ],
+     [
+      12.00045,
+      51.496689
+     ],
+     [
+      12.000434,
+      51.496784
+     ],
+     [
+      12.000414,
+      51.496879
+     ],
+     [
+      12.000389,
+      51.496973
+     ],
+     [
+      12.000359,
+      51.497067
+     ],
+     [
+      12.000336,
+      51.497129
+     ],
+     [
+      12.000298,
+      51.497221
+     ],
+     [
+      12.000256,
+      51.497313
+     ],
+     [
+      12.000208,
+      51.497404
+     ],
+     [
+      12.000155,
+      51.497495
+     ],
+     [
+      12.000098,
+      51.497584
+     ],
+     [
+      12.000035,
+      51.497673
+     ],
+     [
+      11.999968,
+      51.49776
+     ],
+     [
+      11.999896,
+      51.497846
+     ],
+     [
+      11.99982,
+      51.49793
+     ],
+     [
+      11.999739,
+      51.498013
+     ],
+     [
+      11.999654,
+      51.498094
+     ],
+     [
+      11.999565,
+      51.498173
+     ],
+     [
+      11.999472,
+      51.498251
+     ],
+     [
+      11.999374,
+      51.498326
+     ],
+     [
+      11.999272,
+      51.498399
+     ],
+     [
+      11.999167,
+      51.49847
+     ],
+     [
+      11.999058,
+      51.498539
+     ],
+     [
+      11.998945,
+      51.498605
+     ],
+     [
+      11.998829,
+      51.49867
+     ],
+     [
+      11.99871,
+      51.498731
+     ],
+     [
+      11.998587,
+      51.49879
+     ],
+     [
+      11.998461,
+      51.498847
+     ],
+     [
+      11.998332,
+      51.498901
+     ],
+     [
+      11.998201,
+      51.498952
+     ],
+     [
+      11.998066,
+      51.499001
+     ],
+     [
+      11.99793,
+      51.499046
+     ],
+     [
+      11.997791,
+      51.499089
+     ],
+     [
+      11.997649,
+      51.499129
+     ],
+     [
+      11.997506,
+      51.499166
+     ],
+     [
+      11.997361,
+      51.4992
+     ],
+     [
+      11.997214,
+      51.499231
+     ],
+     [
+      11.997115,
+      51.49925
+     ],
+     [
+      11.996915,
+      51.499284
+     ],
+     [
+      11.996764,
+      51.499305
+     ],
+     [
+      11.996561,
+      51.499329
+     ],
+     [
+      11.996356,
+      51.499348
+     ],
+     [
+      11.99615,
+      51.49936
+     ],
+     [
+      11.995983,
+      51.499366
+     ],
+     [
+      11.995782,
+      51.499369
+     ],
+     [
+      11.995566,
+      51.499368
+     ],
+     [
+      11.995321,
+      51.499362
+     ],
+     [
+      11.995019,
+      51.499351
+     ],
+     [
+      11.994846,
+      51.499343
+     ],
+     [
+      11.99034,
+      51.499149
+     ],
+     [
+      11.989995,
+      51.499137
+     ],
+     [
+      11.989693,
+      51.499129
+     ],
+     [
+      11.989405,
+      51.499124
+     ],
+     [
+      11.989146,
+      51.499123
+     ],
+     [
+      11.988844,
+      51.499125
+     ],
+     [
+      11.988542,
+      51.499132
+     ],
+     [
+      11.988254,
+      51.499143
+     ],
+     [
+      11.987953,
+      51.499158
+     ],
+     [
+      11.987652,
+      51.499178
+     ],
+     [
+      11.987352,
+      51.499202
+     ],
+     [
+      11.987053,
+      51.49923
+     ],
+     [
+      11.986755,
+      51.499263
+     ],
+     [
+      11.986487,
+      51.499296
+     ],
+     [
+      11.986219,
+      51.499333
+     ],
+     [
+      11.985954,
+      51.499373
+     ],
+     [
+      11.985688,
+      51.499417
+     ],
+     [
+      11.985425,
+      51.499463
+     ],
+     [
+      11.985136,
+      51.499518
+     ],
+     [
+      11.984834,
+      51.499579
+     ],
+     [
+      11.984507,
+      51.499648
+     ],
+     [
+      11.983936,
+      51.499773
+     ],
+     [
+      11.975745,
+      51.501581
+     ],
+     [
+      11.975339,
+      51.501674
+     ],
+     [
+      11.975002,
+      51.501754
+     ],
+     [
+      11.974695,
+      51.50183
+     ],
+     [
+      11.974403,
+      51.501908
+     ],
+     [
+      11.974128,
+      51.501986
+     ],
+     [
+      11.973868,
+      51.502064
+     ],
+     [
+      11.973599,
+      51.50215
+     ],
+     [
+      11.973346,
+      51.502235
+     ],
+     [
+      11.973084,
+      51.502329
+     ],
+     [
+      11.972837,
+      51.502422
+     ],
+     [
+      11.972592,
+      51.50252
+     ],
+     [
+      11.972341,
+      51.502625
+     ],
+     [
+      11.972095,
+      51.502734
+     ],
+     [
+      11.971864,
+      51.502841
+     ],
+     [
+      11.971637,
+      51.502952
+     ],
+     [
+      11.971414,
+      51.503066
+     ],
+     [
+      11.971185,
+      51.503189
+     ],
+     [
+      11.970971,
+      51.503309
+     ],
+     [
+      11.970762,
+      51.503433
+     ],
+     [
+      11.970558,
+      51.50356
+     ],
+     [
+      11.970348,
+      51.503696
+     ],
+     [
+      11.970154,
+      51.503829
+     ],
+     [
+      11.969965,
+      51.503964
+     ],
+     [
+      11.969781,
+      51.504103
+     ],
+     [
+      11.969603,
+      51.504244
+     ],
+     [
+      11.969429,
+      51.504387
+     ],
+     [
+      11.969253,
+      51.504541
+     ],
+     [
+      11.969092,
+      51.504689
+     ],
+     [
+      11.968928,
+      51.504848
+     ],
+     [
+      11.968778,
+      51.505002
+     ],
+     [
+      11.968634,
+      51.505157
+     ],
+     [
+      11.968496,
+      51.505315
+     ],
+     [
+      11.968365,
+      51.505475
+     ],
+     [
+      11.968239,
+      51.505637
+     ],
+     [
+      11.96812,
+      51.505801
+     ],
+     [
+      11.968007,
+      51.505966
+     ],
+     [
+      11.967932,
+      51.506083
+     ],
+     [
+      11.96787,
+      51.506183
+     ],
+     [
+      11.967801,
+      51.506302
+     ],
+     [
+      11.967744,
+      51.506403
+     ],
+     [
+      11.967681,
+      51.506523
+     ],
+     [
+      11.967629,
+      51.506626
+     ],
+     [
+      11.967572,
+      51.506747
+     ],
+     [
+      11.967526,
+      51.50685
+     ],
+     [
+      11.967475,
+      51.506972
+     ],
+     [
+      11.967433,
+      51.507077
+     ],
+     [
+      11.967389,
+      51.5072
+     ],
+     [
+      11.967353,
+      51.507305
+     ],
+     [
+      11.967319,
+      51.507411
+     ],
+     [
+      11.967285,
+      51.507528
+     ],
+     [
+      11.967252,
+      51.507652
+     ],
+     [
+      11.967222,
+      51.507776
+     ],
+     [
+      11.967221,
+      51.507781
+     ],
+     [
+      11.967184,
+      51.507955
+     ],
+     [
+      11.96715,
+      51.508133
+     ],
+     [
+      11.967117,
+      51.50833
+     ],
+     [
+      11.967085,
+      51.508545
+     ],
+     [
+      11.96665,
+      51.511787
+     ],
+     [
+      11.966615,
+      51.512037
+     ],
+     [
+      11.966584,
+      51.512234
+     ],
+     [
+      11.966557,
+      51.512395
+     ],
+     [
+      11.966529,
+      51.512538
+     ],
+     [
+      11.966499,
+      51.51268
+     ],
+     [
+      11.966466,
+      51.512823
+     ],
+     [
+      11.966429,
+      51.512965
+     ],
+     [
+      11.96639,
+      51.513106
+     ],
+     [
+      11.966348,
+      51.513248
+     ],
+     [
+      11.966304,
+      51.513384
+     ],
+     [
+      11.966214,
+      51.513648
+     ],
+     [
+      11.96609,
+      51.51398
+     ],
+     [
+      11.964296,
+      51.518641
+     ],
+     [
+      11.963907,
+      51.519673
+     ],
+     [
+      11.963318,
+      51.521216
+     ],
+     [
+      11.962802,
+      51.522591
+     ],
+     [
+      11.962669,
+      51.522941
+     ],
+     [
+      11.962195,
+      51.524176
+     ]
+    ],
+    "stretch_how": "route 6344 between LH and LHT",
+    "point": [
+     11.987855,
+     51.499164
+    ],
+    "point_how": "middle of the affected stretch (no place given)"
+   },
+   "reports": [
+    {
+     "email_id": "d2-0001",
+     "received_at": "2026-10-08T14:12:00+02:00",
+     "report_stage": "single",
+     "summary": "S5 train 26931 about 20 minutes late between Halle (Saale) Hbf and Halle-Trotha after a signal box fault.",
+     "email_text": "Sehr geehrte Damen und Herren,\nwir geben Ihnen Kenntnis von einer Störung der aktuellen Betriebslage im Netz MDSB\nauf der Linie S5\n►► Störungstag: 08.10.2026, ab 14:05 Uhr\nUrsache: Störung an Stellwerk\nBeim Zug 26931 zwischen dem Bahnhof LH (Halle(Saale)Hbf) und dem Bahnhof LHT (Halle-Trotha)\nkommt es zu Verspätungen von 20 Minuten.\nBeeinträchtigungen/Maßnahmen: --\n◄◄ Ende der Störung:\nMit freundlichen Grüßen\n[NAME]",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d2-0001",
+       "received_at": "2026-10-08T14:12:00+02:00",
+       "subject": "Verspätungsmeldung Linie S5 Netz MDSB",
+       "has_attachments": false,
+       "subject_category": "A5 Länderbahn"
+      },
+      "email_type": "disruption_report",
+      "summary": "S5 train 26931 about 20 minutes late between Halle (Saale) Hbf and Halle-Trotha after a signal box fault.",
+      "operator": "Die Länderbahn",
+      "network": "MDSB",
+      "report_stage": "single",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "14:05",
+        "end_kind": "unknown",
+        "in_saxony_anhalt": true,
+        "lines": [
+         "S5"
+        ],
+        "affected_sections": [
+         {
+          "line": "S5",
+          "from": {
+           "code": "LH",
+           "name": "Halle (Saale) Hbf",
+           "lat": 51.4769,
+           "lon": 11.9865,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Halle (Saale)",
+           "city": "Halle (Saale)"
+          },
+          "to": {
+           "code": "LHT",
+           "name": "Halle-Trotha",
+           "lat": 51.5241,
+           "lon": 11.9621,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Halle (Saale)",
+           "city": "Halle (Saale)"
+          },
+          "effect": "delayed"
+         }
+        ],
+        "cause": {
+         "text": "Stellwerksstörung",
+         "short": "Signal box fault",
+         "category_original": "Störung an Stellwerk"
+        },
+        "trains": [
+         {
+          "train_number": "26931",
+          "line": "S5",
+          "date": "2026-10-08",
+          "effect": "delayed",
+          "from": {
+           "code": "LH",
+           "name": "Halle (Saale) Hbf",
+           "lat": 51.4769,
+           "lon": 11.9865,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Halle (Saale)",
+           "city": "Halle (Saale)"
+          },
+          "to": {
+           "code": "LHT",
+           "name": "Halle-Trotha",
+           "lat": 51.5241,
+           "lon": 11.9621,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Halle (Saale)",
+           "city": "Halle (Saale)"
+          },
+          "delay_minutes": 20
+         }
+        ],
+        "trains_affected_count": 1
+       }
+      ]
+     }
+    },
+    {
+     "email_id": "d2-0002",
+     "received_at": "2026-10-08T14:47:00+02:00",
+     "report_stage": "single",
+     "summary": "S5 train 26935 about 25 minutes late between Halle (Saale) Hbf and Halle-Trotha; signal box fault continues.",
+     "email_text": "Sehr geehrte Damen und Herren,\nwir geben Ihnen Kenntnis von einer Störung der aktuellen Betriebslage im Netz MDSB\nauf der Linie S5\n►► Störungstag: 08.10.2026, ab 14:05 Uhr\nUrsache: Störung an Stellwerk\nBeim Zug 26935 zwischen dem Bahnhof LH (Halle(Saale)Hbf) und dem Bahnhof LHT (Halle-Trotha)\nkommt es zu Verspätungen von 25 Minuten.\nBeeinträchtigungen/Maßnahmen: --\n◄◄ Ende der Störung:\nMit freundlichen Grüßen\n[NAME]",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d2-0002",
+       "received_at": "2026-10-08T14:47:00+02:00",
+       "subject": "Verspätungsmeldung Linie S5 Netz MDSB",
+       "has_attachments": false,
+       "subject_category": "A5 Länderbahn"
+      },
+      "email_type": "disruption_report",
+      "summary": "S5 train 26935 about 25 minutes late between Halle (Saale) Hbf and Halle-Trotha; signal box fault continues.",
+      "operator": "Die Länderbahn",
+      "network": "MDSB",
+      "report_stage": "single",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "14:05",
+        "end_kind": "unknown",
+        "in_saxony_anhalt": true,
+        "lines": [
+         "S5"
+        ],
+        "affected_sections": [
+         {
+          "line": "S5",
+          "from": {
+           "code": "LH",
+           "name": "Halle (Saale) Hbf",
+           "lat": 51.4769,
+           "lon": 11.9865,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Halle (Saale)",
+           "city": "Halle (Saale)"
+          },
+          "to": {
+           "code": "LHT",
+           "name": "Halle-Trotha",
+           "lat": 51.5241,
+           "lon": 11.9621,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Halle (Saale)",
+           "city": "Halle (Saale)"
+          },
+          "effect": "delayed"
+         }
+        ],
+        "cause": {
+         "text": "Stellwerksstörung",
+         "short": "Signal box fault",
+         "category_original": "Störung an Stellwerk"
+        },
+        "trains": [
+         {
+          "train_number": "26935",
+          "line": "S5",
+          "date": "2026-10-08",
+          "effect": "delayed",
+          "from": {
+           "code": "LH",
+           "name": "Halle (Saale) Hbf",
+           "lat": 51.4769,
+           "lon": 11.9865,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Halle (Saale)",
+           "city": "Halle (Saale)"
+          },
+          "to": {
+           "code": "LHT",
+           "name": "Halle-Trotha",
+           "lat": 51.5241,
+           "lon": 11.9621,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Halle (Saale)",
+           "city": "Halle (Saale)"
+          },
+          "delay_minutes": 25
+         }
+        ],
+        "trains_affected_count": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "event_id": "EV-0003",
+   "kind": "unplanned",
+   "geometry": {
+    "stretch": [
+     [
+      11.551029,
+      51.518267
+     ],
+     [
+      11.550401,
+      51.518514
+     ],
+     [
+      11.549988,
+      51.518674
+     ],
+     [
+      11.549571,
+      51.518829
+     ],
+     [
+      11.549298,
+      51.518925
+     ],
+     [
+      11.549017,
+      51.519018
+     ],
+     [
+      11.548732,
+      51.519107
+     ],
+     [
+      11.548517,
+      51.51917
+     ],
+     [
+      11.548306,
+      51.519229
+     ],
+     [
+      11.547997,
+      51.519311
+     ],
+     [
+      11.547662,
+      51.519396
+     ],
+     [
+      11.547322,
+      51.519478
+     ],
+     [
+      11.54698,
+      51.519558
+     ],
+     [
+      11.546636,
+      51.519636
+     ],
+     [
+      11.546191,
+      51.519731
+     ],
+     [
+      11.545895,
+      51.519791
+     ],
+     [
+      11.545597,
+      51.519848
+     ],
+     [
+      11.545301,
+      51.519899
+     ],
+     [
+      11.545119,
+      51.519928
+     ],
+     [
+      11.544992,
+      51.519948
+     ],
+     [
+      11.544681,
+      51.51999
+     ],
+     [
+      11.544368,
+      51.520028
+     ],
+     [
+      11.54399,
+      51.520066
+     ],
+     [
+      11.543681,
+      51.520093
+     ],
+     [
+      11.542708,
+      51.520174
+     ],
+     [
+      11.542381,
+      51.520202
+     ],
+     [
+      11.541892,
+      51.520248
+     ],
+     [
+      11.541241,
+      51.520313
+     ],
+     [
+      11.540592,
+      51.520384
+     ],
+     [
+      11.539934,
+      51.520462
+     ],
+     [
+      11.526747,
+      51.522038
+     ],
+     [
+      11.526705,
+      51.522043
+     ],
+     [
+      11.526315,
+      51.522089
+     ],
+     [
+      11.526026,
+      51.522121
+     ],
+     [
+      11.525736,
+      51.522149
+     ],
+     [
+      11.525591,
+      51.522162
+     ],
+     [
+      11.5253,
+      51.522183
+     ],
+     [
+      11.525008,
+      51.522199
+     ],
+     [
+      11.524743,
+      51.522207
+     ],
+     [
+      11.52455,
+      51.522209
+     ],
+     [
+      11.524422,
+      51.522209
+     ],
+     [
+      11.524165,
+      51.522204
+     ],
+     [
+      11.524036,
+      51.522199
+     ],
+     [
+      11.523844,
+      51.52219
+     ],
+     [
+      11.523589,
+      51.522172
+     ],
+     [
+      11.523398,
+      51.522155
+     ],
+     [
+      11.523208,
+      51.522135
+     ],
+     [
+      11.523019,
+      51.522111
+     ],
+     [
+      11.52283,
+      51.522085
+     ],
+     [
+      11.522644,
+      51.522055
+     ],
+     [
+      11.522458,
+      51.522022
+     ],
+     [
+      11.522274,
+      51.521987
+     ],
+     [
+      11.522091,
+      51.521948
+     ],
+     [
+      11.521904,
+      51.521904
+     ],
+     [
+      11.521639,
+      51.521836
+     ],
+     [
+      11.521522,
+      51.521803
+     ],
+     [
+      11.521371,
+      51.521758
+     ],
+     [
+      11.521222,
+      51.521709
+     ],
+     [
+      11.521075,
+      51.521659
+     ],
+     [
+      11.52093,
+      51.521606
+     ],
+     [
+      11.520741,
+      51.521531
+     ],
+     [
+      11.520635,
+      51.521486
+     ],
+     [
+      11.520403,
+      51.521381
+     ],
+     [
+      11.520242,
+      51.521303
+     ],
+     [
+      11.520088,
+      51.521225
+     ],
+     [
+      11.519938,
+      51.521145
+     ],
+     [
+      11.519791,
+      51.521062
+     ],
+     [
+      11.519648,
+      51.520977
+     ],
+     [
+      11.519462,
+      51.520859
+     ],
+     [
+      11.519326,
+      51.520769
+     ],
+     [
+      11.519195,
+      51.520677
+     ],
+     [
+      11.519135,
+      51.520633
+     ],
+     [
+      11.519027,
+      51.520552
+     ],
+     [
+      11.518911,
+      51.52046
+     ],
+     [
+      11.518799,
+      51.520366
+     ],
+     [
+      11.518739,
+      51.520313
+     ],
+     [
+      11.518692,
+      51.520271
+     ],
+     [
+      11.518588,
+      51.520173
+     ],
+     [
+      11.518457,
+      51.52004
+     ],
+     [
+      11.518394,
+      51.519973
+     ],
+     [
+      11.518393,
+      51.519971
+     ],
+     [
+      11.518304,
+      51.51987
+     ],
+     [
+      11.518218,
+      51.519766
+     ],
+     [
+      11.518137,
+      51.519661
+     ],
+     [
+      11.518085,
+      51.51959
+     ],
+     [
+      11.518011,
+      51.519482
+     ],
+     [
+      11.517943,
+      51.519373
+     ],
+     [
+      11.517879,
+      51.519263
+     ],
+     [
+      11.517838,
+      51.51919
+     ],
+     [
+      11.517782,
+      51.519078
+     ],
+     [
+      11.517731,
+      51.518965
+     ],
+     [
+      11.517685,
+      51.518852
+     ],
+     [
+      11.517644,
+      51.518738
+     ],
+     [
+      11.517608,
+      51.518623
+     ],
+     [
+      11.517577,
+      51.518508
+     ],
+     [
+      11.51755,
+      51.518392
+     ],
+     [
+      11.517536,
+      51.518314
+     ],
+     [
+      11.517524,
+      51.518237
+     ],
+     [
+      11.517513,
+      51.518159
+     ],
+     [
+      11.517503,
+      51.518042
+     ],
+     [
+      11.517498,
+      51.517964
+     ],
+     [
+      11.517496,
+      51.51788
+     ],
+     [
+      11.517496,
+      51.517782
+     ],
+     [
+      11.5175,
+      51.517683
+     ],
+     [
+      11.517507,
+      51.517584
+     ],
+     [
+      11.517516,
+      51.517486
+     ],
+     [
+      11.51754,
+      51.517289
+     ],
+     [
+      11.51757,
+      51.517093
+     ],
+     [
+      11.517651,
+      51.516615
+     ],
+     [
+      11.51768,
+      51.516423
+     ],
+     [
+      11.517693,
+      51.516326
+     ],
+     [
+      11.517703,
+      51.51623
+     ],
+     [
+      11.517712,
+      51.516134
+     ],
+     [
+      11.517718,
+      51.516037
+     ],
+     [
+      11.517721,
+      51.51594
+     ],
+     [
+      11.517721,
+      51.515844
+     ],
+     [
+      11.517717,
+      51.515747
+     ],
+     [
+      11.517707,
+      51.515631
+     ],
+     [
+      11.517698,
+      51.515559
+     ],
+     [
+      11.517687,
+      51.515488
+     ],
+     [
+      11.517674,
+      51.515416
+     ],
+     [
+      11.517658,
+      51.515345
+     ],
+     [
+      11.51764,
+      51.515275
+     ],
+     [
+      11.51762,
+      51.515204
+     ],
+     [
+      11.517598,
+      51.515134
+     ],
+     [
+      11.517574,
+      51.515063
+     ],
+     [
+      11.517547,
+      51.514994
+     ],
+     [
+      11.517518,
+      51.514924
+     ],
+     [
+      11.517467,
+      51.514812
+     ],
+     [
+      11.517423,
+      51.514726
+     ],
+     [
+      11.517381,
+      51.514647
+     ],
+     [
+      11.517339,
+      51.514575
+     ],
+     [
+      11.517274,
+      51.514469
+     ],
+     [
+      11.517204,
+      51.514363
+     ],
+     [
+      11.51713,
+      51.514258
+     ],
+     [
+      11.517078,
+      51.51419
+     ],
+     [
+      11.516996,
+      51.514087
+     ],
+     [
+      11.516911,
+      51.513987
+     ],
+     [
+      11.516851,
+      51.513921
+     ],
+     [
+      11.51679,
+      51.513855
+     ],
+     [
+      11.516694,
+      51.513759
+     ],
+     [
+      11.516628,
+      51.513695
+     ],
+     [
+      11.516525,
+      51.513602
+     ],
+     [
+      11.516454,
+      51.513541
+     ],
+     [
+      11.516345,
+      51.51345
+     ],
+     [
+      11.516231,
+      51.513362
+     ],
+     [
+      11.516113,
+      51.513275
+     ],
+     [
+      11.516035,
+      51.513221
+     ],
+     [
+      11.515915,
+      51.513141
+     ],
+     [
+      11.515792,
+      51.513063
+     ],
+     [
+      11.515665,
+      51.512987
+     ],
+     [
+      11.515579,
+      51.512937
+     ],
+     [
+      11.515447,
+      51.512865
+     ],
+     [
+      11.515312,
+      51.512794
+     ],
+     [
+      11.515218,
+      51.512748
+     ],
+     [
+      11.515123,
+      51.512702
+     ],
+     [
+      11.514977,
+      51.512636
+     ],
+     [
+      11.514878,
+      51.512593
+     ],
+     [
+      11.514728,
+      51.512531
+     ],
+     [
+      11.514626,
+      51.512492
+     ],
+     [
+      11.514471,
+      51.512434
+     ],
+     [
+      11.514314,
+      51.512379
+     ],
+     [
+      11.514154,
+      51.512328
+     ],
+     [
+      11.513937,
+      51.512263
+     ],
+     [
+      11.513772,
+      51.512218
+     ],
+     [
+      11.51366,
+      51.512189
+     ],
+     [
+      11.513492,
+      51.512149
+     ],
+     [
+      11.513379,
+      51.512124
+     ],
+     [
+      11.513265,
+      51.5121
+     ],
+     [
+      11.513093,
+      51.512067
+     ],
+     [
+      11.512977,
+      51.512046
+     ],
+     [
+      11.512803,
+      51.512018
+     ],
+     [
+      11.512686,
+      51.512001
+     ],
+     [
+      11.51251,
+      51.511978
+     ],
+     [
+      11.512391,
+      51.511964
+     ],
+     [
+      11.512213,
+      51.511946
+     ],
+     [
+      11.512094,
+      51.511936
+     ],
+     [
+      11.511915,
+      51.511923
+     ],
+     [
+      11.511676,
+      51.511911
+     ],
+     [
+      11.511496,
+      51.511906
+     ],
+     [
+      11.511376,
+      51.511904
+     ],
+     [
+      11.511256,
+      51.511904
+     ],
+     [
+      11.511075,
+      51.511906
+     ],
+     [
+      11.510895,
+      51.511911
+     ],
+     [
+      11.510776,
+      51.511916
+     ],
+     [
+      11.510596,
+      51.511926
+     ],
+     [
+      11.510477,
+      51.511935
+     ],
+     [
+      11.510358,
+      51.511945
+     ],
+     [
+      11.51018,
+      51.511963
+     ],
+     [
+      11.510062,
+      51.511976
+     ],
+     [
+      11.509885,
+      51.511999
+     ],
+     [
+      11.50971,
+      51.512025
+     ],
+     [
+      11.509594,
+      51.512044
+     ],
+     [
+      11.509324,
+      51.512094
+     ],
+     [
+      11.509183,
+      51.512122
+     ],
+     [
+      11.508904,
+      51.512185
+     ],
+     [
+      11.508627,
+      51.512253
+     ],
+     [
+      11.508217,
+      51.512361
+     ],
+     [
+      11.50781,
+      51.512475
+     ],
+     [
+      11.507618,
+      51.512529
+     ],
+     [
+      11.499795,
+      51.514734
+     ],
+     [
+      11.499782,
+      51.514738
+     ],
+     [
+      11.475496,
+      51.521568
+     ],
+     [
+      11.475084,
+      51.521683
+     ],
+     [
+      11.474808,
+      51.521758
+     ],
+     [
+      11.474391,
+      51.521865
+     ],
+     [
+      11.474111,
+      51.521932
+     ],
+     [
+      11.473901,
+      51.521979
+     ],
+     [
+      11.473762,
+      51.522008
+     ],
+     [
+      11.473551,
+      51.522049
+     ],
+     [
+      11.47341,
+      51.522075
+     ],
+     [
+      11.473126,
+      51.522123
+     ],
+     [
+      11.47284,
+      51.522165
+     ],
+     [
+      11.472624,
+      51.522193
+     ],
+     [
+      11.47248,
+      51.522211
+     ],
+     [
+      11.47219,
+      51.522241
+     ],
+     [
+      11.471899,
+      51.522266
+     ],
+     [
+      11.471679,
+      51.522281
+     ],
+     [
+      11.471521,
+      51.52229
+     ],
+     [
+      11.471204,
+      51.522304
+     ],
+     [
+      11.470886,
+      51.522312
+     ],
+     [
+      11.470568,
+      51.522315
+     ],
+     [
+      11.47025,
+      51.522313
+     ],
+     [
+      11.469932,
+      51.522305
+     ],
+     [
+      11.469773,
+      51.522299
+     ],
+     [
+      11.469535,
+      51.522288
+     ],
+     [
+      11.469219,
+      51.522268
+     ],
+     [
+      11.468911,
+      51.522243
+     ],
+     [
+      11.468481,
+      51.5222
+     ],
+     [
+      11.468053,
+      51.52215
+     ],
+     [
+      11.467627,
+      51.522095
+     ],
+     [
+      11.460245,
+      51.52108
+     ],
+     [
+      11.459804,
+      51.521018
+     ],
+     [
+      11.459366,
+      51.520951
+     ],
+     [
+      11.459075,
+      51.520902
+     ],
+     [
+      11.45893,
+      51.520875
+     ],
+     [
+      11.458643,
+      51.520819
+     ],
+     [
+      11.458501,
+      51.520789
+     ],
+     [
+      11.458291,
+      51.520741
+     ],
+     [
+      11.458116,
+      51.520698
+     ],
+     [
+      11.457943,
+      51.520652
+     ],
+     [
+      11.457771,
+      51.520604
+     ],
+     [
+      11.457602,
+      51.520553
+     ],
+     [
+      11.457427,
+      51.520497
+     ],
+     [
+      11.45731,
+      51.520458
+     ],
+     [
+      11.457194,
+      51.520417
+     ],
+     [
+      11.457023,
+      51.520354
+     ],
+     [
+      11.456853,
+      51.520287
+     ],
+     [
+      11.456687,
+      51.520219
+     ],
+     [
+      11.456524,
+      51.520147
+     ],
+     [
+      11.456363,
+      51.520073
+     ],
+     [
+      11.456206,
+      51.519996
+     ],
+     [
+      11.456134,
+      51.519959
+     ],
+     [
+      11.456001,
+      51.51989
+     ],
+     [
+      11.455851,
+      51.519808
+     ],
+     [
+      11.455657,
+      51.519694
+     ],
+     [
+      11.455515,
+      51.519607
+     ],
+     [
+      11.455332,
+      51.519486
+     ],
+     [
+      11.4552,
+      51.519393
+     ],
+     [
+      11.455029,
+      51.519266
+     ],
+     [
+      11.454905,
+      51.519168
+     ],
+     [
+      11.454778,
+      51.519062
+     ],
+     [
+      11.454652,
+      51.518952
+     ],
+     [
+      11.45453,
+      51.51884
+     ],
+     [
+      11.454413,
+      51.518726
+     ],
+     [
+      11.454263,
+      51.518572
+     ],
+     [
+      11.454121,
+      51.518414
+     ],
+     [
+      11.454053,
+      51.518335
+     ],
+     [
+      11.453922,
+      51.518175
+     ],
+     [
+      11.453797,
+      51.518012
+     ],
+     [
+      11.453737,
+      51.51793
+     ],
+     [
+      11.453619,
+      51.517766
+     ],
+     [
+      11.453504,
+      51.517601
+     ],
+     [
+      11.453392,
+      51.517435
+     ],
+     [
+      11.451712,
+      51.514933
+     ],
+     [
+      11.45132,
+      51.514349
+     ],
+     [
+      11.451149,
+      51.5141
+     ],
+     [
+      11.451028,
+      51.513937
+     ],
+     [
+      11.450964,
+      51.513856
+     ],
+     [
+      11.450899,
+      51.513775
+     ],
+     [
+      11.450837,
+      51.513703
+     ],
+     [
+      11.450779,
+      51.513638
+     ],
+     [
+      11.450689,
+      51.513542
+     ],
+     [
+      11.450563,
+      51.513416
+     ],
+     [
+      11.450497,
+      51.513354
+     ],
+     [
+      11.450395,
+      51.513262
+     ],
+     [
+      11.450285,
+      51.513168
+     ],
+     [
+      11.450208,
+      51.513105
+     ],
+     [
+      11.450048,
+      51.512982
+     ],
+     [
+      11.449881,
+      51.512862
+     ],
+     [
+      11.449708,
+      51.512746
+     ],
+     [
+      11.449619,
+      51.51269
+     ],
+     [
+      11.449482,
+      51.512607
+     ],
+     [
+      11.449342,
+      51.512526
+     ],
+     [
+      11.449198,
+      51.512448
+     ],
+     [
+      11.449052,
+      51.512372
+     ],
+     [
+      11.448902,
+      51.512299
+     ],
+     [
+      11.448749,
+      51.512228
+     ],
+     [
+      11.448593,
+      51.512159
+     ],
+     [
+      11.448487,
+      51.512115
+     ],
+     [
+      11.448327,
+      51.512051
+     ],
+     [
+      11.448164,
+      51.51199
+     ],
+     [
+      11.447998,
+      51.511931
+     ],
+     [
+      11.44783,
+      51.511875
+     ],
+     [
+      11.447636,
+      51.511815
+     ],
+     [
+      11.447439,
+      51.511758
+     ],
+     [
+      11.447435,
+      51.511756
+     ],
+     [
+      11.447291,
+      51.511716
+     ],
+     [
+      11.446992,
+      51.511637
+     ],
+     [
+      11.446689,
+      51.511563
+     ],
+     [
+      11.446392,
+      51.511496
+     ],
+     [
+      11.445981,
+      51.511412
+     ],
+     [
+      11.445705,
+      51.511359
+     ],
+     [
+      11.445289,
+      51.511284
+     ],
+     [
+      11.443846,
+      51.511037
+     ],
+     [
+      11.443417,
+      51.510963
+     ],
+     [
+      11.443173,
+      51.510917
+     ],
+     [
+      11.442931,
+      51.510869
+     ],
+     [
+      11.442611,
+      51.5108
+     ],
+     [
+      11.44228,
+      51.510723
+     ],
+     [
+      11.442053,
+      51.510661
+     ],
+     [
+      11.441919,
+      51.510621
+     ],
+     [
+      11.441826,
+      51.510592
+     ],
+     [
+      11.441568,
+      51.510504
+     ],
+     [
+      11.441374,
+      51.510434
+     ],
+     [
+      11.441212,
+      51.510372
+     ],
+     [
+      11.441019,
+      51.510293
+     ],
+     [
+      11.440877,
+      51.51023
+     ],
+     [
+      11.440692,
+      51.510144
+     ],
+     [
+      11.440591,
+      51.510093
+     ],
+     [
+      11.440453,
+      51.510021
+     ],
+     [
+      11.440318,
+      51.509948
+     ],
+     [
+      11.440051,
+      51.509798
+     ],
+     [
+      11.440042,
+      51.509793
+     ],
+     [
+      11.439468,
+      51.509465
+     ],
+     [
+      11.437314,
+      51.508236
+     ],
+     [
+      11.434743,
+      51.506755
+     ],
+     [
+      11.430218,
+      51.50414
+     ],
+     [
+      11.42998,
+      51.504005
+     ],
+     [
+      11.42974,
+      51.503872
+     ],
+     [
+      11.429494,
+      51.503743
+     ],
+     [
+      11.429259,
+      51.503628
+     ],
+     [
+      11.429046,
+      51.503531
+     ],
+     [
+      11.428828,
+      51.503438
+     ],
+     [
+      11.428605,
+      51.50335
+     ],
+     [
+      11.428491,
+      51.503308
+     ],
+     [
+      11.428374,
+      51.503266
+     ],
+     [
+      11.428319,
+      51.503247
+     ],
+     [
+      11.428086,
+      51.503169
+     ],
+     [
+      11.427968,
+      51.503133
+     ],
+     [
+      11.427789,
+      51.50308
+     ],
+     [
+      11.427611,
+      51.503031
+     ],
+     [
+      11.427432,
+      51.502985
+     ],
+     [
+      11.427252,
+      51.502942
+     ],
+     [
+      11.427009,
+      51.502889
+     ],
+     [
+      11.426824,
+      51.502853
+     ],
+     [
+      11.426639,
+      51.50282
+     ],
+     [
+      11.426453,
+      51.50279
+     ],
+     [
+      11.426452,
+      51.50279
+     ],
+     [
+      11.426201,
+      51.502755
+     ],
+     [
+      11.425948,
+      51.502725
+     ],
+     [
+      11.425757,
+      51.502706
+     ],
+     [
+      11.425689,
+      51.502701
+     ],
+     [
+      11.425565,
+      51.502691
+     ],
+     [
+      11.425373,
+      51.502678
+     ],
+     [
+      11.425101,
+      51.502665
+     ],
+     [
+      11.424885,
+      51.502659
+     ],
+     [
+      11.424669,
+      51.502656
+     ],
+     [
+      11.424453,
+      51.502655
+     ],
+     [
+      11.424092,
+      51.502662
+     ],
+     [
+      11.423731,
+      51.502676
+     ],
+     [
+      11.423371,
+      51.502699
+     ],
+     [
+      11.423013,
+      51.502729
+     ],
+     [
+      11.422728,
+      51.502759
+     ],
+     [
+      11.422303,
+      51.50281
+     ],
+     [
+      11.421818,
+      51.502875
+     ],
+     [
+      11.420279,
+      51.503079
+     ],
+     [
+      11.420021,
+      51.503112
+     ],
+     [
+      11.419694,
+      51.50315
+     ],
+     [
+      11.419258,
+      51.503198
+     ],
+     [
+      11.418858,
+      51.503236
+     ],
+     [
+      11.418538,
+      51.503263
+     ],
+     [
+      11.418378,
+      51.503275
+     ],
+     [
+      11.418056,
+      51.503296
+     ],
+     [
+      11.417734,
+      51.50331
+     ],
+     [
+      11.4175,
+      51.503317
+     ],
+     [
+      11.417298,
+      51.503319
+     ],
+     [
+      11.417162,
+      51.503319
+     ],
+     [
+      11.416959,
+      51.503316
+     ],
+     [
+      11.416757,
+      51.50331
+     ],
+     [
+      11.416554,
+      51.503301
+     ],
+     [
+      11.416352,
+      51.503289
+     ],
+     [
+      11.416151,
+      51.503273
+     ],
+     [
+      11.416017,
+      51.503262
+     ],
+     [
+      11.415816,
+      51.503241
+     ],
+     [
+      11.415617,
+      51.503218
+     ],
+     [
+      11.415485,
+      51.503201
+     ],
+     [
+      11.415287,
+      51.503173
+     ],
+     [
+      11.41509,
+      51.503141
+     ],
+     [
+      11.414895,
+      51.503107
+     ],
+     [
+      11.41477,
+      51.503083
+     ],
+     [
+      11.414646,
+      51.503058
+     ],
+     [
+      11.414461,
+      51.503018
+     ],
+     [
+      11.414339,
+      51.50299
+     ],
+     [
+      11.414157,
+      51.502945
+     ],
+     [
+      11.414036,
+      51.502913
+     ],
+     [
+      11.413858,
+      51.502864
+     ],
+     [
+      11.41374,
+      51.502829
+     ],
+     [
+      11.413565,
+      51.502774
+     ],
+     [
+      11.413449,
+      51.502736
+     ],
+     [
+      11.413278,
+      51.502677
+     ],
+     [
+      11.413166,
+      51.502636
+     ],
+     [
+      11.412999,
+      51.502572
+     ],
+     [
+      11.412889,
+      51.502528
+     ],
+     [
+      11.412727,
+      51.502459
+     ],
+     [
+      11.412563,
+      51.502386
+     ],
+     [
+      11.412325,
+      51.502272
+     ],
+     [
+      11.412093,
+      51.502154
+     ],
+     [
+      11.411866,
+      51.502032
+     ],
+     [
+      11.411643,
+      51.501908
+     ],
+     [
+      11.411422,
+      51.501781
+     ],
+     [
+      11.410064,
+      51.500986
+     ],
+     [
+      11.409735,
+      51.500795
+     ],
+     [
+      11.409512,
+      51.50067
+     ],
+     [
+      11.409287,
+      51.500547
+     ],
+     [
+      11.409058,
+      51.500426
+     ],
+     [
+      11.408941,
+      51.500368
+     ],
+     [
+      11.408705,
+      51.500253
+     ],
+     [
+      11.408536,
+      51.500176
+     ],
+     [
+      11.408312,
+      51.500079
+     ],
+     [
+      11.408082,
+      51.499986
+     ],
+     [
+      11.407848,
+      51.499898
+     ],
+     [
+      11.40761,
+      51.499814
+     ],
+     [
+      11.407369,
+      51.499736
+     ],
+     [
+      11.407245,
+      51.499698
+     ],
+     [
+      11.407126,
+      51.499662
+     ],
+     [
+      11.406941,
+      51.499611
+     ],
+     [
+      11.406691,
+      51.499547
+     ],
+     [
+      11.406438,
+      51.499488
+     ],
+     [
+      11.406182,
+      51.499434
+     ],
+     [
+      11.405923,
+      51.499386
+     ],
+     [
+      11.405643,
+      51.49934
+     ],
+     [
+      11.405497,
+      51.499318
+     ],
+     [
+      11.405204,
+      51.499279
+     ],
+     [
+      11.405057,
+      51.499262
+     ],
+     [
+      11.404762,
+      51.499229
+     ],
+     [
+      11.404318,
+      51.499186
+     ],
+     [
+      11.401577,
+      51.498949
+     ],
+     [
+      11.401073,
+      51.498904
+     ],
+     [
+      11.400784,
+      51.498876
+     ],
+     [
+      11.400496,
+      51.498846
+     ],
+     [
+      11.400209,
+      51.498811
+     ],
+     [
+      11.399924,
+      51.498771
+     ],
+     [
+      11.399713,
+      51.498737
+     ],
+     [
+      11.399525,
+      51.498704
+     ],
+     [
+      11.3994,
+      51.49868
+     ],
+     [
+      11.399214,
+      51.498642
+     ],
+     [
+      11.399091,
+      51.498614
+     ],
+     [
+      11.398909,
+      51.498571
+     ],
+     [
+      11.398788,
+      51.49854
+     ],
+     [
+      11.398608,
+      51.498492
+     ],
+     [
+      11.398431,
+      51.498441
+     ],
+     [
+      11.398314,
+      51.498405
+     ],
+     [
+      11.39814,
+      51.498349
+     ],
+     [
+      11.397968,
+      51.49829
+     ],
+     [
+      11.3978,
+      51.498228
+     ],
+     [
+      11.397688,
+      51.498186
+     ],
+     [
+      11.397524,
+      51.49812
+     ],
+     [
+      11.397362,
+      51.498051
+     ],
+     [
+      11.397204,
+      51.49798
+     ],
+     [
+      11.397048,
+      51.497906
+     ],
+     [
+      11.396845,
+      51.497803
+     ],
+     [
+      11.396697,
+      51.497723
+     ],
+     [
+      11.396505,
+      51.497613
+     ],
+     [
+      11.396391,
+      51.497544
+     ],
+     [
+      11.396365,
+      51.497528
+     ],
+     [
+      11.396184,
+      51.497411
+     ],
+     [
+      11.396009,
+      51.49729
+     ],
+     [
+      11.395842,
+      51.497166
+     ],
+     [
+      11.39572,
+      51.49707
+     ],
+     [
+      11.395565,
+      51.496939
+     ],
+     [
+      11.395453,
+      51.496839
+     ],
+     [
+      11.395311,
+      51.496702
+     ],
+     [
+      11.39521,
+      51.496598
+     ],
+     [
+      11.395081,
+      51.496456
+     ],
+     [
+      11.39496,
+      51.496312
+     ],
+     [
+      11.394848,
+      51.496165
+     ],
+     [
+      11.394769,
+      51.496054
+     ],
+     [
+      11.394694,
+      51.495941
+     ],
+     [
+      11.394625,
+      51.495827
+     ],
+     [
+      11.39456,
+      51.495711
+     ],
+     [
+      11.3945,
+      51.495595
+     ],
+     [
+      11.394461,
+      51.495513
+     ],
+     [
+      11.394421,
+      51.495425
+     ],
+     [
+      11.394385,
+      51.495337
+     ],
+     [
+      11.39435,
+      51.495249
+     ],
+     [
+      11.394287,
+      51.49507
+     ],
+     [
+      11.394258,
+      51.494981
+     ],
+     [
+      11.394204,
+      51.494802
+     ],
+     [
+      11.394129,
+      51.494532
+     ],
+     [
+      11.393881,
+      51.493598
+     ],
+     [
+      11.393831,
+      51.493417
+     ],
+     [
+      11.393776,
+      51.493237
+     ],
+     [
+      11.393716,
+      51.493058
+     ],
+     [
+      11.393683,
+      51.492969
+     ],
+     [
+      11.393649,
+      51.49288
+     ],
+     [
+      11.393612,
+      51.492791
+     ],
+     [
+      11.393572,
+      51.492703
+     ],
+     [
+      11.393533,
+      51.492621
+     ],
+     [
+      11.393493,
+      51.492544
+     ],
+     [
+      11.393451,
+      51.492467
+     ],
+     [
+      11.393385,
+      51.492352
+     ],
+     [
+      11.393314,
+      51.492239
+     ],
+     [
+      11.393237,
+      51.492127
+     ],
+     [
+      11.393184,
+      51.492053
+     ],
+     [
+      11.3931,
+      51.491943
+     ],
+     [
+      11.393012,
+      51.491834
+     ],
+     [
+      11.392919,
+      51.491727
+     ],
+     [
+      11.392854,
+      51.491657
+     ],
+     [
+      11.392754,
+      51.491552
+     ],
+     [
+      11.392649,
+      51.491449
+     ],
+     [
+      11.39254,
+      51.491348
+     ],
+     [
+      11.392461,
+      51.491278
+     ],
+     [
+      11.392371,
+      51.491202
+     ],
+     [
+      11.392279,
+      51.491126
+     ],
+     [
+      11.392088,
+      51.490978
+     ],
+     [
+      11.391991,
+      51.490905
+     ],
+     [
+      11.391791,
+      51.490761
+     ],
+     [
+      11.391588,
+      51.49062
+     ],
+     [
+      11.391383,
+      51.49048
+     ],
+     [
+      11.385636,
+      51.486603
+     ],
+     [
+      11.385405,
+      51.48645
+     ],
+     [
+      11.385319,
+      51.486393
+     ],
+     [
+      11.385104,
+      51.486255
+     ],
+     [
+      11.384887,
+      51.486123
+     ],
+     [
+      11.384663,
+      51.485994
+     ],
+     [
+      11.384548,
+      51.485931
+     ],
+     [
+      11.384374,
+      51.485838
+     ],
+     [
+      11.384256,
+      51.485777
+     ],
+     [
+      11.384077,
+      51.485688
+     ],
+     [
+      11.383956,
+      51.48563
+     ],
+     [
+      11.383771,
+      51.485545
+     ],
+     [
+      11.38365,
+      51.485491
+     ],
+     [
+      11.383396,
+      51.485383
+     ],
+     [
+      11.383138,
+      51.485277
+     ],
+     [
+      11.382878,
+      51.485174
+     ],
+     [
+      11.379887,
+      51.483998
+     ],
+     [
+      11.379847,
+      51.483983
+     ],
+     [
+      11.379605,
+      51.483885
+     ],
+     [
+      11.379366,
+      51.483785
+     ],
+     [
+      11.379248,
+      51.483733
+     ],
+     [
+      11.379073,
+      51.483654
+     ],
+     [
+      11.378915,
+      51.483578
+     ],
+     [
+      11.378759,
+      51.4835
+     ],
+     [
+      11.378607,
+      51.483419
+     ],
+     [
+      11.378458,
+      51.483337
+     ],
+     [
+      11.378312,
+      51.483251
+     ],
+     [
+      11.37817,
+      51.483164
+     ],
+     [
+      11.378031,
+      51.483075
+     ],
+     [
+      11.3779,
+      51.482986
+     ],
+     [
+      11.377774,
+      51.482896
+     ],
+     [
+      11.377612,
+      51.482773
+     ],
+     [
+      11.377494,
+      51.482679
+     ],
+     [
+      11.377344,
+      51.482551
+     ],
+     [
+      11.377235,
+      51.482453
+     ],
+     [
+      11.377111,
+      51.482335
+     ],
+     [
+      11.37695,
+      51.482171
+     ],
+     [
+      11.376794,
+      51.482005
+     ],
+     [
+      11.375129,
+      51.480162
+     ],
+     [
+      11.374889,
+      51.479896
+     ],
+     [
+      11.374674,
+      51.479662
+     ],
+     [
+      11.374527,
+      51.479507
+     ],
+     [
+      11.374375,
+      51.479354
+     ],
+     [
+      11.374297,
+      51.479278
+     ],
+     [
+      11.374218,
+      51.479203
+     ],
+     [
+      11.374095,
+      51.479092
+     ],
+     [
+      11.373977,
+      51.47899
+     ],
+     [
+      11.373855,
+      51.478891
+     ],
+     [
+      11.373771,
+      51.478825
+     ],
+     [
+      11.373643,
+      51.478729
+     ],
+     [
+      11.373467,
+      51.478603
+     ],
+     [
+      11.373281,
+      51.478479
+     ],
+     [
+      11.373087,
+      51.478359
+     ],
+     [
+      11.372888,
+      51.478242
+     ],
+     [
+      11.372683,
+      51.47813
+     ],
+     [
+      11.372473,
+      51.478022
+     ],
+     [
+      11.372257,
+      51.477919
+     ],
+     [
+      11.372036,
+      51.477821
+     ],
+     [
+      11.372003,
+      51.477807
+     ],
+     [
+      11.371809,
+      51.477727
+     ],
+     [
+      11.371578,
+      51.477638
+     ],
+     [
+      11.371342,
+      51.477554
+     ],
+     [
+      11.371101,
+      51.477475
+     ],
+     [
+      11.370856,
+      51.477401
+     ],
+     [
+      11.370608,
+      51.477332
+     ],
+     [
+      11.370356,
+      51.477269
+     ],
+     [
+      11.3701,
+      51.477211
+     ],
+     [
+      11.369907,
+      51.47717
+     ],
+     [
+      11.369777,
+      51.477145
+     ],
+     [
+      11.369646,
+      51.477122
+     ],
+     [
+      11.369449,
+      51.477089
+     ],
+     [
+      11.369317,
+      51.477069
+     ],
+     [
+      11.369118,
+      51.477041
+     ],
+     [
+      11.368918,
+      51.477017
+     ],
+     [
+      11.368717,
+      51.476995
+     ],
+     [
+      11.368515,
+      51.476977
+     ],
+     [
+      11.36838,
+      51.476967
+     ],
+     [
+      11.368177,
+      51.476954
+     ],
+     [
+      11.367974,
+      51.476945
+     ],
+     [
+      11.367772,
+      51.476937
+     ],
+     [
+      11.367636,
+      51.476935
+     ],
+     [
+      11.367431,
+      51.476934
+     ],
+     [
+      11.367226,
+      51.476936
+     ],
+     [
+      11.36709,
+      51.476939
+     ],
+     [
+      11.366886,
+      51.476947
+     ],
+     [
+      11.366682,
+      51.476957
+     ],
+     [
+      11.366478,
+      51.476971
+     ],
+     [
+      11.366275,
+      51.476988
+     ],
+     [
+      11.366073,
+      51.477008
+     ],
+     [
+      11.365939,
+      51.477024
+     ],
+     [
+      11.365738,
+      51.477049
+     ],
+     [
+      11.365539,
+      51.477078
+     ],
+     [
+      11.365341,
+      51.477109
+     ],
+     [
+      11.365209,
+      51.477132
+     ],
+     [
+      11.365013,
+      51.477169
+     ],
+     [
+      11.364819,
+      51.477209
+     ],
+     [
+      11.36469,
+      51.477237
+     ],
+     [
+      11.364498,
+      51.477282
+     ],
+     [
+      11.364371,
+      51.477313
+     ],
+     [
+      11.364094,
+      51.477388
+     ],
+     [
+      11.363794,
+      51.477475
+     ],
+     [
+      11.363472,
+      51.477576
+     ],
+     [
+      11.36309,
+      51.477701
+     ],
+     [
+      11.362472,
+      51.477909
+     ],
+     [
+      11.343867,
+      51.48416
+     ],
+     [
+      11.343333,
+      51.484337
+     ],
+     [
+      11.342909,
+      51.484471
+     ],
+     [
+      11.342637,
+      51.484553
+     ],
+     [
+      11.342375,
+      51.484628
+     ],
+     [
+      11.342111,
+      51.484699
+     ],
+     [
+      11.341844,
+      51.484767
+     ],
+     [
+      11.341575,
+      51.484831
+     ],
+     [
+      11.341291,
+      51.484894
+     ],
+     [
+      11.341017,
+      51.484951
+     ],
+     [
+      11.340738,
+      51.485004
+     ],
+     [
+      11.340461,
+      51.485054
+     ],
+     [
+      11.340169,
+      51.485101
+     ],
+     [
+      11.339889,
+      51.485143
+     ],
+     [
+      11.339593,
+      51.485183
+     ],
+     [
+      11.339311,
+      51.485217
+     ],
+     [
+      11.339027,
+      51.485247
+     ],
+     [
+      11.338728,
+      51.485274
+     ],
+     [
+      11.338442,
+      51.485297
+     ],
+     [
+      11.338113,
+      51.485318
+     ],
+     [
+      11.337768,
+      51.485335
+     ],
+     [
+      11.337423,
+      51.485346
+     ],
+     [
+      11.337078,
+      51.485351
+     ],
+     [
+      11.336747,
+      51.485351
+     ],
+     [
+      11.336401,
+      51.485346
+     ],
+     [
+      11.336056,
+      51.485335
+     ],
+     [
+      11.335712,
+      51.485319
+     ],
+     [
+      11.335368,
+      51.485297
+     ],
+     [
+      11.335025,
+      51.48527
+     ],
+     [
+      11.334684,
+      51.485237
+     ],
+     [
+      11.334358,
+      51.4852
+     ],
+     [
+      11.334034,
+      51.485159
+     ],
+     [
+      11.333697,
+      51.48511
+     ],
+     [
+      11.333363,
+      51.485056
+     ],
+     [
+      11.33303,
+      51.484997
+     ],
+     [
+      11.332797,
+      51.484952
+     ],
+     [
+      11.332564,
+      51.484904
+     ],
+     [
+      11.332333,
+      51.484854
+     ],
+     [
+      11.33209,
+      51.484797
+     ],
+     [
+      11.331862,
+      51.484741
+     ],
+     [
+      11.331636,
+      51.484683
+     ],
+     [
+      11.331402,
+      51.484619
+     ],
+     [
+      11.331167,
+      51.484552
+     ],
+     [
+      11.330829,
+      51.484452
+     ],
+     [
+      11.330429,
+      51.484328
+     ],
+     [
+      11.327045,
+      51.483261
+     ],
+     [
+      11.326591,
+      51.483124
+     ],
+     [
+      11.326395,
+      51.483068
+     ],
+     [
+      11.326197,
+      51.483013
+     ],
+     [
+      11.325942,
+      51.482947
+     ],
+     [
+      11.325701,
+      51.482889
+     ],
+     [
+      11.325456,
+      51.482835
+     ],
+     [
+      11.32521,
+      51.482785
+     ],
+     [
+      11.324961,
+      51.482739
+     ],
+     [
+      11.324697,
+      51.482695
+     ],
+     [
+      11.324445,
+      51.482658
+     ],
+     [
+      11.324192,
+      51.482624
+     ],
+     [
+      11.323881,
+      51.482589
+     ],
+     [
+      11.323554,
+      51.482558
+     ],
+     [
+      11.323197,
+      51.48253
+     ],
+     [
+      11.322768,
+      51.4825
+     ],
+     [
+      11.308704,
+      51.481627
+     ],
+     [
+      11.307256,
+      51.481537
+     ],
+     [
+      11.304707,
+      51.481378
+     ],
+     [
+      11.304406,
+      51.481358
+     ],
+     [
+      11.304092,
+      51.481335
+     ],
+     [
+      11.303593,
+      51.481292
+     ],
+     [
+      11.303067,
+      51.48124
+     ],
+     [
+      11.302614,
+      51.481189
+     ],
+     [
+      11.302167,
+      51.481132
+     ],
+     [
+      11.30183,
+      51.481085
+     ],
+     [
+      11.301507,
+      51.481036
+     ],
+     [
+      11.300009,
+      51.480791
+     ],
+     [
+      11.299563,
+      51.48072
+     ],
+     [
+      11.299116,
+      51.480651
+     ],
+     [
+      11.298556,
+      51.480567
+     ],
+     [
+      11.29671,
+      51.480298
+     ],
+     [
+      11.296151,
+      51.480212
+     ],
+     [
+      11.289826,
+      51.479172
+     ],
+     [
+      11.289493,
+      51.479115
+     ],
+     [
+      11.289163,
+      51.479052
+     ],
+     [
+      11.288944,
+      51.479007
+     ],
+     [
+      11.288619,
+      51.478934
+     ],
+     [
+      11.288412,
+      51.478884
+     ],
+     [
+      11.288093,
+      51.478802
+     ],
+     [
+      11.286407,
+      51.478359
+     ],
+     [
+      11.286089,
+      51.47827
+     ],
+     [
+      11.285881,
+      51.478208
+     ],
+     [
+      11.285675,
+      51.478144
+     ],
+     [
+      11.285471,
+      51.478077
+     ],
+     [
+      11.285269,
+      51.478008
+     ],
+     [
+      11.285069,
+      51.477937
+     ],
+     [
+      11.284777,
+      51.477828
+     ],
+     [
+      11.284517,
+      51.477727
+     ],
+     [
+      11.28413,
+      51.477569
+     ],
+     [
+      11.282964,
+      51.477077
+     ],
+     [
+      11.282887,
+      51.477045
+     ]
+    ],
+    "stretch_how": "route 6343 between USG and LEL",
+    "point": [
+     11.418173,
+     51.503288
+    ],
+    "point_how": "middle of the affected stretch (no place given)"
+   },
+   "reports": [
+    {
+     "email_id": "d3-0001",
+     "received_at": "2026-10-08T15:18:00+02:00",
+     "report_stage": "initial",
+     "summary": "Line Sangerhausen - Lutherstadt Eisleben closed because of persons on the track; RE9 trains end early.",
+     "email_text": "Sehr geehrte Damen und Herren,\nhiermit informieren wir Sie über eine Betriebsstörung im Bereich der Abellio Rail Mitteldeutschland:\nStörung am: 08.10.2026 15:10:00\nBezeichnung: Personen im Gleis\n(vsl.) Dauer der Störung bis: 08.10.2026 16:30:00\nBetriebsstörung:\nAufgrund einer Störung im Betriebsablauf kommt es auf den genannten Streckenabschnitten zu Abweichungen vom Fahrplan.\nBetroffener Abschnitt / Bahnhof: Linie | Strecke von | Strecke nach\nRE9 | Abellio operativ | USG Sangerhausen | LEL Lutherstadt Eisleben\nMit freundlichen Grüßen\n[NAME]",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d3-0001",
+       "received_at": "2026-10-08T15:18:00+02:00",
+       "subject": "LB-ABRMD: 10531-1 Erstmeldung",
+       "has_attachments": false,
+       "subject_category": "A3 Abellio"
+      },
+      "email_type": "disruption_report",
+      "summary": "Line Sangerhausen - Lutherstadt Eisleben closed because of persons on the track; RE9 trains end early.",
+      "operator": "Abellio Rail Mitteldeutschland",
+      "network": "STS",
+      "case_id": "10531",
+      "report_stage": "initial",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "15:10",
+        "end_date": "2026-10-08",
+        "end_time": "16:30",
+        "end_kind": "expected",
+        "duration_minutes": 80,
+        "in_saxony_anhalt": true,
+        "lines": [
+         "RE9"
+        ],
+        "affected_sections": [
+         {
+          "line": "RE9",
+          "from": {
+           "code": "USG",
+           "name": "Sangerhausen",
+           "lat": 51.4769,
+           "lon": 11.2829,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Sangerhausen"
+          },
+          "to": {
+           "code": "LEL",
+           "name": "Lutherstadt Eisleben",
+           "lat": 51.5183,
+           "lon": 11.551,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Lutherstadt Eisleben"
+          },
+          "effect": "closed"
+         }
+        ],
+        "cause": {
+         "text": "Personen im Gleis",
+         "short": "Persons on the track",
+         "category_original": "Sonstige Einwirkungen Dritter"
+        },
+        "trains": [
+         {
+          "train_number": "74622",
+          "line": "RE9",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LEL",
+           "name": "Lutherstadt Eisleben",
+           "lat": 51.5183,
+           "lon": 11.551,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Lutherstadt Eisleben"
+          },
+          "to": {
+           "code": "USG",
+           "name": "Sangerhausen",
+           "lat": 51.4769,
+           "lon": 11.2829,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Sangerhausen"
+          }
+         },
+         {
+          "train_number": "74627",
+          "line": "RE9",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "USG",
+           "name": "Sangerhausen",
+           "lat": 51.4769,
+           "lon": 11.2829,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Sangerhausen"
+          },
+          "to": {
+           "code": "LEL",
+           "name": "Lutherstadt Eisleben",
+           "lat": 51.5183,
+           "lon": 11.551,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Lutherstadt Eisleben"
+          }
+         }
+        ],
+        "trains_affected_count": 2
+       }
+      ]
+     }
+    },
+    {
+     "email_id": "d3-0002",
+     "received_at": "2026-10-08T15:58:00+02:00",
+     "report_stage": "update",
+     "summary": "Closure Sangerhausen - Lutherstadt Eisleben extended to about 17:15; replacement buses ordered.",
+     "email_text": "Sehr geehrte Damen und Herren,\nhiermit informieren wir Sie über eine Betriebsstörung im Bereich der Abellio Rail Mitteldeutschland:\nStörung am: 08.10.2026 15:10:00\nBezeichnung: Personen im Gleis\n(vsl.) Dauer der Störung bis: 08.10.2026 17:15:00\nBetriebsstörung:\nPolizeieinsatz dauert an. SEV zwischen Sangerhausen und Lutherstadt Eisleben ist bestellt.\nBetroffener Abschnitt / Bahnhof: Linie | Strecke von | Strecke nach\nRE9 | Abellio operativ | USG Sangerhausen | LEL Lutherstadt Eisleben\nMit freundlichen Grüßen\n[NAME]",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d3-0002",
+       "received_at": "2026-10-08T15:58:00+02:00",
+       "subject": "LB-ABRMD: 10531-2 Zwischenmeldung",
+       "has_attachments": false,
+       "subject_category": "A3 Abellio"
+      },
+      "email_type": "disruption_report",
+      "summary": "Closure Sangerhausen - Lutherstadt Eisleben extended to about 17:15; replacement buses ordered.",
+      "operator": "Abellio Rail Mitteldeutschland",
+      "network": "STS",
+      "case_id": "10531",
+      "report_stage": "update",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "15:10",
+        "end_date": "2026-10-08",
+        "end_time": "17:15",
+        "end_kind": "expected",
+        "duration_minutes": 125,
+        "in_saxony_anhalt": true,
+        "lines": [
+         "RE9"
+        ],
+        "affected_sections": [
+         {
+          "line": "RE9",
+          "from": {
+           "code": "USG",
+           "name": "Sangerhausen",
+           "lat": 51.4769,
+           "lon": 11.2829,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Sangerhausen"
+          },
+          "to": {
+           "code": "LEL",
+           "name": "Lutherstadt Eisleben",
+           "lat": 51.5183,
+           "lon": 11.551,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Lutherstadt Eisleben"
+          },
+          "effect": "closed"
+         }
+        ],
+        "cause": {
+         "text": "Personen im Gleis",
+         "short": "Persons on the track",
+         "category_original": "Sonstige Einwirkungen Dritter"
+        },
+        "trains": [
+         {
+          "train_number": "74622",
+          "line": "RE9",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LEL",
+           "name": "Lutherstadt Eisleben",
+           "lat": 51.5183,
+           "lon": 11.551,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Lutherstadt Eisleben"
+          },
+          "to": {
+           "code": "USG",
+           "name": "Sangerhausen",
+           "lat": 51.4769,
+           "lon": 11.2829,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Sangerhausen"
+          }
+         },
+         {
+          "train_number": "74627",
+          "line": "RE9",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "USG",
+           "name": "Sangerhausen",
+           "lat": 51.4769,
+           "lon": 11.2829,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Sangerhausen"
+          },
+          "to": {
+           "code": "LEL",
+           "name": "Lutherstadt Eisleben",
+           "lat": 51.5183,
+           "lon": 11.551,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Lutherstadt Eisleben"
+          }
+         },
+         {
+          "train_number": "74624",
+          "line": "RE9",
+          "date": "2026-10-08",
+          "effect": "partially_cancelled",
+          "from": {
+           "code": "LEL",
+           "name": "Lutherstadt Eisleben",
+           "lat": 51.5183,
+           "lon": 11.551,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Lutherstadt Eisleben"
+          },
+          "to": {
+           "code": "USG",
+           "name": "Sangerhausen",
+           "lat": 51.4769,
+           "lon": 11.2829,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Sangerhausen"
+          }
+         }
+        ],
+        "trains_affected_count": 3,
+        "replacement_services": [
+         {
+          "type": "bus",
+          "type_original": "SEV",
+          "line": "RE9",
+          "from": {
+           "code": "USG",
+           "name": "Sangerhausen",
+           "lat": 51.4769,
+           "lon": 11.2829,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Sangerhausen"
+          },
+          "to": {
+           "code": "LEL",
+           "name": "Lutherstadt Eisleben",
+           "lat": 51.5183,
+           "lon": 11.551,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Mansfeld-Südharz",
+           "city": "Lutherstadt Eisleben"
+          },
+          "status": "ordered"
+         }
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "event_id": "EV-0004",
+   "kind": "unplanned",
+   "geometry": {
+    "stretch": [
+     [
+      11.857036,
+      52.595028
+     ],
+     [
+      11.857065,
+      52.595031
+     ],
+     [
+      11.857551,
+      52.595081
+     ],
+     [
+      11.85835,
+      52.595149
+     ],
+     [
+      11.8588,
+      52.595183
+     ],
+     [
+      11.859161,
+      52.595205
+     ],
+     [
+      11.862171,
+      52.595354
+     ],
+     [
+      11.867494,
+      52.595617
+     ],
+     [
+      11.867815,
+      52.595629
+     ],
+     [
+      11.868066,
+      52.595632
+     ],
+     [
+      11.868317,
+      52.59563
+     ],
+     [
+      11.868568,
+      52.595623
+     ],
+     [
+      11.868767,
+      52.595614
+     ],
+     [
+      11.869135,
+      52.59559
+     ],
+     [
+      11.870874,
+      52.595468
+     ],
+     [
+      11.872455,
+      52.59536
+     ],
+     [
+      11.872937,
+      52.595332
+     ],
+     [
+      11.87371,
+      52.595297
+     ],
+     [
+      11.873893,
+      52.595287
+     ],
+     [
+      11.874206,
+      52.595264
+     ],
+     [
+      11.874384,
+      52.595248
+     ],
+     [
+      11.874639,
+      52.59522
+     ],
+     [
+      11.877545,
+      52.594868
+     ],
+     [
+      11.877834,
+      52.59483
+     ],
+     [
+      11.878052,
+      52.594797
+     ],
+     [
+      11.878269,
+      52.594762
+     ],
+     [
+      11.878485,
+      52.594723
+     ],
+     [
+      11.878699,
+      52.594682
+     ],
+     [
+      11.878982,
+      52.594621
+     ],
+     [
+      11.879193,
+      52.594572
+     ],
+     [
+      11.879401,
+      52.594521
+     ],
+     [
+      11.879613,
+      52.594464
+     ],
+     [
+      11.879755,
+      52.594423
+     ],
+     [
+      11.879895,
+      52.59438
+     ],
+     [
+      11.880084,
+      52.594316
+     ],
+     [
+      11.880205,
+      52.594272
+     ],
+     [
+      11.880362,
+      52.594209
+     ],
+     [
+      11.880542,
+      52.59413
+     ],
+     [
+      11.880658,
+      52.594075
+     ],
+     [
+      11.880886,
+      52.59396
+     ],
+     [
+      11.881218,
+      52.593782
+     ],
+     [
+      11.886189,
+      52.591065
+     ],
+     [
+      11.886502,
+      52.590892
+     ],
+     [
+      11.886969,
+      52.590631
+     ],
+     [
+      11.888023,
+      52.590032
+     ],
+     [
+      11.888562,
+      52.589734
+     ],
+     [
+      11.889106,
+      52.589439
+     ],
+     [
+      11.890238,
+      52.588834
+     ],
+     [
+      11.891086,
+      52.588374
+     ],
+     [
+      11.897629,
+      52.584794
+     ],
+     [
+      11.899604,
+      52.583713
+     ],
+     [
+      11.910273,
+      52.577874
+     ],
+     [
+      11.910828,
+      52.577568
+     ],
+     [
+      11.919988,
+      52.572534
+     ],
+     [
+      11.92841,
+      52.567919
+     ],
+     [
+      11.933284,
+      52.56523
+     ],
+     [
+      11.934055,
+      52.564808
+     ],
+     [
+      11.937581,
+      52.562888
+     ],
+     [
+      11.941077,
+      52.560978
+     ],
+     [
+      11.947343,
+      52.557526
+     ],
+     [
+      11.951316,
+      52.55535
+     ],
+     [
+      11.952169,
+      52.554885
+     ],
+     [
+      11.952968,
+      52.554453
+     ],
+     [
+      11.955668,
+      52.553001
+     ],
+     [
+      11.955913,
+      52.552866
+     ],
+     [
+      11.956144,
+      52.552731
+     ],
+     [
+      11.956258,
+      52.552662
+     ],
+     [
+      11.956425,
+      52.552557
+     ],
+     [
+      11.956535,
+      52.552486
+     ],
+     [
+      11.956692,
+      52.552381
+     ],
+     [
+      11.956828,
+      52.552286
+     ],
+     [
+      11.956919,
+      52.552221
+     ],
+     [
+      11.957045,
+      52.552125
+     ],
+     [
+      11.957166,
+      52.552028
+     ],
+     [
+      11.957245,
+      52.551963
+     ],
+     [
+      11.95736,
+      52.551862
+     ],
+     [
+      11.957435,
+      52.551795
+     ],
+     [
+      11.957543,
+      52.551692
+     ],
+     [
+      11.957612,
+      52.551622
+     ],
+     [
+      11.957713,
+      52.551516
+     ],
+     [
+      11.95781,
+      52.551409
+     ],
+     [
+      11.957902,
+      52.551301
+     ],
+     [
+      11.958017,
+      52.551154
+     ],
+     [
+      11.958119,
+      52.551014
+     ],
+     [
+      11.960203,
+      52.548
+     ],
+     [
+      11.960467,
+      52.547623
+     ],
+     [
+      11.960785,
+      52.547174
+     ],
+     [
+      11.961474,
+      52.546202
+     ],
+     [
+      11.961632,
+      52.545982
+     ],
+     [
+      11.961699,
+      52.545894
+     ],
+     [
+      11.961768,
+      52.545806
+     ],
+     [
+      11.961841,
+      52.545719
+     ],
+     [
+      11.961861,
+      52.545696
+     ],
+     [
+      11.961917,
+      52.545634
+     ],
+     [
+      11.96198,
+      52.545569
+     ],
+     [
+      11.96206,
+      52.545491
+     ],
+     [
+      11.962116,
+      52.54544
+     ],
+     [
+      11.962203,
+      52.545366
+     ],
+     [
+      11.962264,
+      52.545317
+     ],
+     [
+      11.962358,
+      52.545246
+     ],
+     [
+      11.962456,
+      52.545176
+     ],
+     [
+      11.962558,
+      52.545109
+     ],
+     [
+      11.962628,
+      52.545065
+     ],
+     [
+      11.962736,
+      52.545001
+     ],
+     [
+      11.962847,
+      52.54494
+     ],
+     [
+      11.962962,
+      52.544881
+     ],
+     [
+      11.96304,
+      52.544843
+     ],
+     [
+      11.963161,
+      52.544788
+     ],
+     [
+      11.963284,
+      52.544735
+     ],
+     [
+      11.96341,
+      52.544685
+     ],
+     [
+      11.963539,
+      52.544638
+     ],
+     [
+      11.963714,
+      52.54458
+     ],
+     [
+      11.963852,
+      52.544538
+     ],
+     [
+      11.963996,
+      52.544498
+     ],
+     [
+      11.964143,
+      52.54446
+     ],
+     [
+      11.964291,
+      52.544426
+     ],
+     [
+      11.964442,
+      52.544394
+     ],
+     [
+      11.964593,
+      52.544365
+     ],
+     [
+      11.964747,
+      52.544339
+     ],
+     [
+      11.964896,
+      52.544317
+     ],
+     [
+      11.965085,
+      52.544294
+     ],
+     [
+      11.965228,
+      52.54428
+     ],
+     [
+      11.965419,
+      52.544266
+     ],
+     [
+      11.965563,
+      52.544259
+     ],
+     [
+      11.965707,
+      52.544256
+     ],
+     [
+      11.965851,
+      52.544255
+     ],
+     [
+      11.966045,
+      52.544259
+     ],
+     [
+      11.966192,
+      52.544266
+     ],
+     [
+      11.966338,
+      52.544276
+     ],
+     [
+      11.966483,
+      52.54429
+     ],
+     [
+      11.966628,
+      52.544306
+     ],
+     [
+      11.966819,
+      52.544333
+     ],
+     [
+      11.966961,
+      52.544357
+     ],
+     [
+      11.967101,
+      52.544383
+     ],
+     [
+      11.96724,
+      52.544413
+     ],
+     [
+      11.967377,
+      52.544446
+     ],
+     [
+      11.967512,
+      52.544482
+     ],
+     [
+      11.967649,
+      52.544522
+     ],
+     [
+      11.967791,
+      52.544567
+     ],
+     [
+      11.967932,
+      52.544615
+     ],
+     [
+      11.968066,
+      52.544665
+     ],
+     [
+      11.968229,
+      52.54473
+     ],
+     [
+      11.968386,
+      52.5448
+     ],
+     [
+      11.96852,
+      52.544866
+     ],
+     [
+      11.968651,
+      52.544935
+     ],
+     [
+      11.96878,
+      52.545006
+     ],
+     [
+      11.969946,
+      52.54568
+     ]
+    ],
+    "stretch_how": "route 6894 between LS and LTM",
+    "point": [
+     11.915824,
+     52.574822
+    ],
+    "point_how": "middle of the affected stretch (no place given)"
+   },
+   "reports": [
+    {
+     "email_id": "d4-0001",
+     "received_at": "2026-10-08T20:58:00+02:00",
+     "report_stage": "single",
+     "summary": "Train 76456 Tangermünde - Stendal cancelled because no staff is available.",
+     "email_text": "Sehr geehrte Damen und Herren,\nanbei erhalten Sie folgende Nachricht aus dem Lagebericht der HANSeatischen Eisenbahn GmbH.\nVorgang: 679805\nKategorie: Zugausfall\nZugnummer: 76456\nDatum / Uhrzeit des Ereignisses: 08.10.2026 / 21:09\nvon Betriebsstelle: LTM (Tangermünde)\nnach Betriebsstelle: LS (Stendal Hbf)\nErsatzverkehr von: kann nicht eingerichtet werden\nErsatzverkehr bis: kann nicht eingerichtet werden\nMaßnahme / Prognose: --",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d4-0001",
+       "received_at": "2026-10-08T20:58:00+02:00",
+       "subject": "SPNV (Elbe-Altmark) Zugnummer: 76456: Zugausfall aufgrund von Personal (EVU)",
+       "has_attachments": false,
+       "subject_category": "A6 HANS Elbe-Altmark"
+      },
+      "email_type": "disruption_report",
+      "summary": "Train 76456 Tangermünde - Stendal cancelled because no staff is available.",
+      "operator": "HANSeatische Eisenbahn",
+      "network": "Elbe-Altmark",
+      "case_id": "679805",
+      "report_stage": "single",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "21:09",
+        "end_kind": "unknown",
+        "in_saxony_anhalt": true,
+        "affected_sections": [
+         {
+          "from": {
+           "code": "LTM",
+           "name": "Tangermünde",
+           "lat": 52.5457,
+           "lon": 11.9699,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Stendal",
+           "city": "Tangermünde"
+          },
+          "to": {
+           "code": "LS",
+           "name": "Stendal Hauptbahnhof",
+           "lat": 52.5948,
+           "lon": 11.8548,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Stendal",
+           "city": "Stendal"
+          },
+          "effect": "cancelled"
+         }
+        ],
+        "cause": {
+         "text": "Personal (EVU)",
+         "short": "Staff shortage",
+         "category_original": "Personal (EVU)"
+        },
+        "trains": [
+         {
+          "train_number": "76456",
+          "date": "2026-10-08",
+          "effect": "cancelled",
+          "from": {
+           "code": "LTM",
+           "name": "Tangermünde",
+           "lat": 52.5457,
+           "lon": 11.9699,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Stendal",
+           "city": "Tangermünde"
+          },
+          "to": {
+           "code": "LS",
+           "name": "Stendal Hauptbahnhof",
+           "lat": 52.5948,
+           "lon": 11.8548,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Stendal",
+           "city": "Stendal"
+          }
+         }
+        ],
+        "trains_affected_count": 1
+       }
+      ]
+     }
+    },
+    {
+     "email_id": "d4-0002",
+     "received_at": "2026-10-08T21:20:00+02:00",
+     "report_stage": "single",
+     "summary": "Train 76459 Stendal - Tangermünde cancelled because no staff is available.",
+     "email_text": "Sehr geehrte Damen und Herren,\nanbei erhalten Sie folgende Nachricht aus dem Lagebericht der HANSeatischen Eisenbahn GmbH.\nVorgang: 679806\nKategorie: Zugausfall\nZugnummer: 76459\nDatum / Uhrzeit des Ereignisses: 08.10.2026 / 21:37\nvon Betriebsstelle: LS (Stendal Hbf)\nnach Betriebsstelle: LTM (Tangermünde)\nErsatzverkehr von: kann nicht eingerichtet werden\nErsatzverkehr bis: kann nicht eingerichtet werden\nMaßnahme / Prognose: --",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d4-0002",
+       "received_at": "2026-10-08T21:20:00+02:00",
+       "subject": "SPNV (Elbe-Altmark) Zugnummer: 76459: Zugausfall aufgrund von Personal (EVU)",
+       "has_attachments": false,
+       "subject_category": "A6 HANS Elbe-Altmark"
+      },
+      "email_type": "disruption_report",
+      "summary": "Train 76459 Stendal - Tangermünde cancelled because no staff is available.",
+      "operator": "HANSeatische Eisenbahn",
+      "network": "Elbe-Altmark",
+      "case_id": "679806",
+      "report_stage": "single",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "21:37",
+        "end_date": "2026-10-08",
+        "end_time": "22:15",
+        "end_kind": "expected",
+        "duration_minutes": 38,
+        "in_saxony_anhalt": true,
+        "affected_sections": [
+         {
+          "from": {
+           "code": "LS",
+           "name": "Stendal Hauptbahnhof",
+           "lat": 52.5948,
+           "lon": 11.8548,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Stendal",
+           "city": "Stendal"
+          },
+          "to": {
+           "code": "LTM",
+           "name": "Tangermünde",
+           "lat": 52.5457,
+           "lon": 11.9699,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Stendal",
+           "city": "Tangermünde"
+          },
+          "effect": "cancelled"
+         }
+        ],
+        "cause": {
+         "text": "Personal (EVU)",
+         "short": "Staff shortage",
+         "category_original": "Personal (EVU)"
+        },
+        "trains": [
+         {
+          "train_number": "76459",
+          "date": "2026-10-08",
+          "effect": "cancelled",
+          "from": {
+           "code": "LS",
+           "name": "Stendal Hauptbahnhof",
+           "lat": 52.5948,
+           "lon": 11.8548,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Stendal",
+           "city": "Stendal"
+          },
+          "to": {
+           "code": "LTM",
+           "name": "Tangermünde",
+           "lat": 52.5457,
+           "lon": 11.9699,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Stendal",
+           "city": "Tangermünde"
+          }
+         }
+        ],
+        "trains_affected_count": 1
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "event_id": "EV-0005",
+   "kind": "planned",
+   "geometry": {
+    "stretch": [
+     [
+      11.976739,
+      52.334335
+     ],
+     [
+      11.970687,
+      52.331686
+     ],
+     [
+      11.967858,
+      52.330441
+     ],
+     [
+      11.95606,
+      52.325274
+     ],
+     [
+      11.955205,
+      52.324899
+     ],
+     [
+      11.944088,
+      52.320026
+     ],
+     [
+      11.944022,
+      52.319997
+     ],
+     [
+      11.915032,
+      52.307258
+     ],
+     [
+      11.894501,
+      52.298223
+     ],
+     [
+      11.857522,
+      52.281947
+     ],
+     [
+      11.840721,
+      52.274539
+     ]
+    ],
+    "stretch_how": "route 6110 between LBU and LGSN",
+    "point": [
+     11.908712,
+     52.304477
+    ],
+    "point_how": "middle of the affected stretch (no place given)"
+   },
+   "reports": [
+    {
+     "email_id": "d5-0001",
+     "received_at": "2026-10-01T10:30:00+02:00",
+     "report_stage": "single",
+     "summary": "Planned track works between Burg and Güsen: single-track operation, RE1 trains 5 to 10 minutes late.",
+     "email_text": "Sehr geehrte Damen und Herren,\nanbei erhalten Sie die Fahrgastinformation zu Bauarbeiten auf der Linie RE1.\nZeitraum: 07.10.2026, 20:00 Uhr bis 09.10.2026, 04:00 Uhr\nAbschnitt: Burg (b Magdeburg) - Güsen\nWegen Gleisbauarbeiten ist der Abschnitt nur eingleisig befahrbar. Die Züge der Linie RE1 verkehren\nin beiden Richtungen 5 bis 10 Minuten später. Details entnehmen Sie bitte der angehängten PDF-Datei.\nMit freundlichen Grüßen\n[NAME]\nODEG Fahrgastinformation",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d5-0001",
+       "received_at": "2026-10-01T10:30:00+02:00",
+       "subject": "ODEG Fahrgastinformation RE1 Bauarbeiten Burg - Güsen",
+       "has_attachments": true,
+       "subject_category": "B1 Planned works"
+      },
+      "email_type": "planned_works",
+      "summary": "Planned track works between Burg and Güsen: single-track operation, RE1 trains 5 to 10 minutes late.",
+      "operator": "ODEG",
+      "network": "NES",
+      "report_stage": "single",
+      "disruptions": [
+       {
+        "source": "attachment:Fahrgastinformation_RE1_Burg_Guesen.pdf",
+        "planned": true,
+        "start_date": "2026-10-07",
+        "start_time": "20:00",
+        "end_date": "2026-10-09",
+        "end_time": "04:00",
+        "end_kind": "expected",
+        "in_saxony_anhalt": true,
+        "lines": [
+         "RE1"
+        ],
+        "affected_sections": [
+         {
+          "line": "RE1",
+          "from": {
+           "code": "LBU",
+           "name": "Burg (b Magdeburg)",
+           "lat": 52.2745,
+           "lon": 11.8407,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Burg"
+          },
+          "to": {
+           "code": "LGSN",
+           "name": "Güsen (Kr Genthin)",
+           "lat": 52.3343,
+           "lon": 11.9767,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Jerichower Land",
+           "city": "Güsen"
+          },
+          "effect": "single_track"
+         }
+        ],
+        "cause": {
+         "text": "Gleisbauarbeiten",
+         "short": "Track works"
+        },
+        "impact_summary": "RE1 trains run 5 to 10 minutes later in both directions"
+       }
+      ],
+      "attachments": [
+       {
+        "filename": "Fahrgastinformation_RE1_Burg_Guesen.pdf",
+        "content_type": "passenger information PDF",
+        "used": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "event_id": "EV-0006",
+   "kind": "unplanned",
+   "geometry": {
+    "point": [
+     11.626066,
+     52.130607
+    ],
+    "point_how": "station LM",
+    "stretch": null
+   },
+   "reports": [
+    {
+     "email_id": "d6-0001",
+     "received_at": "2026-10-08T07:48:00+02:00",
+     "report_stage": "initial",
+     "summary": "Vehicle fault on train 80112 at Magdeburg Hbf; train cancelled, following trains delayed.",
+     "email_text": "RSO Meldung an den Aufgabenträger Region Südost\nErstmeldung an Aufgabenträger\nDatum/Uhrzeit: 08.10.2026 / 07:31 Uhr\nOrt: Magdeburg Hbf\nHergang/Ursache: Fahrzeugstörung an 80112, Zug steht in Gleis 6\nBetroffene Züge: 80112, 80114\nVsl. Dauer der Einschränkung: offen\nAuswirkungen und Maßnahmen: VA 80112 LM - LHB, 80114 ca. +15\nMit freundlichen Grüßen\n[NAME]\nZentrale Leitstelle Leipzig\nTel. [PHONE]",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d6-0001",
+       "received_at": "2026-10-08T07:48:00+02:00",
+       "subject": "DISA-Meldung der Zentralen Leitstelle Leipzig zu Behinderungen im Regionalverkehr der DB Regio Südost",
+       "has_attachments": false,
+       "subject_category": "A1 DB Leitstelle Leipzig"
+      },
+      "email_type": "disruption_report",
+      "summary": "Vehicle fault on train 80112 at Magdeburg Hbf; train cancelled, following trains delayed.",
+      "operator": "DB Regio Südost",
+      "network": "DISA",
+      "report_stage": "initial",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "07:31",
+        "end_kind": "unknown",
+        "location": {
+         "code": "LM",
+         "name": "Magdeburg Hbf",
+         "lat": 52.1306,
+         "lon": 11.6261,
+         "state": "Sachsen-Anhalt",
+         "district": "Kreisfreie Stadt Magdeburg",
+         "city": "Magdeburg"
+        },
+        "in_saxony_anhalt": true,
+        "lines": [
+         "RE11"
+        ],
+        "cause": {
+         "text": "Fahrzeugstörung an 80112, Zug steht in Gleis 6",
+         "short": "Vehicle fault"
+        },
+        "trains": [
+         {
+          "train_number": "80112",
+          "line": "RE11",
+          "date": "2026-10-08",
+          "effect": "cancelled",
+          "from": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LHB",
+           "name": "Halberstadt",
+           "lat": 51.8994,
+           "lon": 11.0736,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Harz",
+           "city": "Halberstadt"
+          }
+         },
+         {
+          "train_number": "80114",
+          "line": "RE11",
+          "date": "2026-10-08",
+          "effect": "delayed",
+          "delay_minutes": 15
+         }
+        ],
+        "trains_affected_count": 2
+       }
+      ]
+     }
+    },
+    {
+     "email_id": "d6-0002",
+     "received_at": "2026-10-08T09:05:00+02:00",
+     "report_stage": "final",
+     "summary": "Faulty train removed from Magdeburg Hbf at 08:50; operation back to normal.",
+     "email_text": "RSO Meldung an den Aufgabenträger Region Südost\nEndmeldung an Aufgabenträger\nDatum/Uhrzeit: 08.10.2026 / 07:31 Uhr\nOrt: Magdeburg Hbf\nHergang/Ursache: Fahrzeugstörung an 80112, Zug steht in Gleis 6\nBetroffene Züge: 80112, 80114\nVsl. Dauer der Einschränkung: beendet 08:50 Uhr\nAuswirkungen und Maßnahmen: Fahrzeug abgeschleppt, Gleis 6 wieder frei\nMit freundlichen Grüßen\n[NAME]\nZentrale Leitstelle Leipzig\nTel. [PHONE]",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d6-0002",
+       "received_at": "2026-10-08T09:05:00+02:00",
+       "subject": "DISA-Meldung der Zentralen Leitstelle Leipzig zu Behinderungen im Regionalverkehr der DB Regio Südost",
+       "has_attachments": false,
+       "subject_category": "A1 DB Leitstelle Leipzig"
+      },
+      "email_type": "disruption_report",
+      "summary": "Faulty train removed from Magdeburg Hbf at 08:50; operation back to normal.",
+      "operator": "DB Regio Südost",
+      "network": "DISA",
+      "report_stage": "final",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "07:31",
+        "end_date": "2026-10-08",
+        "end_time": "08:50",
+        "end_kind": "actual",
+        "duration_minutes": 79,
+        "location": {
+         "code": "LM",
+         "name": "Magdeburg Hbf",
+         "lat": 52.1306,
+         "lon": 11.6261,
+         "state": "Sachsen-Anhalt",
+         "district": "Kreisfreie Stadt Magdeburg",
+         "city": "Magdeburg"
+        },
+        "in_saxony_anhalt": true,
+        "lines": [
+         "RE11"
+        ],
+        "cause": {
+         "text": "Fahrzeugstörung an 80112, Zug steht in Gleis 6",
+         "short": "Vehicle fault"
+        },
+        "trains": [
+         {
+          "train_number": "80112",
+          "line": "RE11",
+          "date": "2026-10-08",
+          "effect": "cancelled",
+          "from": {
+           "code": "LM",
+           "name": "Magdeburg Hbf",
+           "lat": 52.1306,
+           "lon": 11.6261,
+           "state": "Sachsen-Anhalt",
+           "district": "Kreisfreie Stadt Magdeburg",
+           "city": "Magdeburg"
+          },
+          "to": {
+           "code": "LHB",
+           "name": "Halberstadt",
+           "lat": 51.8994,
+           "lon": 11.0736,
+           "state": "Sachsen-Anhalt",
+           "district": "Landkreis Harz",
+           "city": "Halberstadt"
+          }
+         },
+         {
+          "train_number": "80114",
+          "line": "RE11",
+          "date": "2026-10-08",
+          "effect": "delayed",
+          "delay_minutes": 15
+         }
+        ],
+        "trains_affected_count": 2
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "event_id": "EV-0007",
+   "kind": "unplanned",
+   "geometry": {
+    "point": [
+     10.3346,
+     51.3875
+    ],
+    "point_how": "station UL (outside Saxony-Anhalt)",
+    "stretch": null
+   },
+   "reports": [
+    {
+     "email_id": "d7-0001",
+     "received_at": "2026-10-08T15:02:00+02:00",
+     "report_stage": "initial",
+     "summary": "Points failure at Leinefelde; RE9 trains to and from Kassel delayed.",
+     "email_text": "RSO-Information über Besonderheiten zur aktuellen Betriebslage Region Südost\nErstmeldung an Aufgabenträger\nDatum/Uhrzeit: 08.10.2026 / 14:50 Uhr\nOrt: Leinefelde\nHergang/Ursache: Weichenstörung\nBetroffene Züge: RE9\nVsl. Dauer der Einschränkung: bis ca. 18:00 Uhr\nAuswirkungen und Maßnahmen: 74628 ca. +20\nMit freundlichen Grüßen\n[NAME]\nZentrale Leitstelle Leipzig\nTel. [PHONE]",
+     "json": {
+      "schema_version": "2.3",
+      "email": {
+       "email_id": "d7-0001",
+       "received_at": "2026-10-08T15:02:00+02:00",
+       "subject": "Information über Besonderheiten zur aktuellen Betriebslage",
+       "has_attachments": false,
+       "subject_category": "A1 DB Leitstelle Leipzig"
+      },
+      "email_type": "disruption_report",
+      "summary": "Points failure at Leinefelde; RE9 trains to and from Kassel delayed.",
+      "operator": "DB Regio Südost",
+      "report_stage": "initial",
+      "disruptions": [
+       {
+        "source": "body",
+        "planned": false,
+        "start_date": "2026-10-08",
+        "start_time": "14:50",
+        "end_date": "2026-10-08",
+        "end_time": "18:00",
+        "end_kind": "expected",
+        "duration_minutes": 190,
+        "location": {
+         "code": "UL",
+         "name": "Leinefelde",
+         "lat": 51.3875,
+         "lon": 10.3346,
+         "state": "Thüringen",
+         "district": "Landkreis Eichsfeld",
+         "city": "Leinefelde"
+        },
+        "in_saxony_anhalt": false,
+        "lines": [
+         "RE9"
+        ],
+        "cause": {
+         "text": "Weichenstörung",
+         "short": "Points failure"
+        },
+        "trains": [
+         {
+          "train_number": "74628",
+          "line": "RE9",
+          "date": "2026-10-08",
+          "effect": "delayed",
+          "delay_minutes": 20
+         }
+        ],
+        "trains_affected_count": 1
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

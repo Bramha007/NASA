@@ -39,7 +39,13 @@ NASA/
 │   ├── pipeline.py          # End-to-end single-email orchestrator
 │   └── api.py               # FastAPI live .msg extraction server
 ├── scripts/
-│   └── run_v2.py            # Batch CLI (--src, --limit, --random, --run-name, --skip-existing)
+│   ├── run_v2.py            # Batch CLI (--src, --limit, --random, --run-name, --skip-existing)
+│   └── email_locations_by_state.py  # Where the emails' disruptions happened (writes data/analysis/)
+├── map/                     # Phase 3 map (static HTML, see map/README.md)
+│   ├── build_layers.py      # DB InfraGO GeoPackage → map/data/*.geojson (gitignored)
+│   ├── base_map.html        # Base map: DB rail network in Saxony-Anhalt (MapLibre GL)
+│   ├── prototype.html       # Disruption map prototype (DUMMY DATA)
+│   └── prototype/make_dummy_events.py  # Builds prototype/dummy_events.json
 └── tests/
     ├── test_date_filter.py
     ├── test_attachments.py
@@ -90,5 +96,15 @@ uvicorn nasa_v2.api:app --reload
 ### 6. Run tests & linter
 ```powershell
 pytest
-ruff check src tests scripts
+ruff check src tests scripts map
 ```
+
+### 7. Rail network map (Phase 3)
+Needs the DB InfraGO GeoPackage in `../Infrasturcture/` (next to the repo). Details in [`map/README.md`](map/README.md).
+```powershell
+pip install -e ".[map]"                              # geopandas, pyogrio, shapely, pyproj
+python map/build_layers.py --data-status 2026-04-20  # base map layers
+python map/prototype/make_dummy_events.py            # dummy events for the prototype
+python -m http.server 8080                           # then http://localhost:8080/map/base_map.html or /map/prototype.html
+```
+The disruption prototype uses **invented dummy data**; real events will come from the pipeline later.

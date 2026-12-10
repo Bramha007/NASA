@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>NASA disruption map – rail network Saxony-Anhalt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.4 system-ui, "Segoe UI", Arial, sans-serif; color: #1f2328; }
+  #map { position: absolute; inset: 0; }
+  #panel {
+    position: absolute; top: 12px; left: 12px; width: 280px; max-height: calc(100% - 24px); overflow: auto;
+    background: #fff; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,.18); padding: 14px 16px;
+  }
+  #panel h1 { font-size: 16px; margin: 0 0 2px; }
+  #panel .sub { color: #59636e; font-size: 12px; margin-bottom: 10px; }
+  #panel h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #59636e; margin: 14px 0 6px; }
+  #panel label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
+  #panel label .n { margin-left: auto; color: #8c959f; font-size: 12px; }
+  .swatch { width: 18px; height: 4px; border-radius: 2px; display: inline-block; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  select { width: 100%; padding: 4px; font: inherit; }
+  #legend div { display: flex; align-items: center; gap: 8px; font-size: 12px; padding: 1px 0; }
+  .hint { color: #8c959f; font-size: 12px; margin-top: 4px; }
+  .maplibregl-popup-content { font-size: 12px; padding: 10px 12px; max-width: 320px; }
+  .maplibregl-popup-content table { border-collapse: collapse; }
+  .maplibregl-popup-content td { padding: 1px 6px 1px 0; vertical-align: top; }
+  .maplibregl-popup-content td:first-child { color: #59636e; white-space: nowrap; }
+  .maplibregl-popup-content b { font-size: 13px; }
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <h1>Rail network Saxony-Anhalt</h1>
+  <div class="sub" id="meta">loading…</div>
+
+  <h2>Layers</h2>
+  <label><input type="checkbox" data-layers="tracks-main, tracks-hit" checked><span class="swatch" style="background:#2b2b2b"></span>Track lines<span class="n" id="n-tracks"></span></label>
+  <label><input type="checkbox" data-layers="tracks-second"><span class="swatch" style="background:#9a9a9a"></span>Second track (opposite direction)</label>
+  <label><input type="checkbox" data-layers="track-labels" checked><span class="swatch" style="background:none;font-size:10px;width:18px;text-align:center"></span>Line numbers</label>
+  <label><input type="checkbox" data-layers="tracks-construction" checked><span class="swatch" style="background:repeating-linear-gradient(90deg,#d97706 0 5px,transparent 5px 8px)"></span>Under construction<span class="n" id="n-construction"></span></label>
+  <label><input type="checkbox" data-layers="stations,stations-label" checked><span class="dot" style="background:#fff;border:2px solid #2b2b2b"></span>Stations<span class="n" id="n-station"></span></label>
+  <label><input type="checkbox" data-layers="stops,stops-label" checked><span class="dot" style="background:#2b2b2b;width:7px;height:7px"></span>Stops<span class="n" id="n-stop"></span></label>
+  <label><input type="checkbox" data-layers="inactive-points"><span class="dot" style="background:#fff;border:2px dashed #8c959f"></span>Closed / out of use / planned stations<span class="n" id="n-inactive"></span></label>
+  <label><input type="checkbox" data-layers="technical"><span class="dot" style="background:#b0b0b0;width:7px;height:7px"></span>Junctions, crossovers…<span class="n" id="n-technical"></span></label>
+  <label><input type="checkbox" data-layers="crossings"><span class="dot" style="background:#d1242f;width:8px;height:8px"></span>Level crossings<span class="n" id="n-crossings"></span></label>
+  <label><input type="checkbox" data-layers="bridges"><span class="swatch" style="background:#4a90d9;height:6px"></span>Bridges<span class="n" id="n-bridges"></span></label>
+  <label><input type="checkbox" data-layers="tunnels"><span class="swatch" style="background:#8b5a2b"></span>Tunnels<span class="n" id="n-tunnels"></span></label>
+  <div class="hint">Crossings, bridges and tunnels appear from zoom level 10, line numbers from zoom 9, so the overview stays readable. DB's data only contains lines in its network today: closed lines are not in it.</div>
+
+  <h2>Colour tracks by</h2>
+  <select id="colour">
+    <option value="single">Single colour</option>
+    <option value="tracks">Number of tracks</option>
+    <option value="electrification">Electrification</option>
+    <option value="speed">Maximum speed</option>
+  </select>
+  <div id="legend"></div>
+  <div class="hint">Click any line or point for its details.</div>
+</div>
+
+<script>
+const DATA = 'data/';
+// Basemap = the background map (roads, towns, rivers, place names) from OpenStreetMap,
+// served free by OpenFreeMap. If it cannot load, the map falls back to a plain background.
+const BASEMAP = 'https://tiles.openfreemap.org/styles/positron';
+const FALLBACK_STYLE = { version: 8, sources: {}, layers: [{ id: 'bg', type: 'background', paint: { 'background-color': '#f2f1ee' } }] };
+
+const COLOURS = {
+  single: { expr: '#2b2b2b', legend: [['#2b2b2b', 'All tracks']] },
+  tracks: {
+    expr: ['match', ['get', 'tracks'], 'eingleisig', '#e8871e', 'zweigleisig', '#1f4e8c', '#9a9a9a'],
+    legend: [['#e8871e', 'Single track (eingleisig)'], ['#1f4e8c', 'Double track (zweigleisig)']]
+  },
+  electrification: {
+    expr: ['match', ['get', 'electrification'], 'Oberleitung', '#1f6feb', 'nicht elektrifiziert', '#bf8700', '#9a9a9a'],
+    legend: [['#1f6feb', 'Overhead line (Oberleitung)'], ['#bf8700', 'Not electrified']]
+  },
+  speed: {
+    expr: ['case', ['==', ['get', 'max_speed_kmh'], null], '#9a9a9a',
+      ['step', ['get', 'max_speed_kmh'], '#d1242f', 80, '#e8871e', 120, '#2da44e', 160, '#1f6feb', 200, '#6639ba']],
+    legend: [['#d1242f', 'below 80 km/h'], ['#e8871e', '80–119 km/h'], ['#2da44e', '120–159 km/h'], ['#1f6feb', '160–199 km/h'], ['#6639ba', '200 km/h and more'], ['#9a9a9a', 'no value']]
+  }
+};
+
+const LABELS = {
+  tracks: [['line_number', 'Line number'], ['line_name', 'Line'], ['km_from_label', 'From km'], ['km_to_label', 'To km'], ['length_km', 'Length (km)'],
+           ['tracks', 'Tracks'], ['electrification', 'Electrification'], ['max_speed', 'Max speed'], ['construction_state', 'Construction'], ['operator_status', 'Operated by DB'], ['geometry_kind', 'Drawn as'], ['district', 'District']],
+  points: [['ds100', 'DS100 code'], ['type', 'Type'], ['status', 'Status'], ['lines', 'Lines'], ['line_positions', 'Position (line @ km)'], ['district', 'District']],
+  crossings: [['line_number', 'Line number'], ['km', 'km'], ['road_type', 'Road'], ['protection', 'Protection'], ['district', 'District']],
+  bridges: [['crosses', 'Crosses'], ['length_m', 'Length (m)'], ['line_number', 'Line number'], ['district', 'District']],
+  tunnels: [['line_number', 'Line number'], ['length_m', 'Length (m)'], ['geometry_kind', 'Drawn as'], ['district', 'District']]
+};
+
+function popupHtml(title, props, rows) {
+  const body = rows.filter(([k]) => props[k] !== null && props[k] !== undefined && props[k] !== '')
+    .map(([k, label]) => `<tr><td>${label}</td><td>${props[k]}</td></tr>`).join('');
+  return `<b>${title ?? ''}</b><table>${body}</table>`;
+}
+
+async function getStyle() {
+  try { const r = await fetch(BASEMAP); if (!r.ok) throw 0; return await r.json(); }
+  catch { return FALLBACK_STYLE; }
+}
+
+(async () => {
+  // Load the basemap style and all data FIRST, then create the map. (If the map were created
+  // first, its 'load' event could fire before the data arrives and the layers would never be added.)
+  const [style, meta, tracks, points, crossings, bridges, tunnels] = await Promise.all([
+    getStyle(),
+    ...['metadata.json', 'tracks.geojson', 'operating_points.geojson', 'level_crossings.geojson', 'bridges.geojson', 'tunnels.geojson']
+      .map(f => fetch(DATA + f).then(r => r.json()))]);
+  const hasBasemap = style !== FALLBACK_STYLE;
+  const map = new maplibregl.Map({ container: 'map', style, center: [11.7, 52.0], zoom: 7.3, attributionControl: false });
+  map.addControl(new maplibregl.NavigationControl(), 'top-right');
+  map.addControl(new maplibregl.ScaleControl({ unit: 'metric' }), 'bottom-right');
+  map.addControl(new maplibregl.AttributionControl({ compact: false, customAttribution: 'Rail data © DB InfraGO AG' }), 'bottom-right');
+
+  document.getElementById('meta').textContent = `DB data status ${meta.data_status} · ${meta.state}` + (meta.buffer_km ? ` + ${meta.buffer_km} km` : '');
+  document.getElementById('n-tracks').textContent = meta.counts.tracks;
+  document.getElementById('n-crossings').textContent = meta.counts.level_crossings;
+  document.getElementById('n-bridges').textContent = meta.counts.bridges;
+  document.getElementById('n-tunnels').textContent = meta.counts.tunnels;
+  const active = f => f.properties.status === 'in Betrieb';
+  for (const c of ['station', 'stop', 'technical'])
+    document.getElementById('n-' + c).textContent = points.features.filter(f => f.properties.category === c && (c === 'technical' || active(f))).length;
+  document.getElementById('n-inactive').textContent = points.features.filter(f => f.properties.category !== 'technical' && !active(f)).length;
+  document.getElementById('n-construction').textContent = tracks.features.filter(f => f.properties.construction_state === 'im Bau').length;
+
+  map.on('load', () => {
+    map.addSource('tracks', { type: 'geojson', data: tracks });
+    map.addSource('points', { type: 'geojson', data: points });
+    map.addSource('crossings', { type: 'geojson', data: crossings });
+    map.addSource('bridges', { type: 'geojson', data: bridges });
+    map.addSource('tunnels', { type: 'geojson', data: tunnels });
+
+    const width = ['interpolate', ['linear'], ['zoom'], 6, 1, 10, 2.2, 14, 4];
+    map.addLayer({ id: 'bridges', type: 'line', source: 'bridges', minzoom: 10, layout: { visibility: 'none', 'line-cap': 'round' },
+      paint: { 'line-color': '#4a90d9', 'line-width': ['interpolate', ['linear'], ['zoom'], 10, 5, 14, 10], 'line-opacity': .55 } });
+    map.addLayer({ id: 'tracks-second', type: 'line', source: 'tracks', filter: ['==', ['get', 'geometry_kind'], 'Gegenrichtungsgleis'],
+      layout: { visibility: 'none', 'line-cap': 'round' }, paint: { 'line-color': '#9a9a9a', 'line-width': width } });
+    map.addLayer({ id: 'tracks-main', type: 'line', source: 'tracks', filter: ['==', ['get', 'show_by_default'], true],
+      layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': COLOURS.single.expr, 'line-width': width } });
+    map.addLayer({ id: 'tracks-hit', type: 'line', source: 'tracks', filter: ['==', ['get', 'show_by_default'], true],
+      paint: { 'line-color': '#000', 'line-opacity': 0, 'line-width': 14 } });
+    map.addLayer({ id: 'tracks-construction', type: 'line', source: 'tracks', filter: ['==', ['get', 'construction_state'], 'im Bau'],
+      paint: { 'line-color': '#d97706', 'line-width': ['interpolate', ['linear'], ['zoom'], 6, 2, 14, 6], 'line-dasharray': [2, 1.5] } });
+    map.addLayer({ id: 'tunnels', type: 'line', source: 'tunnels', minzoom: 10, layout: { visibility: 'none' },
+      paint: { 'line-color': '#8b5a2b', 'line-width': 5, 'line-dasharray': [1, 1] } });
+    map.addLayer({ id: 'crossings', type: 'circle', source: 'crossings', minzoom: 10, layout: { visibility: 'none' },
+      paint: { 'circle-radius': 3.5, 'circle-color': '#d1242f', 'circle-stroke-color': '#fff', 'circle-stroke-width': 1 } });
+    map.addLayer({ id: 'technical', type: 'circle', source: 'points', filter: ['==', ['get', 'category'], 'technical'], layout: { visibility: 'none' },
+      paint: { 'circle-radius': 3, 'circle-color': '#b0b0b0' } });
+    const ACTIVE = ['==', ['get', 'status'], 'in Betrieb'];
+    map.addLayer({ id: 'inactive-points', type: 'circle', source: 'points', layout: { visibility: 'none' },
+      filter: ['all', ['!=', ['get', 'category'], 'technical'], ['!', ACTIVE]],
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 12, 6], 'circle-color': '#fff', 'circle-stroke-color': '#8c959f', 'circle-stroke-width': 1.6, 'circle-opacity': .8 } });
+    map.addLayer({ id: 'stops', type: 'circle', source: 'points', filter: ['all', ['==', ['get', 'category'], 'stop'], ACTIVE],
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 1.5, 12, 4], 'circle-color': '#2b2b2b' } });
+    map.addLayer({ id: 'stations', type: 'circle', source: 'points', filter: ['all', ['==', ['get', 'category'], 'station'], ACTIVE],
+      paint: { 'circle-radius': ['interpolate', ['linear'], ['zoom'], 6, 2.5, 12, 6], 'circle-color': '#fff', 'circle-stroke-color': '#2b2b2b', 'circle-stroke-width': 1.6 } });
+
+    if (hasBasemap) {   // labels need the basemap's fonts: reuse the font its own labels use
+      const fontLayer = style.layers.find(l => l.layout && Array.isArray(l.layout['text-font']));
+      const font = fontLayer ? fontLayer.layout['text-font'] : ['Noto Sans Regular'];
+      const label = (id, filter, minzoom, size) => map.addLayer({ id, type: 'symbol', source: 'points', filter, minzoom,
+        layout: { 'text-field': ['get', 'name'], 'text-font': font, 'text-size': size, 'text-offset': [0, 1], 'text-anchor': 'top', 'text-optional': true },
+        paint: { 'text-color': '#1f2328', 'text-halo-color': '#fff', 'text-halo-width': 1.4 } });
+      label('stations-label', ['all', ['==', ['get', 'category'], 'station'], ['==', ['get', 'status'], 'in Betrieb']], 9, 11);
+      label('stops-label', ['all', ['==', ['get', 'category'], 'stop'], ['==', ['get', 'status'], 'in Betrieb']], 11.5, 10);
+      // DB line number written along the track (one label per few hundred pixels)
+      map.addLayer({ id: 'track-labels', type: 'symbol', source: 'tracks', minzoom: 6,
+        filter: ['==', ['get', 'show_by_default'], true],
+        layout: { 'symbol-placement': 'line', 'symbol-spacing': 350, 'text-field': ['get', 'line_number'], 'text-font': font,
+                  'text-size': 12, 'text-keep-upright': true },
+        paint: { 'text-color': '#57606a', 'text-halo-color': '#fff', 'text-halo-width': 1.6 } }, 'stops');
+    }
+
+    // fit to the data
+    const b = new maplibregl.LngLatBounds();
+    tracks.features.forEach(f => f.geometry.coordinates.flat(2).length && f.geometry.coordinates.forEach(part => part.forEach(c => b.extend(c))));
+    map.fitBounds(b, { padding: { top: 30, bottom: 30, left: 320, right: 30 } });
+
+    // layer switches
+    document.querySelectorAll('[data-layers]').forEach(cb => cb.addEventListener('change', () =>
+      cb.dataset.layers.split(',').forEach(id => map.getLayer(id) && map.setLayoutProperty(id, 'visibility', cb.checked ? 'visible' : 'none'))));
+
+    // colour modes + legend
+    const setColour = mode => {
+      map.setPaintProperty('tracks-main', 'line-color', COLOURS[mode].expr);
+      document.getElementById('legend').innerHTML = COLOURS[mode].legend
+        .map(([c, t]) => `<div><span class="swatch" style="background:${c}"></span>${t}</div>`).join('');
+    };
+    document.getElementById('colour').addEventListener('change', e => setColour(e.target.value));
+    setColour('single');
+
+    // popups
+    const popup = (layer, title, rows) => {
+      map.on('click', layer, e => {
+        const p = e.features[0].properties;
+        new maplibregl.Popup({ maxWidth: '340px' }).setLngLat(e.lngLat).setHTML(popupHtml(title(p), p, rows)).addTo(map);
+      });
+      map.on('mouseenter', layer, () => map.getCanvas().style.cursor = 'pointer');
+      map.on('mouseleave', layer, () => map.getCanvas().style.cursor = '');
+    };
+    popup('tracks-hit', p => `Line ${p.line_number}`, LABELS.tracks);
+    popup('tracks-second', p => `Line ${p.line_number} (second track)`, LABELS.tracks);
+    popup('tracks-construction', p => `Line ${p.line_number} (under construction)`, LABELS.tracks);
+    popup('inactive-points', p => `${p.name} (${p.status})`, LABELS.points);
+    for (const l of ['stations', 'stops', 'technical']) popup(l, p => p.name, LABELS.points);
+    popup('crossings', p => `Level crossing ${p.name ?? ''}`, LABELS.crossings);
+    popup('bridges', p => p.name ?? 'Bridge', LABELS.bridges);
+    popup('tunnels', p => p.name ?? 'Tunnel', LABELS.tunnels);
+  });
+})();
+</script>
+</body>
+</html>
