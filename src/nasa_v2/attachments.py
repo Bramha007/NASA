@@ -1,9 +1,11 @@
 """Parse email attachments for ``nasa_v2`` (PDF, DOCX, TXT, CSV, Excel).
 
-- Stage 1 (all parseable files: PDF, DOCX, TXT, CSV, Excel): fast Qwen filename
-  check to skip obvious past/rolling/multi-date files before reading disk.
-- Stage 2 (CSV, Excel, TXT): content date check (keep only 1 date >= received_date,
-  or 0 dates). PDF and DOCX parsing itself stays unchanged from v1.
+- CSV, Excel, TXT: skip LLM filename guessing and run deterministic Stage 2
+  content date filtering directly (keeps 0 dates, any 1 date, or multi-date
+  ranges extending past ``received_date``; skips historical/rolling logs).
+- PDF, DOCX: fast Stage 1 Qwen filename check (never skips month-only or
+  dateless names; only skips explicit historical ranges or ``Monatsbericht``),
+  then unchanged v1 parsing with SHA-256 cache hits.
 - Large Markdown tables can be split with ``chunk_table_markdown`` (repeating
   the header row on every chunk) so no spreadsheet rows are dropped.
 """
@@ -98,19 +100,6 @@ def parse_one_attachment(
     is_tabular = ext in TABULAR_PARSE_EXTS
     file_path = Path(blob_dir) / att.blob_path
 
-    # Stage 1 (all parseable files, including PDF/DOCX): fast Qwen filename check.
-    keep_name, name_reason = check_filename_with_llm(
-        att.filename, received_date, llm_client, subject=subject
-    )
-    if not keep_name:
-        return ParsedAttachment(
-            att,
-            parser_used="skipped_date_filter",
-            parsed_markdown=None,
-            date_filter_reason=name_reason,
-            is_tabular=is_tabular,
-        )
-
     if is_tabular and att.size_bytes > max_tabular_mb * 1024 * 1024:
         return ParsedAttachment(
             att,
@@ -120,8 +109,19 @@ def parse_one_attachment(
             is_tabular=True,
         )
 
-    # PDF and DOCX: unchanged parsing from v1 (cache hit -> parse directly).
+    # PDF and DOCX: Stage 1 Qwen filename check -> v1 parsing (cache hit or parse).
     if ext in {".pdf", ".docx"}:
+        keep_name, name_reason = check_filename_with_llm(
+            att.filename, received_date, llm_client, subject=subject
+        )
+        if not keep_name:
+            return ParsedAttachment(
+                att,
+                parser_used="skipped_date_filter",
+                parsed_markdown=None,
+                date_filter_reason=name_reason,
+                is_tabular=False,
+            )
         cached = cache_lookup(att.sha256_hash) if cache_lookup else None
         if cached is not None:
             return ParsedAttachment(
@@ -152,17 +152,17 @@ def parse_one_attachment(
 
     # TXT: decode -> Stage 2 content date check.
     if ext == ".txt":
-        text = _read_text(file_path)
+        text = _read_text(file_path).strip()
         keep, reason = check_text_dates(text, received_date)
         if not keep:
             return ParsedAttachment(
                 att, parser_used="skipped_date_filter", parsed_markdown=None, date_filter_reason=reason
             )
         return ParsedAttachment(
-            att, parser_used="plain_text", parsed_markdown=text, date_filter_reason=reason
+            att, parser_used="plain_text", parsed_markdown=text or None, date_filter_reason=reason
         )
 
-    # CSV / Excel: read sheets with pandas -> Stage 2 content date check -> Markdown table.
+    # CSV / Excel: read sheets -> Stage 2 content date check -> Markdown table.
     try:
         sheets = _read_csv_sheets(file_path) if ext == ".csv" else _read_excel_sheets(file_path)
     except Exception as exc:
@@ -175,7 +175,11 @@ def parse_one_attachment(
             is_tabular=True,
         )
 
-    all_rows = (row for _sheet, df in sheets for row in df.itertuples(index=False, name=None))
+    all_rows = [
+        row
+        for _sheet, df in sheets
+        for row in (tuple(df.columns), *df.itertuples(index=False, name=None))
+    ]
     keep, reason = check_table_dates(all_rows, received_date)
     if not keep:
         return ParsedAttachment(
@@ -251,7 +255,42 @@ def _read_csv_sheets(path: Path) -> list[tuple[str, Any]]:
     if not text.strip():
         return []
     sep = _detect_csv_delimiter(text)
-    df = pd.read_csv(io.StringIO(text), sep=sep, dtype=str, keep_default_na=False)
+    raw_rows = [
+        [cell.strip() for cell in row]
+        for row in csv.reader(io.StringIO(text), delimiter=sep)
+        if any(cell.strip() for cell in row)
+    ]
+    if not raw_rows:
+        return []
+
+    max_cols = max(len(row) for row in raw_rows)
+    padded = [row + [""] * (max_cols - len(row)) for row in raw_rows]
+
+    # Drop completely empty columns (e.g. trailing semicolons on every line).
+    keep_cols = [idx for idx in range(max_cols) if any(row[idx] for row in padded)]
+    if not keep_cols:
+        return []
+    rows = [[row[idx] for idx in keep_cols] for row in padded]
+    col_count = len(keep_cols)
+
+    # Single-row CSV (e.g. headerless single disruption): keep it as data, not empty header.
+    if len(rows) == 1:
+        cols = [f"Spalte_{i + 1}" for i in range(col_count)]
+        df = pd.DataFrame(rows, columns=cols, dtype=str)
+        return [("CSV", df)]
+
+    # If leading lines are 1-cell metadata banners before a multi-column header, promote
+    # the first multi-column row to header and keep any banner lines as top data rows.
+    header_idx = 0
+    if col_count > 1 and sum(1 for cell in rows[0] if cell) <= 1:
+        for idx, row in enumerate(rows):
+            if sum(1 for cell in row if cell) >= 2:
+                header_idx = idx
+                break
+
+    header = [cell or f"Spalte_{i + 1}" for i, cell in enumerate(rows[header_idx])]
+    data_rows = rows[:header_idx] + rows[header_idx + 1 :]
+    df = pd.DataFrame(data_rows, columns=header, dtype=str)
     df = _drop_empty_rows_and_cols(df)
     return [("CSV", df)] if not df.empty else []
 
@@ -275,12 +314,32 @@ def _drop_empty_rows_and_cols(df: Any) -> Any:
 
 
 def _detect_csv_delimiter(sample_text: str) -> str:
-    head = "\n".join(sample_text.splitlines()[:10])
+    non_empty = [line for line in sample_text.splitlines() if line.strip()][:30]
+    if not non_empty:
+        return ";"
+
+    candidates = (";", "\t", ",", "|")
+    best_delim = None
+    best_score: tuple[int, int, int] = (0, 0, 0)
+    for priority, delim in enumerate(reversed(candidates), start=1):
+        counts = [line.count(delim) for line in non_empty if line.count(delim) > 0]
+        if not counts:
+            continue
+        # Favor delimiters present on the most lines with the highest total frequency.
+        score = (len(counts), sum(counts), priority)
+        if score > best_score:
+            best_score = score
+            best_delim = delim
+
+    if best_delim is not None:
+        return best_delim
+
+    head = "\n".join(non_empty[:10])
     try:
-        dialect = csv.Sniffer().sniff(head, delimiters=";,|\t")
+        dialect = csv.Sniffer().sniff(head, delimiters=";\t,|")
         return dialect.delimiter
     except csv.Error:
-        return ";" if head.count(";") > head.count(",") else ","
+        return ";" if head.count(";") >= head.count(",") else ","
 
 
 def _sheets_to_markdown(sheets: list[tuple[str, Any]]) -> str:
@@ -314,12 +373,17 @@ def _format_cell(value: object) -> str:
 
 def _read_text(path: Path) -> str:
     payload = path.read_bytes()
+    if payload.startswith((b"\xff\xfe", b"\xfe\xff")):
+        try:
+            return payload.decode("utf-16").replace("\x00", "")
+        except UnicodeDecodeError:
+            pass
     for encoding in ("utf-8-sig", "cp1252", "latin-1"):
         try:
-            return payload.decode(encoding)
+            return payload.decode(encoding).replace("\x00", "")
         except UnicodeDecodeError:
             continue
-    return payload.decode("latin-1")
+    return payload.decode("latin-1").replace("\x00", "")
 
 
 def _read_docx(path: Path) -> str:

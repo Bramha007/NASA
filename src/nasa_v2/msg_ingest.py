@@ -260,6 +260,8 @@ def _extract_attachments(
             continue
         if isinstance(data, bytearray):
             data = bytes(data)
+        elif isinstance(data, str):
+            data = data.encode("utf-8")
         if not isinstance(data, bytes):
             logger.warning(
                 "Skipping attachment %s in %s: data is %s, not bytes",
@@ -292,14 +294,16 @@ def _extract_attachments(
 
 
 def _attachment_filename(att: object) -> str:
-    for attr in ("longFilename", "shortFilename"):
+    for attr in ("longFilename", "shortFilename", "name"):
         try:
             value = getattr(att, attr, None)
         except Exception:
             logger.warning("Could not read attachment attribute %s", attr, exc_info=True)
             continue
-        if isinstance(value, str) and value.strip():
-            return value.strip()
+        if isinstance(value, str):
+            cleaned = value.replace("\x00", "").strip()
+            if cleaned:
+                return cleaned
     return "unnamed"
 
 

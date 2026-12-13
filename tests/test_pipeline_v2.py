@@ -125,6 +125,101 @@ def test_llm_client_merges_multiple_tabular_chunks() -> None:
     assert len(result.extraction.disruptions) == result.chunks_processed
 
 
+def test_llm_client_auto_splits_chunk_on_length_limit() -> None:
+    class LengthFinishReasonError(Exception):
+        pass
+
+    class _SplitOnceLLM:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def with_structured_output(self, _schema, **_kwargs):
+            return self
+
+        def invoke(self, _messages):
+            self.calls += 1
+            if self.calls == 1:
+                raise LengthFinishReasonError("length limit was reached")
+            return {"raw": None, "parsed": _sample_extraction(f"7100{self.calls}"), "parsing_error": None}
+
+    rows = [f"| 28.10.2026 | {71000 + i} | RB33 | Zugbildungsabweichung |" for i in range(40)]
+    big_md = "| Datum | Zugnr | Linie | Effekt |\n| --- | --- | --- | --- |\n" + "\n".join(rows)
+    dummy_att = IngestedAttachment(
+        filename="261028 ELA.csv",
+        extension=".csv",
+        mime_type="text/csv",
+        content_id=None,
+        size_bytes=len(big_md),
+        sha256_hash="b" * 64,
+        blob_path="sha256/bb/ela.csv",
+        is_ignored=False,
+        ignore_reason=None,
+    )
+    parsed = ParsedAttachment(
+        attachment=dummy_att,
+        parser_used="pandas_csv",
+        parsed_markdown=big_md,
+        is_tabular=True,
+    )
+    settings = V2Settings(_env_file=None, max_attachment_chars=8000, llm_model="qwen3-30b-a3b-instruct-2507")
+    llm = _SplitOnceLLM()
+
+    result = extract_email_with_llm(
+        settings=settings,
+        subject="Tägliche Meldung 28.10.2026",
+        received_at="2026-10-29T01:14:49+01:00",
+        sender_domain="hans-eisenbahn.de",
+        body_clean="Siehe Anhang.",
+        parsed_attachments=[parsed],
+        llm_client=llm,
+    )
+
+    assert result.chunks_processed >= 2
+    assert len(result.extraction.disruptions) == result.chunks_processed
+
+
+def test_llm_client_falls_back_to_json_mode_on_json_schema_length_error() -> None:
+    class LengthFinishReasonError(Exception):
+        pass
+
+    class _FallbackLLM:
+        def __init__(self) -> None:
+            self.methods: list[str] = []
+
+        def with_structured_output(self, _schema, **kwargs):
+            method = str(kwargs.get("method", ""))
+            self.methods.append(method)
+            outer = self
+
+            class _Runner:
+                def invoke(self, _messages):
+                    if method == "json_schema":
+                        raise LengthFinishReasonError("length limit was reached")
+                    return {"raw": None, "parsed": _sample_extraction("12345"), "parsing_error": None}
+
+            _ = outer
+            return _Runner()
+
+    settings = V2Settings(
+        _env_file=None,
+        llm_model="qwen3-30b-a3b-instruct-2507",
+        llm_structured_method="json_schema",
+    )
+    llm = _FallbackLLM()
+    result = extract_email_with_llm(
+        settings=settings,
+        subject="Fahrgastinformation RB10",
+        received_at="2026-10-16T08:00:00+02:00",
+        sender_domain="odeg.de",
+        body_clean="Ausfall RB10.",
+        llm_client=llm,
+    )
+
+    assert llm.methods == ["json_schema", "json_mode"]
+    assert result.structured_output_method == "json_mode"
+    assert result.extraction.disruptions[0].train_numbers == ["12345"]
+
+
 def test_sanitize_filename_removes_illegal_windows_chars() -> None:
     assert sanitize_filename("Aktualisierung: ODEG * RE1 / Test?") == "Aktualisierung__ODEG___RE1___Test_"
 

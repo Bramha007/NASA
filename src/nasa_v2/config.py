@@ -51,8 +51,8 @@ class V2Settings(BaseSettings):
     saia_base_url: str = ""
     saia_api_key: SecretStr = SecretStr("")
     llm_model: str = ""
-    llm_structured_method: str = "json_schema"
-    llm_timeout_seconds: int = 60
+    llm_structured_method: str = "json_mode"
+    llm_timeout_seconds: int = 90
     llm_max_retries: int = 2
 
     # Attachment & prompt limits

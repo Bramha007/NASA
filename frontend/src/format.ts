@@ -176,7 +176,7 @@ export function attachmentPresentation(attachment: EmailAttachmentRef): {
     case "cache_hit":
       return { label: "Parsed (cached)", tone: "ok" }
     case "skipped_date_filter":
-      return { label: "Skipped · multi-date", tone: "skip" }
+      return { label: "Skipped · historical dates", tone: "skip" }
     case "skipped_too_large":
       return { label: "Skipped · too large", tone: "skip" }
     case "skipped_unsupported":

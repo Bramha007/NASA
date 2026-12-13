@@ -34,8 +34,14 @@ Classification Rules:
     Betriebsstörung, DISA-Meldung, LB-ABRMD, Aktualisierung).
   * "Bauarbeiten" for planned works / timetable changes announced ahead of time
     (Fahrgastinformation, Bauarbeiten, Baufahrplan, Fplo).
-  * "Tagesmeldung", "Monatsbericht", "IT_Meldung", or "Sonstiges" ONLY for
-    non-disruption routine/admin/IT mail (which should return disruptions: []).
+  * "Tagesmeldung" for daily operational reports (e.g. "Tägliche Meldung").
+    IMPORTANT: Still extract EVERY disruption, cancellation, delay, or train
+    formation deviation ("Zugbildungsabweichung", ELA tables, etc.) found in
+    the body or any kept <attachment>! Do NOT return disruptions: [] just
+    because email_type is "Tagesmeldung".
+  * "Monatsbericht", "IT_Meldung", or "Sonstiges" ONLY for non-disruption
+    routine/admin/IT mail (which should return disruptions: [] when no
+    operational disruptions or deviations are reported).
 - report_stage:
   * "Erstmeldung" if the email says Erstmeldung.
   * "Zwischenmeldung" if the email says Zwischenmeldung or "Aktualisierung:".
@@ -72,14 +78,27 @@ Disruption Extraction Rules:
      (never invent "Ersatzzug").
    - If SEV cannot be arranged ("SEV kann nicht eingerichtet werden"), set
      replacement.type = "SEV_Bus" and replacement.status = "Nicht_möglich".
-6. Tabular / PDF attachments:
+6. Tabular / PDF / TXT attachments:
+   - Inspect EVERY <attachment> block (CSV, ELA logs, Excel sheets, TXT, PDF,
+     DOCX) and extract disruptions, cancellations, delays, and operational
+     deviations (including "Zugbildungsabweichung" / vehicle capacity changes,
+     using effect_primary="Sonstiges" if no more specific effect applies).
+   - IGNORE routine / unaffected rows in daily operational or ELA tables (on-time
+     trains, 0-minute delay, empty deviation/reason cells). Extract ONLY rows
+     that actually describe a disruption, cancellation, delay, or deviation.
+   - ALWAYS aggregate table rows sharing the same date, line, cause, and effect
+     into ONE single disruption object listing all affected train_numbers.
+     Different departure/arrival times per train do NOT create separate objects:
+     put the overall span (earliest start / latest end) or null in
+     start_time/end_time, and keep JSON compact (never emit one object per
+     individual train row).
    - Map German table columns cleanly (Datum von/bis -> start_date/end_date,
      Haltepunkt von/bis -> affected_sections, Zugnr -> train_numbers).
    - Use the attachment filename as extra context when cause or report type is
-     stated in the filename.
+     stated in the filename, and include "attachment:<filename>" in sources.
    - Merge body + attachment describing the same incident into one item with
      sources: ["body", "attachment:<filename>"]. Add separate items for
-     distinct causes or distinct incidents in a table.
+     distinct causes, distinct incidents, or distinct attachments.
 7. Contradictions:
    Leave notes as [] unless the email genuinely contradicts itself. Only add a
    concise German note when a real contradiction exists.
