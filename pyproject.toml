@@ -24,6 +24,13 @@ dev = [
     "pytest",
     "ruff",
 ]
+# Phase 3 map: build map layers from the DB InfraGO GeoPackage (map/, scripts/email_locations_by_state.py)
+map = [
+    "geopandas",
+    "pyogrio",
+    "shapely",
+    "pyproj",
+]
 
 [build-system]
 requires = ["setuptools>=68", "wheel"]
