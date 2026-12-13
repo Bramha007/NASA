@@ -146,31 +146,39 @@ def main() -> None:
                 print(f"[{idx}/{len(files)}] SKIP (already in v2 DB) | {msg_path.name}")
                 continue
 
-            if outcome.parsed_attachments or not redacted_path.exists():
-                write_redacted_dump(redacted_path, outcome.email, outcome.parsed_attachments)
+            if not outcome.from_cache or not redacted_path.exists():
+                write_redacted_dump(redacted_path, outcome.email)
 
             if args.redact_only:
                 ok_count += 1
-                kept = len(outcome.context.kept_doc_names) + len(outcome.context.kept_tabular_names)
-                skipped_n = len(outcome.context.skipped_attachments)
+                ignored_n = len(outcome.context.ignored_attachments)
                 print(
-                    f"[{idx}/{len(files)}] REDACTED | mode={outcome.context.content_mode:<17} "
-                    f"| att_kept={kept} att_skipped={skipped_n} | {msg_path.name}"
+                    f"[{idx}/{len(files)}] REDACTED | mode={outcome.context.content_mode:<10} "
+                    f"| att_ignored={ignored_n} | {msg_path.name}"
                 )
                 continue
 
             assert outcome.envelope is not None
             write_extraction_json(json_path, outcome.envelope)
             error_path.unlink(missing_ok=True)
-            ok_count += 1
 
             ext = outcome.envelope.extraction
             llm = outcome.envelope.llm
+            if ext.routing_method == "skipped:empty_body":
+                skip_count += 1
+                print(
+                    f"[{idx}/{len(files)}] SKIP (empty body, 0 tok) "
+                    f"| att_ignored={len(outcome.context.ignored_attachments)} | {msg_path.name}"
+                )
+                if args.print_output:
+                    print(json.dumps(outcome.envelope.model_dump(mode="json"), indent=2, ensure_ascii=False))
+                continue
+
+            ok_count += 1
             print(
-                f"[{idx}/{len(files)}] OK | {ext.routing_method:<21} "
+                f"[{idx}/{len(files)}] OK | {ext.routing_method:<15} "
                 f"| type={llm.email_type.value:<15} | stage={llm.report_stage.value:<15} "
-                f"| n={len(llm.disruptions)} | chunks={ext.chunks_processed} "
-                f"| {ext.latency_ms / 1000:.2f}s | {msg_path.name}"
+                f"| n={len(llm.disruptions)} | {ext.latency_ms / 1000:.2f}s | {msg_path.name}"
             )
             if args.print_output:
                 print(json.dumps(outcome.envelope.model_dump(mode="json"), indent=2, ensure_ascii=False))

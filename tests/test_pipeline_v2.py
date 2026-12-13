@@ -1,39 +1,59 @@
-"""Unit tests for analyzer, schemas, chunk-merging LLM client, and storage helpers."""
+"""Unit tests for the body-only nasa_v2 pipeline, analyzer, schemas, LLM client, and storage."""
 
+from datetime import UTC, date, datetime
+from pathlib import Path
+from uuid import UUID
+
+import nasa_v2.pipeline as pipeline_mod
 from nasa_v2.analyzer import analyze_email
-from nasa_v2.attachments import ParsedAttachment
 from nasa_v2.config import V2Settings
 from nasa_v2.llm_client import extract_email_with_llm
-from nasa_v2.msg_ingest import IngestedAttachment
+from nasa_v2.msg_ingest import IngestedAttachment, IngestedEmail
+from nasa_v2.pipeline import (
+    IGNORED_ATTACHMENT_PARSER,
+    IGNORED_ATTACHMENT_REASON,
+    process_msg_file,
+)
 from nasa_v2.schemas import (
     CauseCategory,
     DisruptionItem,
     EffectType,
+    EmailAttachmentRef,
+    EmailHeaderMeta,
     EmailType,
     EndKind,
+    ExtractionMeta,
+    FullExtractionEnvelope,
     LLMEmailExtraction,
     ReportStage,
     normalize_extraction,
 )
-from nasa_v2.storage import sanitize_filename
+from nasa_v2.storage import _apply_attachment_ids, sanitize_filename
 
 
-class _ScriptedLLM:
-    def __init__(self, responses: list[LLMEmailExtraction]) -> None:
-        self._responses = list(responses)
+class _SpyLLM:
+    def __init__(self, response: LLMEmailExtraction) -> None:
+        self._response = response
         self.calls = 0
+        self.prompts: list[str] = []
 
     def with_structured_output(self, _schema, **_kwargs):
         return self
 
-    def invoke(self, _messages):
+    def invoke(self, messages):
         self.calls += 1
-        return {"raw": None, "parsed": self._responses.pop(0), "parsing_error": None}
+        self.prompts.append(str(messages[-1].content))
+        return {"raw": None, "parsed": self._response, "parsing_error": None}
 
 
-def _sample_extraction(train_no: str) -> LLMEmailExtraction:
+def _sample_extraction(
+    train_no: str,
+    *,
+    email_type: EmailType = EmailType.STOERUNGSMELDUNG,
+    planned: bool = False,
+) -> LLMEmailExtraction:
     return LLMEmailExtraction(
-        email_type=EmailType.STOERUNGSMELDUNG,
+        email_type=email_type,
         operator=None,
         network=None,
         case_id="3779316",
@@ -42,7 +62,7 @@ def _sample_extraction(train_no: str) -> LLMEmailExtraction:
         disruptions=[
             DisruptionItem(
                 sources=["body"],
-                planned=False,
+                planned=planned,
                 start_date="2026-10-06",
                 start_time="11:02:00",
                 end_kind=EndKind.VORAUSSICHTLICH,
@@ -57,17 +77,61 @@ def _sample_extraction(train_no: str) -> LLMEmailExtraction:
     )
 
 
-def test_analyzer_never_skips_and_prefers_dedicated_domain_operator() -> None:
+def _sample_attachment(filename: str, *, is_ignored: bool = False) -> IngestedAttachment:
+    ext = Path(filename).suffix.lower() or None
+    return IngestedAttachment(
+        filename=filename,
+        extension=ext,
+        mime_type="application/octet-stream",
+        content_id="cid:logo" if is_ignored else None,
+        size_bytes=1024,
+        sha256_hash="a" * 64,
+        blob_path=f"sha256/aa/{'a' * 64}{ext or ''}",
+        is_ignored=is_ignored,
+        ignore_reason="inline_cid_asset" if is_ignored else None,
+    )
+
+
+def _sample_email(body_clean: str, attachments: list[IngestedAttachment] | None = None) -> IngestedEmail:
+    return IngestedEmail(
+        email_id="e" * 64,
+        rfc_message_id="<msg-1@example.de>",
+        in_reply_to=None,
+        references_hdr=None,
+        original_filename="sample.msg",
+        raw_blob_path="sha256/ee/sample.msg",
+        sender_domain="laenderbahn.com",
+        received_at=datetime(2026, 10, 6, 10, 0, tzinfo=UTC),
+        received_date=date(2026, 10, 6),
+        subject="Aktualisierung: Ausfallmeldung Linie S5 Netz MDSB",
+        body_raw=body_clean,
+        body_clean=body_clean,
+        attachments=attachments or [],
+    )
+
+
+def test_analyzer_prefers_dedicated_domain_and_flags_empty_body() -> None:
+    atts = [_sample_attachment("261006 ELA.csv"), _sample_attachment("logo.png", is_ignored=True)]
     ctx = analyze_email(
         subject="Aktualisierung: Ausfallmeldung Linie S5 Netz MDSB",
         body_clean="Ursache: Betriebliches Personal DB",
         sender_domain="laenderbahn.com",
+        attachments=atts,
     )
 
     assert ctx.operator_hint == "Länderbahn"
     assert ctx.network_hint == "MDSB"
     assert ctx.report_stage_hint == "Zwischenmeldung"
     assert ctx.content_mode == "body_only"
+    assert ctx.ignored_attachments == ["261006 ELA.csv"]
+
+    empty_ctx = analyze_email(
+        subject="Tägliche Meldung",
+        body_clean="   \n  ",
+        sender_domain="hans-eisenbahn.de",
+        attachments=atts,
+    )
+    assert empty_ctx.content_mode == "empty_body"
 
 
 def test_normalize_extraction_cleans_lines_and_fills_hints() -> None:
@@ -82,100 +146,66 @@ def test_normalize_extraction_cleans_lines_and_fills_hints() -> None:
     assert norm.disruptions[0].lines == ["S5"]
 
 
-def test_llm_client_merges_multiple_tabular_chunks() -> None:
-    rows = [f"| 06.10.2026 | {70000 + i} | RE15 | Ausfall |" for i in range(30)]
-    big_md = "| Datum | Zugnr | Linie | Effekt |\n| --- | --- | --- | --- |\n" + "\n".join(rows)
-    dummy_att = IngestedAttachment(
-        filename="ausfaelle.csv",
-        extension=".csv",
-        mime_type="text/csv",
-        content_id=None,
-        size_bytes=len(big_md),
-        sha256_hash="a" * 64,
-        blob_path="sha256/aa/test.csv",
-        is_ignored=False,
-        ignore_reason=None,
+def test_process_msg_file_skips_empty_body_at_zero_tokens(monkeypatch, tmp_path: Path) -> None:
+    email = _sample_email(
+        body_clean="   ",
+        attachments=[
+            _sample_attachment("261006 ELA.csv"),
+            _sample_attachment("signature.png", is_ignored=True),
+        ],
     )
-    parsed = ParsedAttachment(
-        attachment=dummy_att,
-        parser_used="pandas_csv",
-        parsed_markdown=big_md,
-        is_tabular=True,
-    )
+    monkeypatch.setattr(pipeline_mod, "ingest_msg_file", lambda _path, _blob: email)
 
-    settings = V2Settings(
-        _env_file=None,
-        max_attachment_chars=450,
-        llm_model="qwen3-30b-a3b-instruct-2507",
-    )
-    scripted = _ScriptedLLM([_sample_extraction(f"7000{i}") for i in range(10)])
+    spy = _SpyLLM(_sample_extraction("26936"))
+    settings = V2Settings(_env_file=None, llm_model="qwen3-30b-a3b-instruct-2507")
 
-    result = extract_email_with_llm(
+    outcome = process_msg_file(
+        tmp_path / "empty.msg",
         settings=settings,
-        subject="Ausfälle 06.10.2026",
-        received_at="2026-10-06T10:00:00+02:00",
-        sender_domain="abellio.de",
-        body_clean="Siehe Anhang.",
-        parsed_attachments=[parsed],
-        llm_client=scripted,
+        blob_dir=tmp_path,
+        llm_client=spy,
     )
 
-    assert result.chunks_processed > 1
-    assert scripted.calls == result.chunks_processed
-    assert len(result.extraction.disruptions) == result.chunks_processed
+    assert spy.calls == 0
+    assert outcome.envelope is not None
+    assert outcome.envelope.extraction.routing_method == "skipped:empty_body"
+    assert outcome.envelope.extraction.tokens_input == 0
+    assert outcome.envelope.extraction.tokens_output == 0
+    assert outcome.envelope.llm.disruptions == []
+    assert len(outcome.envelope.email.attachments) == 1
+    assert outcome.envelope.email.attachments[0].filename == "261006 ELA.csv"
+    assert outcome.envelope.email.attachments[0].parser_used == IGNORED_ATTACHMENT_PARSER
+    assert outcome.envelope.email.attachments[0].date_filter_reason == IGNORED_ATTACHMENT_REASON
 
 
-def test_llm_client_auto_splits_chunk_on_length_limit() -> None:
-    class LengthFinishReasonError(Exception):
-        pass
-
-    class _SplitOnceLLM:
-        def __init__(self) -> None:
-            self.calls = 0
-
-        def with_structured_output(self, _schema, **_kwargs):
-            return self
-
-        def invoke(self, _messages):
-            self.calls += 1
-            if self.calls == 1:
-                raise LengthFinishReasonError("length limit was reached")
-            return {"raw": None, "parsed": _sample_extraction(f"7100{self.calls}"), "parsing_error": None}
-
-    rows = [f"| 28.10.2026 | {71000 + i} | RB33 | Zugbildungsabweichung |" for i in range(40)]
-    big_md = "| Datum | Zugnr | Linie | Effekt |\n| --- | --- | --- | --- |\n" + "\n".join(rows)
-    dummy_att = IngestedAttachment(
-        filename="261028 ELA.csv",
-        extension=".csv",
-        mime_type="text/csv",
-        content_id=None,
-        size_bytes=len(big_md),
-        sha256_hash="b" * 64,
-        blob_path="sha256/bb/ela.csv",
-        is_ignored=False,
-        ignore_reason=None,
+def test_process_msg_file_body_only_ignores_attachments_and_extracts_body(
+    monkeypatch, tmp_path: Path
+) -> None:
+    email = _sample_email(
+        body_clean="Geplante Bauarbeiten auf Linie S5 am 06.10.2026, Zug 26936 fällt aus.",
+        attachments=[_sample_attachment("Baufahrplan.pdf")],
     )
-    parsed = ParsedAttachment(
-        attachment=dummy_att,
-        parser_used="pandas_csv",
-        parsed_markdown=big_md,
-        is_tabular=True,
-    )
-    settings = V2Settings(_env_file=None, max_attachment_chars=8000, llm_model="qwen3-30b-a3b-instruct-2507")
-    llm = _SplitOnceLLM()
+    monkeypatch.setattr(pipeline_mod, "ingest_msg_file", lambda _path, _blob: email)
 
-    result = extract_email_with_llm(
+    spy = _SpyLLM(_sample_extraction("26936", email_type=EmailType.BAUARBEITEN, planned=True))
+    settings = V2Settings(_env_file=None, llm_model="qwen3-30b-a3b-instruct-2507")
+
+    outcome = process_msg_file(
+        tmp_path / "planned.msg",
         settings=settings,
-        subject="Tägliche Meldung 28.10.2026",
-        received_at="2026-10-29T01:14:49+01:00",
-        sender_domain="hans-eisenbahn.de",
-        body_clean="Siehe Anhang.",
-        parsed_attachments=[parsed],
-        llm_client=llm,
+        blob_dir=tmp_path,
+        llm_client=spy,
     )
 
-    assert result.chunks_processed >= 2
-    assert len(result.extraction.disruptions) == result.chunks_processed
+    assert spy.calls == 1
+    assert "<attachment" not in spy.prompts[0]
+    assert "Baufahrplan.pdf" not in spy.prompts[0]
+    assert "Geplante Bauarbeiten" in spy.prompts[0]
+    assert outcome.envelope is not None
+    assert outcome.envelope.extraction.routing_method == "llm:body_only"
+    assert outcome.envelope.llm.email_type == EmailType.BAUARBEITEN
+    assert outcome.envelope.llm.disruptions[0].planned is True
+    assert outcome.envelope.email.attachments[0].parser_used == IGNORED_ATTACHMENT_PARSER
 
 
 def test_llm_client_falls_back_to_json_mode_on_json_schema_length_error() -> None:
@@ -189,7 +219,6 @@ def test_llm_client_falls_back_to_json_mode_on_json_schema_length_error() -> Non
         def with_structured_output(self, _schema, **kwargs):
             method = str(kwargs.get("method", ""))
             self.methods.append(method)
-            outer = self
 
             class _Runner:
                 def invoke(self, _messages):
@@ -197,7 +226,6 @@ def test_llm_client_falls_back_to_json_mode_on_json_schema_length_error() -> Non
                         raise LengthFinishReasonError("length limit was reached")
                     return {"raw": None, "parsed": _sample_extraction("12345"), "parsing_error": None}
 
-            _ = outer
             return _Runner()
 
     settings = V2Settings(
@@ -225,16 +253,6 @@ def test_sanitize_filename_removes_illegal_windows_chars() -> None:
 
 
 def test_apply_attachment_ids_copies_uuid_into_output_json() -> None:
-    from uuid import UUID
-
-    from nasa_v2.schemas import (
-        EmailAttachmentRef,
-        EmailHeaderMeta,
-        ExtractionMeta,
-        FullExtractionEnvelope,
-    )
-    from nasa_v2.storage import _apply_attachment_ids
-
     att_id = UUID("11111111-1111-1111-1111-111111111111")
     envelope = FullExtractionEnvelope(
         schema_version="3.0-de",
@@ -242,11 +260,11 @@ def test_apply_attachment_ids_copies_uuid_into_output_json() -> None:
             email_id="a" * 64,
             subject="test",
             attachments=[
-                EmailAttachmentRef(filename="plan.pdf", parser_used="pymupdf4llm"),
-                EmailAttachmentRef(filename="notes.txt", parser_used="plain_text"),
+                EmailAttachmentRef(filename="plan.pdf", parser_used=IGNORED_ATTACHMENT_PARSER),
+                EmailAttachmentRef(filename="notes.txt", parser_used=IGNORED_ATTACHMENT_PARSER),
             ],
         ),
-        extraction=ExtractionMeta(routing_method="llm:body_with_docs", prompt_version="v3.1-de-v2"),
+        extraction=ExtractionMeta(routing_method="llm:body_only", prompt_version="v3.1-de-v2"),
         llm=_sample_extraction("26936"),
     )
 

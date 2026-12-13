@@ -138,10 +138,14 @@ export function describeRouting(
     method.includes("rule_pre_router") ||
     (tokensIn === 0 && tokensOut === 0 && !method.startsWith("llm:"))
   if (automatic) {
+    const detail =
+      method === "skipped:empty_body"
+        ? "Empty email body (attachments ignored)"
+        : method || "rule_pre_router"
     return {
       automatic: true,
       title: "0 LLM Tokens — Filtered Automatically",
-      detail: method || "rule_pre_router",
+      detail,
     }
   }
   const mode = method.startsWith("llm:") ? method.slice(4) : method
@@ -175,6 +179,8 @@ export function attachmentPresentation(attachment: EmailAttachmentRef): {
       return { label: "Parsed Excel", tone: "ok" }
     case "cache_hit":
       return { label: "Parsed (cached)", tone: "ok" }
+    case "skipped_attachments_disabled":
+      return { label: "Ignored · body-only mode", tone: "skip" }
     case "skipped_date_filter":
       return { label: "Skipped · historical dates", tone: "skip" }
     case "skipped_too_large":

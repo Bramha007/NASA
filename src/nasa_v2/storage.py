@@ -16,7 +16,6 @@ from uuid import UUID
 import psycopg
 from psycopg.types.json import Jsonb
 
-from nasa_v2.attachments import ParsedAttachment
 from nasa_v2.config import V2Settings
 from nasa_v2.msg_ingest import IngestedEmail
 from nasa_v2.schemas import FullExtractionEnvelope
@@ -304,28 +303,14 @@ class V2Database:
                 conn.commit()
             return envelope
 
-    def lookup_cached_markdown(self, sha256_hash: str) -> str | None:
-        s = self.schema
-        with psycopg.connect(self.database_url, connect_timeout=5) as conn, conn.cursor() as cur:
-            row = cur.execute(
-                f"""
-                SELECT parsed_markdown FROM {s}.email_attachments
-                WHERE sha256_hash = %s AND parsed_markdown IS NOT NULL
-                LIMIT 1
-                """,
-                (sha256_hash,),
-            ).fetchone()
-            return row[0] if row else None
-
     def save_email_and_extraction(
         self,
         *,
         run_id: UUID,
         email: IngestedEmail,
-        parsed_attachments: Sequence[ParsedAttachment],
         envelope: FullExtractionEnvelope,
     ) -> None:
-        """Persist email, attachments, extraction, and unpacked disruptions in one transaction."""
+        """Persist email, ignored attachment metadata, extraction, and disruptions in one transaction."""
         s = self.schema
         with psycopg.connect(self.database_url, connect_timeout=5) as conn, conn.cursor() as cur:
             # 1. Insert email once
@@ -372,9 +357,9 @@ class V2Database:
                         if not is_ignored:
                             kept_ids.append((fname, att_id))
             else:
-                for item in parsed_attachments:
-                    att = item.attachment
-                    ignore_reason = att.ignore_reason or item.date_filter_reason
+                for att in email.attachments:
+                    parser_used = "ignored_inline" if att.is_ignored else "skipped_attachments_disabled"
+                    ignore_reason = att.ignore_reason or "attachments_ignored_body_only"
                     row = cur.execute(
                         f"""
                         INSERT INTO {s}.email_attachments (
@@ -395,8 +380,8 @@ class V2Database:
                             att.blob_path,
                             att.is_ignored,
                             ignore_reason,
-                            item.parser_used,
-                            item.parsed_markdown,
+                            parser_used,
+                            None,
                         ),
                     ).fetchone()
                     if row and not att.is_ignored:
@@ -501,9 +486,8 @@ def sanitize_filename(name: str, max_len: int = 80) -> str:
 def write_redacted_dump(
     out_path: Path,
     email: IngestedEmail,
-    parsed_attachments: Sequence[ParsedAttachment],
 ) -> None:
-    """Write cleaned/redacted body + attachment triage & parsed text for inspection."""
+    """Write cleaned/redacted body + ignored attachment metadata for inspection."""
     out_path.parent.mkdir(parents=True, exist_ok=True)
     lines = [
         f"source_file: {email.original_filename}",
@@ -511,24 +495,14 @@ def write_redacted_dump(
         f"subject: {email.subject or ''}",
         f"sender_domain: {email.sender_domain or ''}",
         f"received_at: {email.received_at.isoformat()} (berlin_date={email.received_date})",
-        f"attachments ({len(parsed_attachments)}):",
+        f"attachments ({len(email.attachments)}, all ignored in body-only mode):",
     ]
-    for item in parsed_attachments:
-        att = item.attachment
-        note = item.date_filter_reason or att.ignore_reason or ""
-        suffix = f" | {note}" if note else ""
-        lines.append(f"  - {att.filename} ({att.size_bytes} B) -> {item.parser_used}{suffix}")
+    for att in email.attachments:
+        parser_used = "ignored_inline" if att.is_ignored else "skipped_attachments_disabled"
+        note = att.ignore_reason or "attachments_ignored_body_only"
+        lines.append(f"  - {att.filename} ({att.size_bytes} B) -> {parser_used} | {note}")
 
     lines.extend(["", "=== REDACTED BODY (body_clean) ===", email.body_clean])
-    for item in parsed_attachments:
-        if item.parsed_markdown:
-            lines.extend(
-                [
-                    "",
-                    f"=== PARSED ATTACHMENT: {item.attachment.filename} ({item.parser_used}) ===",
-                    item.parsed_markdown,
-                ]
-            )
     out_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

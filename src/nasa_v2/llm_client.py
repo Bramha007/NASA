@@ -1,10 +1,9 @@
-"""Shared Academic Cloud SAIA (Qwen) client with retries, backoff, and table chunking."""
+"""Shared Academic Cloud SAIA (Qwen) client for body-only ``3.0-de`` extraction."""
 
 import json
 import logging
 import re
 import time
-from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -15,23 +14,20 @@ from langchain_openai import ChatOpenAI
 from pydantic import ValidationError
 
 from nasa_v2.analyzer import EmailContext
-from nasa_v2.attachments import ParsedAttachment, chunk_table_markdown, slice_for_llm
 from nasa_v2.config import V2Settings
 from nasa_v2.prompts import SYSTEM_PROMPT, build_user_prompt
-from nasa_v2.schemas import DisruptionItem, LLMEmailExtraction, coerce_llm_dict
+from nasa_v2.schemas import LLMEmailExtraction, coerce_llm_dict
 
 logger = logging.getLogger(__name__)
 
 _MAX_VALIDATION_RETRIES = 2
 _TRANSIENT_BACKOFF_SECONDS = (5, 10)
-_MAX_TABULAR_CHUNK_CHARS = 4000
-_MIN_SPLIT_CHUNK_CHARS = 800
 _STATUS_RE = re.compile(r"error code:\s*(\d{3})\b", re.IGNORECASE)
 
 
 @dataclass(frozen=True)
 class LlmExtractionResult:
-    """Merged extraction result plus total tokens, latency, retries, and chunk count."""
+    """Extraction result plus token usage, latency, and retry counts."""
 
     extraction: LLMEmailExtraction
     structured_output_method: str
@@ -52,7 +48,7 @@ def build_llm_client(settings: V2Settings) -> ChatOpenAI:
         api_key=settings.saia_api_key.get_secret_value() or "not-set",
         model=settings.llm_model or "unset",
         temperature=0,
-        max_tokens=8192,
+        max_tokens=4096,
         timeout=settings.llm_timeout_seconds,
         max_retries=0,
     )
@@ -65,137 +61,24 @@ def extract_email_with_llm(
     received_at: datetime | str | None,
     sender_domain: str | None,
     body_clean: str | None,
-    parsed_attachments: Sequence[ParsedAttachment] = (),
     context: EmailContext | None = None,
     llm_client: Any | None = None,
     debug_prompt_path: Path | None = None,
 ) -> LlmExtractionResult:
-    """Extract structured ``3.0-de`` data, chunking large CSV/Excel tables if needed.
-
-    - Small/normal emails (body + PDF/DOCX/TXT + small CSV/Excel) run in **1 call**.
-    - Large kept CSV/Excel Markdown tables (> ``max_attachment_chars``) are split
-      into header-preserving chunks, extracted per chunk, and merged into one
-      ``LLMEmailExtraction``.
-    """
+    """Extract structured ``3.0-de`` data from the cleaned email body in one LLM call."""
     client = llm_client if llm_client is not None else build_llm_client(settings)
-    max_chars = settings.max_attachment_chars
-    tabular_chunk_chars = min(max_chars, _MAX_TABULAR_CHUNK_CHARS)
-
-    doc_blocks: list[tuple[str, str]] = []
-    tabular_chunks: list[tuple[str, str, str]] = []  # (filename, chunk_label, markdown)
-
-    for item in parsed_attachments:
-        if not item.parsed_markdown:
-            continue
-        if item.is_tabular:
-            chunks = chunk_table_markdown(item.parsed_markdown, max_chars=tabular_chunk_chars)
-            for idx, chunk in enumerate(chunks, start=1):
-                label = f"{item.attachment.filename} ({idx}/{len(chunks)})" if len(chunks) > 1 else ""
-                tabular_chunks.append((item.attachment.filename, label, chunk))
-        else:
-            doc_blocks.append(
-                (item.attachment.filename, slice_for_llm(item.parsed_markdown, max_chars=max_chars))
-            )
-
-    # Single-call path when there are 0 tabular chunks (body / PDF / DOCX / TXT only).
-    if not tabular_chunks:
-        return _call_llm_once(
-            client=client,
-            settings=settings,
-            user_prompt=build_user_prompt(
-                subject=subject,
-                received_at=received_at,
-                sender_domain=sender_domain,
-                body_clean=body_clean,
-                context=context,
-                attachments_blocks=doc_blocks,
-            ),
-            debug_prompt_path=debug_prompt_path,
-        )
-
-    # Tabular path (1 or more chunks): extract each chunk, auto-splitting in half if
-    # the LLM ever hits its output length limit, and merge all disruptions cleanly.
-    total_in = total_out = total_ms = total_retries = chunks_done = 0
-    method_used = settings.llm_structured_method
-    base_extraction: LLMEmailExtraction | None = None
-    merged_disruptions: list[DisruptionItem] = []
-    chunk_summaries: list[str] = []
-
-    pending: list[tuple[str, str, str, bool]] = [
-        (fname, label, chunk_md, idx == 0)
-        for idx, (fname, label, chunk_md) in enumerate(tabular_chunks)
-    ]
-
-    while pending:
-        fname, label, chunk_md, include_docs = pending.pop(0)
-        blocks = (list(doc_blocks) if include_docs else []) + [(fname, chunk_md)]
-        try:
-            res = _call_llm_once(
-                client=client,
-                settings=settings,
-                user_prompt=build_user_prompt(
-                    subject=subject,
-                    received_at=received_at,
-                    sender_domain=sender_domain,
-                    body_clean=body_clean,
-                    context=context,
-                    attachments_blocks=blocks,
-                    chunk_label=label or None,
-                ),
-                method_override=method_used,
-                chunk_label=label or fname,
-                debug_prompt_path=debug_prompt_path if chunks_done == 0 else None,
-            )
-        except Exception as exc:
-            if _is_length_error(exc) and len(chunk_md) > _MIN_SPLIT_CHUNK_CHARS:
-                sub_chunks = chunk_table_markdown(chunk_md, max_chars=max(_MIN_SPLIT_CHUNK_CHARS, len(chunk_md) // 2))
-                if len(sub_chunks) > 1:
-                    logger.warning(
-                        "Output length limit reached on %s; splitting into %d smaller chunks",
-                        label or fname,
-                        len(sub_chunks),
-                    )
-                    split_items = [
-                        (
-                            fname,
-                            f"{label or fname} part {sub_idx}/{len(sub_chunks)}",
-                            sub_md,
-                            include_docs and sub_idx == 1,
-                        )
-                        for sub_idx, sub_md in enumerate(sub_chunks, start=1)
-                    ]
-                    pending = split_items + pending
-                    continue
-            raise
-
-        chunks_done += 1
-        total_in += res.tokens_input
-        total_out += res.tokens_output
-        total_ms += res.latency_ms
-        total_retries += res.validation_retries
-        method_used = res.structured_output_method
-
-        if base_extraction is None:
-            base_extraction = res.extraction
-        if res.extraction.disruptions:
-            merged_disruptions.extend(res.extraction.disruptions)
-            summary = res.extraction.summary.strip()
-            if summary and summary not in chunk_summaries:
-                chunk_summaries.append(summary)
-
-    assert base_extraction is not None
-    combined_summary = " ".join(chunk_summaries) if chunk_summaries else base_extraction.summary
-    combined = base_extraction.model_copy(
-        update={"disruptions": merged_disruptions, "summary": combined_summary}
+    user_prompt = build_user_prompt(
+        subject=subject,
+        received_at=received_at,
+        sender_domain=sender_domain,
+        body_clean=body_clean,
+        context=context,
     )
-    return LlmExtractionResult(
-        extraction=combined,
-        structured_output_method=method_used,
-        chunks_processed=chunks_done,
-        validation_retries=total_retries,
-        tokens_input=total_in,
-        tokens_output=total_out,
-        latency_ms=total_ms,
+    return _call_llm_once(
+        client=client,
+        settings=settings,
+        user_prompt=user_prompt,
+        debug_prompt_path=debug_prompt_path,
     )
 
 
@@ -204,8 +87,6 @@ def _call_llm_once(
     client: Any,
     settings: V2Settings,
     user_prompt: str,
-    method_override: str | None = None,
-    chunk_label: str = "",
     debug_prompt_path: Path | None = None,
 ) -> LlmExtractionResult:
     """Invoke Qwen with transient backoff, schema fallback, and up to 2 validation retries."""
@@ -216,10 +97,9 @@ def _call_llm_once(
     if debug_prompt_path is not None:
         _dump_prompt(debug_prompt_path, settings.llm_model, user_prompt)
 
-    method = method_override or settings.llm_structured_method
+    method = settings.llm_structured_method
     fell_back = method != "json_schema"
     validation_retries = tokens_in = tokens_out = latency_ms = 0
-    ctx_tag = f" [{chunk_label}]" if chunk_label else ""
 
     while True:
         started = time.perf_counter()
@@ -229,16 +109,14 @@ def _call_llm_once(
                 method,
                 messages,
                 max_retries=settings.llm_max_retries,
-                ctx_tag=ctx_tag,
             )
         except Exception as exc:
             latency_ms += int((time.perf_counter() - started) * 1000)
             if method == "json_schema" and not fell_back:
                 if _is_timeout(exc) or _is_length_error(exc):
                     logger.warning(
-                        "json_schema failed (%s) on SAIA%s; falling back to json_mode",
+                        "json_schema failed (%s) on SAIA; falling back to json_mode",
                         type(exc).__name__,
-                        ctx_tag,
                     )
                     method = "json_mode"
                     fell_back = True
@@ -285,7 +163,6 @@ def _invoke_with_backoff(
     messages: list[BaseMessage],
     *,
     max_retries: int = 2,
-    ctx_tag: str = "",
 ) -> Any:
     """Retry transient SAIA 429 / 5xx / timeouts with backoff.
 
@@ -304,7 +181,7 @@ def _invoke_with_backoff(
             if not is_transient or attempt >= attempts - 1:
                 raise
             wait = _TRANSIENT_BACKOFF_SECONDS[attempt]
-            logger.warning("Transient LLM error (%s)%s; retrying in %ss", type(exc).__name__, ctx_tag, wait)
+            logger.warning("Transient LLM error (%s); retrying in %ss", type(exc).__name__, wait)
             time.sleep(wait)
     raise RuntimeError("Backoff retries exhausted")
 

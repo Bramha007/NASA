@@ -1,16 +1,15 @@
-"""Non-skipping email pre-analyzer for ``nasa_v2`` (replaces v1's Bucket C pre-router).
+"""Deterministic email pre-analyzer for ``nasa_v2`` (body-only mode).
 
-Every email goes to the LLM — nothing is skipped or bucketed here.
-This module simply collects reliable deterministic context (operator, network,
-report stage, and attachment content mode) to pass into the prompt and
-post-processing.
+Attachments are never parsed or sent to the LLM. This module inspects headers
+and cleaned body text to provide reliable deterministic context (operator,
+network, report stage, and whether the body is empty) before extraction.
 """
 
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from nasa_v2.attachments import ParsedAttachment
+from nasa_v2.msg_ingest import IngestedAttachment
 
 _SHARED_GATEWAY = "rz.etc-consult.de"
 
@@ -52,14 +51,12 @@ _PLANNED_RE = re.compile(
 class EmailContext:
     """Deterministic hints attached to an email before calling Qwen."""
 
-    content_mode: str  # "body_only" | "body_with_docs" | "body_with_tabular" | "mixed"
+    content_mode: str  # "body_only" | "empty_body"
     operator_hint: str | None
     network_hint: str | None
     report_stage_hint: str | None
     has_planned_signal: bool
-    kept_doc_names: list[str]
-    kept_tabular_names: list[str]
-    skipped_attachments: list[str]
+    ignored_attachments: list[str]
 
 
 def analyze_email(
@@ -67,34 +64,13 @@ def analyze_email(
     subject: str | None,
     body_clean: str | None,
     sender_domain: str | None,
-    parsed_attachments: Sequence[ParsedAttachment] = (),
+    attachments: Sequence[IngestedAttachment] = (),
 ) -> EmailContext:
-    """Inspect headers, cleaned body, and parsed attachments without skipping any email."""
+    """Inspect headers, cleaned body, and ignored attachment names."""
     subj = subject or ""
     body = body_clean or ""
-
-    kept_docs: list[str] = []
-    kept_tabular: list[str] = []
-    skipped: list[str] = []
-
-    for item in parsed_attachments:
-        if item.parsed_markdown:
-            if item.is_tabular:
-                kept_tabular.append(item.attachment.filename)
-            else:
-                kept_docs.append(item.attachment.filename)
-        elif item.parser_used.startswith("skipped_"):
-            detail = item.date_filter_reason or item.parser_used
-            skipped.append(f"{item.attachment.filename} ({detail})")
-
-    if kept_docs and kept_tabular:
-        mode = "mixed"
-    elif kept_tabular:
-        mode = "body_with_tabular"
-    elif kept_docs:
-        mode = "body_with_docs"
-    else:
-        mode = "body_only"
+    ignored = [att.filename for att in attachments if not att.is_ignored]
+    mode = "body_only" if body.strip() else "empty_body"
 
     return EmailContext(
         content_mode=mode,
@@ -102,9 +78,7 @@ def analyze_email(
         network_hint=_detect_network(subj, body),
         report_stage_hint=_detect_report_stage(subj),
         has_planned_signal=bool(_PLANNED_RE.search(f"{subj}\n{body}")),
-        kept_doc_names=kept_docs,
-        kept_tabular_names=kept_tabular,
-        skipped_attachments=skipped,
+        ignored_attachments=ignored,
     )
 
 
